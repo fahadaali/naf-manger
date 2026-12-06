@@ -9,6 +9,7 @@ import { downloadText, toCsv } from '../../lib/csv';
 import { Sheet, downloadXlsx } from '../../lib/xlsx';
 import { useSettings } from '../../lib/use-settings';
 import { ContactNumber } from '../../types';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /** يحمي النصّ داخل HTML نافذة الطباعة — بياناتُ العملاء نصٌّ لا وسوم. */
 const escapeHtml = (value: unknown): string =>
@@ -428,11 +429,9 @@ ${tables}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Object.entries(selectedData).map(([key, selected]) => (
             <label key={key} className="flex items-center gap-3 p-3 bg-card rounded-lg cursor-pointer hover:bg-muted">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={selected}
                 onChange={() => handleDataToggle(key)}
-                className="rounded-sm border-border text-primary focus-visible:ring-ring"
               />
               <div>
                 <span className="font-medium text-foreground">
@@ -519,11 +518,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.clients).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('clients', field)}
-                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -543,11 +540,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.prospects).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('prospects', field)}
-                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -567,11 +562,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.cases).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('cases', field)}
-                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -591,11 +584,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.marketers).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('marketers', field)}
-                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :

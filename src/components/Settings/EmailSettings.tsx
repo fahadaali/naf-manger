@@ -7,6 +7,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { confirmDialog } from '../../lib/dialogs';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 export default function EmailSettings() {
   const [settings, setSettings] = useState<SystemSettings['emailSettings']>({
@@ -161,11 +162,9 @@ export default function EmailSettings() {
 
           <div className="md:col-span-2">
             <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={settings?.secure || false}
                 onChange={(e) => handleInputChange('secure', e.target.checked)}
-                className="rounded-sm border-border text-primary focus-visible:ring-ring"
               />
               <span className="text-sm text-foreground">استخدام SSL/TLS (للمنفذ 465)</span>
             </label>

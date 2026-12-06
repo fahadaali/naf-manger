@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import ReportSchedule from './ReportSchedule';
-import { ChartColumn, Eye, Plus, Settings, Table2, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ChartColumn, Check, Plus, Table2, Trash2, TriangleAlert, X } from 'lucide-react';
 import { CustomReport, ReportField, ReportFilter, ReportResult, ReportVisualization } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import { db } from '../../data/database';
@@ -13,6 +13,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Alert } from '@/registry/naf/ui/alert';
 import { alertDialog } from '../../lib/dialogs';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 interface ReportBuilderProps {
   report?: CustomReport | null;
@@ -150,12 +151,14 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
     }
   };
 
+  /* الخطوة تُعرَّف برقمها واسمها لا بأيقونة موضوع (naf-icons.md، «الخطوات»):
+     السابقةُ على الحالية مكتملة بـ`Check`، والحاليّة والمنتظِرة برقمها. */
   const steps = [
-    { id: 1, name: 'المعلومات الأساسية', icon: Settings },
-    { id: 2, name: 'اختيار البيانات', icon: Table2 },
-    { id: 3, name: 'التصفية والتجميع', icon: Plus },
-    { id: 4, name: 'العرض والتصور', icon: ChartColumn },
-    { id: 5, name: 'المعاينة والحفظ', icon: Eye }
+    { id: 1, name: 'المعلومات الأساسية' },
+    { id: 2, name: 'اختيار البيانات' },
+    { id: 3, name: 'التصفية والتجميع' },
+    { id: 4, name: 'العرض والتصور' },
+    { id: 5, name: 'المعاينة والحفظ' }
   ];
 
   return (
@@ -194,6 +197,8 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
             {steps.map((step) => (
               <button
                 key={step.id}
+                type="button"
+                aria-current={currentStep === step.id ? 'step' : undefined}
                 onClick={() => setCurrentStep(step.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-start transition-colors ${
                   currentStep === step.id
@@ -201,7 +206,14 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                     : 'text-muted-foreground hover:bg-muted'
                 }`}
               >
-                <step.icon className="h-5 w-5" />
+                <span
+                  aria-hidden="true"
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums ${
+                    step.id < currentStep ? 'border-primary bg-primary text-primary-foreground' : 'border-border'
+                  }`}
+                >
+                  {step.id < currentStep ? <Check className="size-4" /> : formatNumber(step.id)}
+                </span>
                 <span className="text-sm font-medium">{step.name}</span>
               </button>
             ))}
@@ -259,21 +271,17 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
 
               <div className="flex items-center gap-6">
                 <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={reportData.isTemplate || false}
                     onChange={(e) => setReportData(prev => ({ ...prev, isTemplate: e.target.checked }))}
-                    className="rounded-sm border-border text-primary focus-visible:ring-ring"
                   />
                   <span className="text-sm text-foreground">حفظ كقالب</span>
                 </label>
                 
                 <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={reportData.isPublic || false}
                     onChange={(e) => setReportData(prev => ({ ...prev, isPublic: e.target.checked }))}
-                    className="rounded-sm border-border text-primary focus-visible:ring-ring"
                   />
                   <span className="text-sm text-foreground">تقرير عام (مرئي لجميع المستخدمين)</span>
                 </label>
@@ -300,11 +308,9 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                         key={field.id}
                         className="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-muted cursor-pointer"
                       >
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={reportData.fields?.includes(field.id) || false}
                           onChange={() => handleFieldToggle(field.id)}
-                          className="rounded-sm border-border text-primary focus-visible:ring-ring"
                         />
                         <div>
                           <div className="font-medium text-foreground">{field.name}</div>

@@ -11,6 +11,7 @@ import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
 import { formatNumber } from '@/registry/naf/lib/format';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* ═══ المحامون ═══
  *
@@ -135,8 +136,7 @@ export default function LawyersSettings() {
               </Select>
             </label>
             <label className="flex items-center gap-2 text-sm self-end">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={draft.isActive !== false}
                 onChange={(event) => setDraft({ ...draft, isActive: event.target.checked })}
               />

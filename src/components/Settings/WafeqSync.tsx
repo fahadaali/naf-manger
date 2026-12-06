@@ -14,6 +14,7 @@ import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
 import { Money } from '@/registry/naf/currency/money';
 import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* ═══ الربط بوافق ═══
  *
@@ -273,8 +274,7 @@ export default function WafeqSync() {
             </div>
 
             <label className="flex items-center gap-2 text-sm text-foreground">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={Boolean(status.syncEnabled)}
                 disabled={busy !== null || !status.lastSyncAt}
                 onChange={(event) => run('auto', async () => {

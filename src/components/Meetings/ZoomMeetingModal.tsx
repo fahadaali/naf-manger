@@ -15,6 +15,8 @@ import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
+import { Spinner } from '@/registry/naf/ui/spinner';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 interface ZoomMeetingModalProps {
   client?: Client | Prospect;
@@ -413,21 +415,17 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
 
             <div className="space-y-3">
               <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={meetingData.waitingRoom}
                   onChange={(e) => setMeetingData(prev => ({ ...prev, waitingRoom: e.target.checked }))}
-                  className="rounded-sm border-border text-primary focus-visible:ring-ring"
                 />
                 <span className="text-sm text-foreground">تفعيل غرفة الانتظار</span>
               </label>
 
               <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={meetingData.recordMeeting}
                   onChange={(e) => setMeetingData(prev => ({ ...prev, recordMeeting: e.target.checked }))}
-                  className="rounded-sm border-border text-primary focus-visible:ring-ring"
                 />
                 <span className="text-sm text-foreground">تسجيل الاجتماع تلقائياً</span>
               </label>
@@ -505,7 +503,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               <Button onClick={createMeeting} disabled={isCreating}>
                 {isCreating ? (
                   <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-card"></div>
+                    <Spinner className="size-4 text-primary-foreground" />
                     جارٍ الإنشاء
                   </>
                 ) : (

@@ -5,6 +5,7 @@ import { db } from '../../data/database';
 import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { formatNumber, isolate } from '@/registry/naf/lib/format';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 export default function ActivityFeed() {
   const [activities, setActivities] = useState<ActivityLog[]>([]);
@@ -92,7 +93,7 @@ export default function ActivityFeed() {
       <div className="space-y-4">
         {loading ? (
           <div className="flex items-center justify-center py-4">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+            <Spinner className="size-6 text-primary" />
           </div>
         ) : activities.length > 0 ? activities.map((activity) => {
           const Icon = getActivityIcon(activity.type);

@@ -22,6 +22,7 @@ import { ConflictsPanel, FieldMapPanel, PreviewPanel } from './BasecampPanels';
 import BasecampReviews from './BasecampReviews';
 import BasecampReset from './BasecampReset';
 import BasecampProspects from './BasecampProspects';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* ═══ ربط بيسكامب ═══
  *
@@ -209,7 +210,7 @@ export default function BasecampSync() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <Spinner className="size-8 text-primary" />
       </div>
     );
   }

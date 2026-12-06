@@ -16,6 +16,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* الشاشة تحرّر قوائمَ النصوص من الإعدادات وحدها — لا اسمَ الشركة ولا
    إعداداتِ البريد. والمفاتيح تُستخرج بالنوع لا بالنصّ، فما ليس قائمةَ نصوصٍ
@@ -218,7 +219,7 @@ export default function SystemConfiguration() {
         <Button onClick={handleSaveSettings} disabled={isSaving}>
           {isSaving ? (
             <>
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-card"></div>
+              <Spinner className="size-4 text-primary-foreground" />
               جارٍ الحفظ
             </>
           ) : (

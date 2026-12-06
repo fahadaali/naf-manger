@@ -22,6 +22,8 @@ import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { NotificationPrefs } from '../../types';
+import { Spinner } from '@/registry/naf/ui/spinner';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 const ROLE_LABEL: Record<string, string> = {
   admin: 'مسؤول النظام',
@@ -289,7 +291,7 @@ export default function Settings() {
                 <Button onClick={handleProfileSave} disabled={isSaving || avatarKey === user?.avatarKey} size="lg">
                   {isSaving ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-card"></div>
+                      <Spinner className="size-4 text-primary-foreground" />
                       جارٍ الحفظ
                     </>
                   ) : (
@@ -410,12 +412,10 @@ export default function Settings() {
                           <span className="block text-sm font-semibold text-foreground">{item.label}</span>
                           <span className="block text-xs text-muted-foreground">{item.desc}</span>
                         </span>
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={prefs?.[item.key] ?? false}
                           onChange={() => togglePref(item.key)}
                           disabled={!prefs}
-                          className="w-5 h-5 flex-none rounded-sm border-border text-primary focus-visible:ring-ring"
                         />
                       </label>
                     ))}

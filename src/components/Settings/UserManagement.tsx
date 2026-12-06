@@ -14,6 +14,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
 import { confirmDialog } from '../../lib/dialogs';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* الموردُ والفعلُ بأسمائهما — مرآةُ `NONE` في `worker/lib/roles.js`. وكان
    `marketers` ساقطاً من القائمة، فيظهر مفتاحُه الإنجليزي في شاشةٍ عربيةٍ
@@ -351,8 +352,7 @@ export default function UserManagement() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {Object.entries(permissions as any).map(([action, allowed]) => (
                       <label key={action} className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={allowed as boolean}
                           onChange={(e) => {
                             const newPermissions = {
@@ -364,7 +364,6 @@ export default function UserManagement() {
                             };
                             setEditingUser({ ...editingUser, permissions: newPermissions });
                           }}
-                          className="rounded-sm border-border text-primary focus-visible:ring-ring"
                         />
                         <span className="text-sm text-foreground">
                           {ACTION_LABEL[action] ?? action}

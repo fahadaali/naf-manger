@@ -16,6 +16,7 @@ import { useSettingList } from '../../lib/use-settings';
 import { useProspectStages } from '../../lib/prospect-stages';
 import { saveText } from '../../lib/download';
 import { caseStatusLabel, clientTypeLabel } from '../../lib/labels';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, LineElement, PointElement);
 
@@ -346,7 +347,7 @@ export default function Analytics() {
     return (
       <div className="flex items-center justify-center min-h-96">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <Spinner className="size-12 text-primary block mx-auto mb-4" />
           <p className="text-muted-foreground">جارٍ تحميل البيانات التحليلية</p>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { db } from '../../data/database';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 type Schedule = NonNullable<CustomReport['schedule']>;
 
@@ -54,11 +55,9 @@ export default function ReportSchedule({
   return (
     <div className="space-y-3 rounded-lg border border-border p-4">
       <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={value.enabled}
           onChange={(e) => onChange({ ...value, enabled: e.target.checked })}
-          className="rounded-sm border-border text-primary focus-visible:ring-ring"
         />
         <Mail className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
         <span className="text-sm text-foreground">إرسالُه دورياً بالبريد</span>

@@ -12,6 +12,7 @@ import { Button } from '@/registry/naf/ui/button';
 import ProBonoReport from './ProBonoReport';
 import { Card } from '@/registry/naf/ui/card';
 import { alertDialog, confirmDialog } from '../../lib/dialogs';
+import { Badge } from '@/registry/naf/ui/badge';
 
 export default function ReportsView() {
   const [reports, setReports] = useState<CustomReport[]>([]);
@@ -216,16 +217,16 @@ export default function ReportsView() {
                           <span>مصدر البيانات: {report.dataSource}</span>
                           <span>آخر تعديل: <bdi>{formatDate(report.lastModified)}</bdi></span>
                           {report.isTemplate && (
-                            <span className="bg-success-soft text-success-strong px-2 py-1 rounded-full">قالب</span>
+                            <Badge variant="success">قالب</Badge>
                           )}
                           {report.isPublic && (
-                            <span className="bg-primary-soft text-primary-strong px-2 py-1 rounded-full">عام</span>
+                            <Badge variant="primary">عام</Badge>
                           )}
                           {report.schedule?.enabled && (
-                            <span className="bg-info-soft text-info-strong px-2 py-1 rounded-full flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
+                            <Badge variant="info">
+                              <Calendar aria-hidden="true" />
                               مجدول
-                            </span>
+                            </Badge>
                           )}
                         </div>
                       </div>

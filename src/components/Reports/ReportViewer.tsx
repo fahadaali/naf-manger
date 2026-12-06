@@ -12,6 +12,7 @@ import { formatDate, formatNumber } from '@/registry/naf/lib/format';
 import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 interface ReportViewerProps {
   report: CustomReport;
@@ -96,7 +97,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
     return (
       <div className="min-h-screen bg-muted flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <Spinner className="size-12 text-primary block mx-auto mb-4" />
           <p className="text-muted-foreground">جارٍ تحميل التقرير</p>
         </div>
       </div>

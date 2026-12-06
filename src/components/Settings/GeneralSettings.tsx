@@ -8,6 +8,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { confirmDialog } from '../../lib/dialogs';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* الحدّان مرآةُ `LOGO` في `worker/lib/files.js` — والخادم هو الحاكم.
    وSVG مستثنًى هناك قصداً: يحمل نصّاً يُنفَّذ حين يُفتح على أصلنا. */
@@ -146,7 +147,7 @@ export default function GeneralSettings() {
   if (!settings) {
     return (
       <div className="flex items-center justify-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <Spinner className="size-8 text-primary" />
       </div>
     );
   }
