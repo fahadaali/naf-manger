@@ -123,7 +123,7 @@ export default function MarketersView() {
     setNotice('');
     try {
       await db.deleteMarketer(marketer.id);
-      setNotice('تمّ الحذف');
+      setNotice('تم الحذف');
       loadMarketers();
       setTimeout(() => setNotice(''), 3000);
     } catch (error) {

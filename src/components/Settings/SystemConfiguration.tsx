@@ -136,7 +136,7 @@ export default function SystemConfiguration() {
       }, 3000);
     } catch (error) {
       console.error('Error saving settings:', error);
-      setSaveMessage('حدث خطأ أثناء حفظ الإعدادات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
     } finally {
       setIsSaving(false);
     }

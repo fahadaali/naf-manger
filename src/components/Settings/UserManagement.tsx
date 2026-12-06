@@ -122,7 +122,7 @@ export default function UserManagement() {
       setTimeout(() => setSaveMessage(''), 3000);
     } catch (error) {
       console.error('Error updating permissions:', error);
-      setSaveMessage('حدث خطأ أثناء تحديث الصلاحيات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
     } finally {
       setIsSaving(false);
     }
@@ -157,7 +157,7 @@ export default function UserManagement() {
       console.error('Error changing role:', error);
       const code = (error as { code?: string })?.code;
       setSaveMessage(
-        code === 'cannot_change_self' ? 'لا تغيّر دورك بنفسك' : 'حدث خطأ أثناء تغيير الدور'
+        code === 'cannot_change_self' ? 'لا تغيّر دورك بنفسك' : 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة'
       );
     } finally {
       setIsSaving(false);
@@ -197,7 +197,7 @@ export default function UserManagement() {
       console.error('Error toggling access:', error);
       const code = (error as { code?: string })?.code;
       setSaveMessage(
-        code === 'cannot_change_self' ? 'لا توقف وصولك بنفسك' : 'حدث خطأ أثناء تغيير الوصول'
+        code === 'cannot_change_self' ? 'لا توقف وصولك بنفسك' : 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة'
       );
     } finally {
       setIsSaving(false);

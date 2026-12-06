@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircleCheck, RefreshCw, Server, Sparkles, TriangleAlert } from 'lucide-react';
+import { Check, RefreshCw, Server, Sparkles, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -201,7 +201,7 @@ export default function WafeqSync() {
     }, 'تعذّر حفظ القرار');
 
   if (!status) {
-    return <p className="text-muted-foreground">جارٍ التحميل…</p>;
+    return <p className="text-muted-foreground">جارٍ التحميل</p>;
   }
 
   return (
@@ -321,7 +321,7 @@ export default function WafeqSync() {
                     }, 'تعذّر الربط بالذكاء الاصطناعي')}
                   >
                     <Sparkles aria-hidden="true" />
-                    {busy === 'rematch' ? 'جارٍ الربط' : 'اربط بالذكاء الاصطناعي الآن'}
+                    {busy === 'rematch' ? 'جارٍ الربط' : 'ربط بالذكاء الاصطناعي الآن'}
                   </Button>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export default function WafeqSync() {
             {probe && (
               <div className="rounded-lg border bg-muted p-3 text-sm space-y-1">
                 <p className="flex items-center gap-2 text-foreground">
-                  <CircleCheck className="h-4 w-4 text-success" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-success-strong" aria-hidden="true" />
                   وصلنا إلى وافق — <bdi>{formatNumber(probe.count)}</bdi> دفعة{probe.paginated ? '، بصفحات' : ''}
                 </p>
                 <p className="text-muted-foreground">
@@ -485,7 +485,7 @@ export default function WafeqSync() {
                             disabled={busy !== null || !selected}
                             onClick={() => decide(payment, 'link', selected)}
                           >
-                            {payment.status === 'suggested' && selected === payment.suggestedCaseId ? 'صحيح — اربط' : 'اربط'}
+                            {payment.status === 'suggested' && selected === payment.suggestedCaseId ? 'صحيح — ربط' : 'ربط'}
                           </Button>
                           {payment.status !== 'ignored' && (
                             <Button variant="ghost" size="sm" disabled={busy !== null} onClick={() => decide(payment, 'ignore')}>

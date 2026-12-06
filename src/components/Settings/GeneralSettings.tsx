@@ -122,7 +122,7 @@ export default function GeneralSettings() {
 
     } catch (error) {
       console.error('Error saving settings:', error);
-      setSaveMessage('حدث خطأ أثناء حفظ الإعدادات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
       setTimeout(() => {
         setSaveMessage('');
       }, 3000);

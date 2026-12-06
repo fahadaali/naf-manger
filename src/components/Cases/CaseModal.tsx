@@ -364,7 +364,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                     </h3>
                     <Button type="button" variant="outline" size="sm" onClick={phraseNow} disabled={phrasing}>
                       <Sparkles aria-hidden="true" />
-                      {phrasing ? 'جارٍ الصياغة' : 'صُغ بالذكاء الاصطناعي'}
+                      {phrasing ? 'جارٍ الصياغة' : 'صياغة بالذكاء الاصطناعي'}
                     </Button>
                   </div>
                   {title && <p className="font-semibold text-foreground">{title}</p>}

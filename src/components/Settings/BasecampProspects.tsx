@@ -249,7 +249,7 @@ export default function BasecampProspects() {
           <div className="flex justify-end">
             <Button onClick={setup} disabled={busy !== '' || sameChoice || (!choice.prospects && !choice.clients)}>
               <Kanban className="h-4 w-4" aria-hidden="true" />
-              {anyConfigured ? 'أعد الإعداد' : 'إعداد اللوحات'}
+              {anyConfigured ? 'إعادة الإعداد' : 'إعداد اللوحات'}
             </Button>
           </div>
         </div>

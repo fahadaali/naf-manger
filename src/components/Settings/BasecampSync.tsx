@@ -274,7 +274,7 @@ export default function BasecampSync() {
             <Button asChild>
               <a href="/api/basecamp/connect">
                 <Link2 className="h-4 w-4" />
-                اربط الحساب
+                ربط الحساب
               </a>
             </Button>
           ) : null}
@@ -336,7 +336,7 @@ export default function BasecampSync() {
               <p>لم تُمسح المشاريع بعد.</p>
               <Button onClick={scan} disabled={scanning} className="mt-4">
                 <RefreshCw className={`h-4 w-4 ${scanning ? 'animate-spin' : ''}`} />
-                امسح الحساب
+                مسح الحساب
               </Button>
             </div>
           ) : (

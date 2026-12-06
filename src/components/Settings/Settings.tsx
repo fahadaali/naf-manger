@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
    الملفّ نداءً للشاشة لا رسماً لأيقونة — تستدعي نفسَها بلا قرار توقّف،
    فتنمو شجرةُ التصيير حتى يعلق المتصفّح والجهاز معه.
    فالأيقونة تُستعار باسمٍ صريح، ويبقى الاسم الأصلي للشاشة وحدها. */
-import { Bell, Check, CircleCheck, ExternalLink, FileOutput, Import, Info, Link2, Mail, Scale, Server, Settings as SettingsIcon, TriangleAlert, Tv, User, Users } from 'lucide-react';
+import { Bell, Check, CircleCheck, CircleUser, ExternalLink, FileOutput, Gavel, Import, Info, Link2, Mail, Server, Settings as SettingsIcon, TriangleAlert, Tv, Users } from 'lucide-react';
 import UserManagement from './UserManagement';
 import SystemConfiguration from './SystemConfiguration';
 import DataExport from './DataExport';
@@ -76,10 +76,10 @@ export default function Settings() {
     {
       id: 'personal',
       name: 'الإعدادات الشخصية',
-      icon: User,
+      icon: CircleUser,
       color: 'blue',
       tabs: [
-        { id: 'profile', label: 'الملف الشخصي', icon: User, description: 'تحديث معلوماتك الشخصية والصورة', permission: null },
+        { id: 'profile', label: 'الملف الشخصي', icon: CircleUser, description: 'تحديث معلوماتك الشخصية والصورة', permission: null },
         { id: 'notifications', label: 'الإشعارات', icon: Bell, description: 'إدارة تفضيلات الإشعارات والتنبيهات', permission: null }
       ]
     },
@@ -101,7 +101,7 @@ export default function Settings() {
       color: 'green',
       tabs: [
         { id: 'users', label: 'إدارة المستخدمين', icon: Users, description: 'إضافة وتعديل المستخدمين والصلاحيات', permission: 'users.read' },
-        { id: 'lawyers', label: 'المحامون', icon: Scale, description: 'المحامون الذين تُسند إليهم القضايا — ولو بلا دخولٍ على المنصة', permission: 'settings.update' },
+        { id: 'lawyers', label: 'المحامون', icon: Gavel, description: 'المحامون الذين تُسند إليهم القضايا — ولو بلا دخولٍ على المنصة', permission: 'settings.update' },
         { id: 'export', label: 'تصدير البيانات', icon: FileOutput, description: 'تصدير بيانات العملاء والقضايا', permission: 'settings.read' },
         { id: 'import', label: 'استيراد البيانات', icon: Import, description: 'استيراد البيانات من ملفات Excel', permission: 'settings.update' },
         { id: 'basecamp', label: 'الربط ببيسكامب', icon: Link2, description: 'استيراد بيانات العملاء من بيسكامب ومزامنتها', permission: 'admin.only' },
@@ -184,11 +184,11 @@ export default function Settings() {
   };
 
   const handleProfileSave = () =>
-    save({ avatarKey: avatarKey ?? null }, 'حدث خطأ أثناء حفظ التغييرات');
+    save({ avatarKey: avatarKey ?? null }, 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
 
   const handleNotificationsSave = () => {
     if (!prefs) return;
-    return save({ notificationPrefs: prefs }, 'حدث خطأ أثناء حفظ الإشعارات');
+    return save({ notificationPrefs: prefs }, 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
   };
 
   const togglePref = (key: keyof NotificationPrefs) =>

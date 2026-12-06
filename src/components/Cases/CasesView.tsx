@@ -156,7 +156,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
       /* والصيغةُ «تم…» لأنّ `messageTone` تقرأ بها النجاح — §٤ تنصّ على
          «تم + المصدر»، ورسالةٌ تبدأ بـ«حُذفت» تُقرأ خطأً فتُعرض حمراء. */
       const noun = action === 'delete' ? 'حذف' : action === 'archive' ? 'أرشفة' : 'إرجاع';
-      setNotice(`تمّ ${noun} ${isolate(formatNumber(outcome.affected))} من ${isolate(formatNumber(outcome.requested))}`);
+      setNotice(`تم ${noun} ${isolate(formatNumber(outcome.affected))} من ${isolate(formatNumber(outcome.requested))}`);
       selection.clear();
       loadCases();
     } catch (error) {

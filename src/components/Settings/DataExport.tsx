@@ -403,7 +403,7 @@ ${tables}
       }
     } catch (error) {
       console.error('Export error:', error);
-      setExportMessage('حدث خطأ أثناء تصدير البيانات');
+      setExportMessage('تعذّر التصدير. أعد المحاولة.');
     } finally {
       setIsExporting(false);
     }

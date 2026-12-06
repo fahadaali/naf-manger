@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { CircleCheck, Eye, EyeOff, Mail, TriangleAlert } from 'lucide-react';
+import { CircleCheck, Eye, EyeOff, Mail, Send, TriangleAlert } from 'lucide-react';
 import { db } from '../../data/database';
 import { SystemSettings } from '../../types';
 import { Input } from '@/registry/naf/ui/input';
@@ -67,7 +67,7 @@ export default function EmailSettings() {
       }, 3000);
     } catch (error) {
       console.error('Error saving email settings:', error);
-      setSaveMessage('حدث خطأ أثناء حفظ الإعدادات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
     } finally {
       setIsSaving(false);
     }
@@ -274,7 +274,7 @@ export default function EmailSettings() {
         {/* لا حالةَ «جارٍ الإرسال»: الفحص معطَّل ويردّ «غير مربوط» في الحال،
             فدوّارٌ لا يدور شيءٌ تحته يَعِد بعملٍ لا يقع. */}
         <Button onClick={testEmailConnection} disabled={!settings?.host || !settings?.user || !settings?.password || !testEmail.trim()} variant="success">
-          <CircleCheck className="h-4 w-4" />
+          <Send className="h-4 w-4" aria-hidden="true" />
           إرسال بريد تجريبي
         </Button>
       </div>

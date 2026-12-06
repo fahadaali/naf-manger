@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LayoutGrid, Rows3 } from 'lucide-react';
+import { LayoutGrid, Table2 } from 'lucide-react';
 
 /* ═══ بطاقاتٌ أو صفوف ═══
  *
@@ -70,7 +70,7 @@ export default function ViewToggle({
         className={`${base} ${mode === 'rows' ? on : off}`}
         aria-pressed={mode === 'rows'}
       >
-        <Rows3 className="h-4 w-4" aria-hidden="true" />
+        <Table2 className="h-4 w-4" aria-hidden="true" />
         صفوف
       </button>
     </div>

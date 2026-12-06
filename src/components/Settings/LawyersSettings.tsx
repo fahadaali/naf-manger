@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pencil, Plus, Scale, Trash2, TriangleAlert } from 'lucide-react';
+import { Gavel, Pencil, Plus, Trash2, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -82,7 +82,7 @@ export default function LawyersSettings() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <Scale className="h-5 w-5" aria-hidden="true" />
+            <Gavel className="h-5 w-5" aria-hidden="true" />
             المحامون
           </h3>
           <p className="text-sm text-muted-foreground max-w-2xl">

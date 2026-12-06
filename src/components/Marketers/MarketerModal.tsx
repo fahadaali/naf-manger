@@ -199,7 +199,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
     if (!formData.email.trim()) {
       newErrors.email = 'البريد الإلكتروني مطلوب';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'البريد الإلكتروني غير صحيح';
+      newErrors.email = 'أدخل بريداً إلكترونياً صحيحاً';
     }
 
     if (!formData.startDate) {

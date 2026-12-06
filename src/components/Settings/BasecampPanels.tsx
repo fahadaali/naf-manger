@@ -199,16 +199,16 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
               variant="outline"
               size="sm"
             >
-              احذف
+              حذف
             </Button>
           </div>
         ))}
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={() => setTitles([...titles, ''])} variant="outline" size="sm">
-            أضف عنواناً
+            إضافة عنوان
           </Button>
           <Button onClick={() => setTitles([...data.defaultTitles])} variant="outline" size="sm">
-            أعد الافتراضي
+            إعادة الافتراضي
           </Button>
         </div>
       </div>
@@ -248,7 +248,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
               variant="outline"
               size="sm"
             >
-              احذف
+              حذف
             </Button>
           </div>
         ))}
@@ -256,17 +256,17 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={() => setDraft([...draft, ['', 'client.fullName']])} variant="outline" size="sm">
-          أضف سطراً
+          إضافة سطر
         </Button>
         <Button onClick={() => setDraft(Object.entries(data.defaults))} variant="outline" size="sm">
-          أعد الافتراضي
+          إعادة الافتراضي
         </Button>
         <Button onClick={suggest} disabled={busy} variant="outline" size="sm">
           <Sparkles className="h-4 w-4" />
-          اقترح ربطاً من ملفّاتي
+          اقتراح ربط من ملفّاتي
         </Button>
         <Button onClick={save} disabled={busy} size="sm">
-          {busy ? 'جارٍ الحفظ' : 'احفظ الخريطة'}
+          {busy ? 'جارٍ الحفظ' : 'حفظ الخريطة'}
         </Button>
         {note && <span className="text-sm text-muted-foreground">{note}</span>}
       </div>
@@ -407,7 +407,7 @@ export function PreviewPanel({
           </Button>
           <Button onClick={() => run('sync')} disabled={busy !== null || !preview}>
             <Play className="h-4 w-4" />
-            {busy === 'sync' ? 'جارٍ التنفيذ' : 'نفّذ المعاينة'}
+            {busy === 'sync' ? 'جارٍ التنفيذ' : 'تنفيذ المعاينة'}
           </Button>
         </div>
       </div>
@@ -647,7 +647,7 @@ export function PreviewPanel({
         </div>
         <Button onClick={phraseNow} disabled={busy !== null || !aiEnabled} variant="outline">
           <Sparkles className={`h-4 w-4 ${busy === 'phrase' ? 'animate-pulse' : ''}`} />
-          {busy === 'phrase' ? 'جارٍ الصياغة' : 'صُغ القضايا الآن'}
+          {busy === 'phrase' ? 'جارٍ الصياغة' : 'صياغة القضايا الآن'}
         </Button>
       </div>
 
@@ -672,7 +672,7 @@ export function PreviewPanel({
           variant={syncEnabled ? 'outline' : 'default'}
         >
           <Repeat className="h-4 w-4" aria-hidden="true" />
-          {syncEnabled ? 'أوقفها' : 'شغّلها'}
+          {syncEnabled ? 'إيقاف' : 'تشغيل'}
         </Button>
       </div>
     </Card>

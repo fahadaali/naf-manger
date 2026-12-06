@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Award, ContactRound, Download, Gavel, TrendingUp } from 'lucide-react';
+import { Award, ContactRound, FileOutput, Gavel, TrendingUp } from 'lucide-react';
 import { useChartPalette, softFill } from '../../lib/chart-tokens';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, LineElement, PointElement } from 'chart.js';
 import { Doughnut, Bar, Line } from 'react-chartjs-2';
@@ -374,7 +374,7 @@ export default function Analytics() {
               <option value="365">آخر سنة</option>
             </Select>
             <Button onClick={exportAnalytics} className="text-primary" variant="outline">
-              <Download className="h-5 w-5" />
+              <FileOutput className="h-5 w-5" aria-hidden="true" />
               تصدير
             </Button>
           </div>

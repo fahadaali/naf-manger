@@ -47,7 +47,7 @@ export default function ContactNumbers({
           size="sm"
         >
           <Plus className="h-4 w-4" />
-          أضف رقماً
+          إضافة رقم
         </Button>
       </div>
 

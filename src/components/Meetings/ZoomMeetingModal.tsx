@@ -97,7 +97,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
     if (!newInviteeEmail.trim()) return;
     
     if (!/\S+@\S+\.\S+/.test(newInviteeEmail)) {
-      setErrors(prev => ({ ...prev, newEmail: 'البريد الإلكتروني غير صحيح' }));
+      setErrors(prev => ({ ...prev, newEmail: 'أدخل بريداً إلكترونياً صحيحاً' }));
       return;
     }
 

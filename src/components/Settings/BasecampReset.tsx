@@ -80,7 +80,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
         </div>
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
           <Eraser aria-hidden="true" />
-          ابدأ
+          بدء
         </Button>
       </Card>
     );
@@ -119,7 +119,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
             <p className="font-medium text-foreground">١) نسخةٌ احتياطية</p>
             <Button variant="outline" size="sm" disabled={busy !== null} onClick={backup}>
               <Download aria-hidden="true" />
-              {backedUp ? 'نُزّلت — نزّلها ثانيةً' : 'نزّل نسخةً احتياطية'}
+              {backedUp ? 'تم التنزيل — تنزيلها ثانيةً' : 'تنزيل نسخة احتياطية'}
             </Button>
           </li>
 
@@ -167,7 +167,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
                 disabled={busy !== null || !impact || phrase.trim() !== PHRASE}
                 onClick={reset}
               >
-                {busy === 'reset' ? 'جارٍ الحذف' : 'احذف المستورد'}
+                {busy === 'reset' ? 'جارٍ الحذف' : 'حذف المستورد'}
               </Button>
               <Button variant="ghost" size="sm" disabled={busy !== null} onClick={() => setOpen(false)}>
                 إلغاء
