@@ -127,7 +127,7 @@ export default function DisplayBoard({ token }: { token: string }) {
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
         {tiles.map((tile) => (
           <div key={tile.label} className="bg-card border border-border rounded-2xl p-8 text-center">
-            <p className={`text-6xl font-bold ${tile.tone}`}>
+            <p className={`text-5xl font-bold ${tile.tone}`}>
               <bdi>{typeof tile.value === 'number' ? formatNumber(tile.value) : tile.value}</bdi>
             </p>
             <p className="text-xl text-muted-foreground mt-3">{tile.label}</p>

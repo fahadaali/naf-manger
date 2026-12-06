@@ -542,7 +542,7 @@ export default function Settings() {
                             }`}
                             aria-hidden="true"
                           />
-                          <span className="min-w-0 leading-snug">{tab.label}</span>
+                          <span className="min-w-0">{tab.label}</span>
                         </button>
                       </li>
                     );

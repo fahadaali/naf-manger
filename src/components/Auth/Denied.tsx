@@ -43,7 +43,7 @@ export default function Denied() {
           {showIcon && (
             <CircleSlash aria-hidden="true" className="h-5 w-5 shrink-0 mt-1 text-muted-foreground" />
           )}
-          <p className="text-foreground leading-relaxed">{message}</p>
+          <p className="text-foreground">{message}</p>
         </div>
 
         {/* الوجهة جذرُ المنصة: الوسيط يقود منه إلى المركز، فلا نطاق مكتوب
