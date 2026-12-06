@@ -22,7 +22,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Card } from '@/registry/naf/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
-import { useNotice, SAVE_FAILED } from '../../lib/use-notice';
+import { useNotice } from '@/registry/naf/ui/notice';
 
 export default function ClientsView({ initialFilter }: { initialFilter?: ViewFilter | null } = {}) {
   const [clients, setClients] = useState<Client[]>([]);
@@ -170,7 +170,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving client:', error);
-        showNotice(SAVE_FAILED);
+        showNotice('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة', 'error');
       }
     };
     

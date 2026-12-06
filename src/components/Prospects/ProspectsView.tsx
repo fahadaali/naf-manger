@@ -19,7 +19,7 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { confirmDialog } from '@/registry/naf/ui/dialogs';
-import { useNotice, SAVE_FAILED, CONVERT_FAILED } from '../../lib/use-notice';
+import { useNotice } from '@/registry/naf/ui/notice';
 
 /* ═══ العرض ═══
    لوحةٌ بالحالات أو بطاقات — والاختيارُ يُحفظ في المتصفّح وحده. والقراءةُ
@@ -156,7 +156,7 @@ export default function ProspectsView() {
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving prospect:', error);
-        showNotice(SAVE_FAILED);
+        showNotice('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة', 'error');
       }
     };
     
@@ -179,10 +179,10 @@ export default function ProspectsView() {
           await db.convertProspectToClient(prospect.id);
 
             loadProspects(); // إعادة تحميل القائمة
-            showNotice('تم التحويل إلى عميل');
+            showNotice('تم التحويل إلى عميل', 'success');
         } catch (error) {
           console.error('Error converting prospect:', error);
-          showNotice(CONVERT_FAILED);
+          showNotice('تعذّر التحويل. تحقّق من الاتصال وأعد المحاولة', 'error');
         }
       };
       

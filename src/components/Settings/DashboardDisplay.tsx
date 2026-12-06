@@ -69,7 +69,7 @@ export default function DashboardDisplay() {
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
       console.error('تعذّر سحب الرابط:', error);
-      setMessage('تعذّر سحب الرابط');
+      setMessage('تعذّر السحب. تحقّق من الاتصال وأعد المحاولة');
     }
   };
 
