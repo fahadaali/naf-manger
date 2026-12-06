@@ -5,7 +5,7 @@ import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDate } from '@/registry/naf/lib/format';
 import { contractFrequencyLabel, contractStatusLabel } from '../../lib/labels';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
@@ -346,7 +346,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
           </div>
           <p className="text-sm text-muted-foreground">
             دفعة {contractFrequencyLabel(contract.frequency)}: <Money value={summary.currentAmount} />
-            {summary.status !== 'expired' && summary.daysLeft >= 0 && ` · يتبقّى ${formatNumber(summary.daysLeft)} يوماً`}
+            {summary.status !== 'expired' && summary.daysLeft >= 0 && ` · يتبقّى ${formatCount(summary.daysLeft, COUNT_FORMS.day)}`}
           </p>
           {contract.notes && <p className="text-sm text-muted-foreground">{contract.notes}</p>}
         </div>

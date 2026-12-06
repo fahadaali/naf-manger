@@ -9,7 +9,7 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
-import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* ═══ لوحاتُ العملاء في بيسكامب ═══
  *
@@ -128,9 +128,9 @@ export default function BasecampProspects() {
       const parts = KINDS.flatMap((kind) => {
         const r = result[kind];
         if (!r) return [];
-        return [`${KIND_TITLE[kind]}: ${formatNumber(r.cards)} بطاقة، و${formatNumber(r.created)} جديداً من بيسكامب، و${formatNumber(r.pushed)} بطاقة جديدة من المنصة`
-          + (r.conflicts ? `، و${formatNumber(r.conflicts)} اختلافاً` : '')
-          + (r.errors ? `، وتعذّر ${formatNumber(r.errors)}` : '')];
+        return [`${KIND_TITLE[kind]}: ${isolate(formatNumber(r.cards))} بطاقة، و${isolate(formatNumber(r.created))} جديداً من بيسكامب، و${isolate(formatNumber(r.pushed))} بطاقة جديدة من المنصة`
+          + (r.conflicts ? `، و${isolate(formatNumber(r.conflicts))} اختلافاً` : '')
+          + (r.errors ? `، وتعذّر ${isolate(formatNumber(r.errors))}` : '')];
       });
       const errors = KINDS.some((kind) => (result[kind]?.errors ?? 0) > 0);
       setMessage({ tone: errors ? 'warning' : 'success', text: `تمت المزامنة — ${parts.join('. ')}.` });
@@ -171,7 +171,7 @@ export default function BasecampProspects() {
                       اللوحة: <span className="text-foreground">{board.cardTableName || board.cardTableId}</span>
                     </p>
                     <p className="text-muted-foreground">
-                      مربوطون ببطاقة: <bdi className="text-foreground">{formatNumber(board.linked ?? 0)} / {formatNumber(board.records ?? 0)}</bdi>
+                      مربوطون ببطاقة: <bdi className="text-foreground"><bdi>{formatNumber(board.linked ?? 0)}</bdi> / <bdi>{formatNumber(board.records ?? 0)}</bdi></bdi>
                     </p>
                     <p className="flex items-center gap-1 text-muted-foreground">
                       الإشعار الفوري:
@@ -180,7 +180,7 @@ export default function BasecampProspects() {
                         : <><TriangleAlert className="h-4 w-4 text-warning" aria-hidden="true" /> غير مسجّل</>}
                     </p>
                     <p className="text-muted-foreground">
-                      آخر مزامنة: {board.lastSyncAt ? <bdi className="text-foreground">{formatDateTime(new Date(board.lastSyncAt * 1000))}</bdi> : '—'}
+                      آخر مزامنة: {board.lastSyncAt ? <bdi className="text-foreground"><bdi>{formatDateTime(new Date(board.lastSyncAt * 1000))}</bdi></bdi> : '—'}
                     </p>
                     {board.lastSyncError && (
                       <p className="text-warning-strong">آخر خطأ: <bdi>{board.lastSyncError}</bdi></p>

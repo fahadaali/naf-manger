@@ -162,7 +162,7 @@ export default function LawyersSettings() {
                   {lawyer.title && <span className="text-sm text-muted-foreground"> · {lawyer.title}</span>}
                 </p>
                 <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-2">
-                  <span>{formatNumber(lawyer.openCases)} قضيةً جارية</span>
+                  <span><bdi>{formatNumber(lawyer.openCases)}</bdi> قضيةً جارية</span>
                   {lawyer.memberId
                     ? <Badge variant="outline">له حساب: {members.find((member) => member.id === lawyer.memberId)?.name ?? '—'}</Badge>
                     : <Badge variant="outline">بلا حساب</Badge>}

@@ -13,7 +13,7 @@ import { useSelection } from '../../lib/use-selection';
 import { db } from '../../data/database';
 import { useSettingList } from '../../lib/use-settings';
 import { clientStatusLabel, clientTypeLabel } from '../../lib/labels';
-import { formatDate, formatNumber, formatPhone } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPhone, isolate } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
@@ -122,7 +122,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
       /* والصيغةُ «تم…» لأنّ `messageTone` تقرأ بها النجاح — §٤ تنصّ على
          «تم + المصدر»، ورسالةٌ تبدأ بـ«حُذف» تُقرأ خطأً فتُعرض حمراء. */
       const noun = action === 'delete' ? 'حذف' : action === 'archive' ? 'أرشفة' : 'إرجاع';
-      setNotice(`تمّ ${noun} ${formatNumber(outcome.affected)} من ${formatNumber(outcome.requested)}`);
+      setNotice(`تمّ ${noun} ${isolate(formatNumber(outcome.affected))} من ${isolate(formatNumber(outcome.requested))}`);
       selection.clear();
       loadClients();
     } catch (error) {

@@ -573,7 +573,7 @@ export default function Analytics() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">نمو العملاء (شهرياً)</span>
-                  <span className="font-medium text-success"><bdi>+{formatPercent(Math.round(kpis.totalClients / 6))}</bdi></span>
+                  <span className="font-medium text-success"><bdi>+<bdi>{formatPercent(Math.round(kpis.totalClients / 6))}</bdi></bdi></span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">معدل الاحتفاظ</span>

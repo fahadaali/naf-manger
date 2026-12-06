@@ -109,7 +109,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
       {done ? (
         <Alert>
           <span>
-            حُذفت {formatNumber(done.cases)} قضيةً مستوردة. الخطوةُ التالية: «معاينة» ثم «مزامنة» في لوح المزامنة أعلاه —
+            حُذفت <bdi>{formatNumber(done.cases)}</bdi> قضيةً مستوردة. الخطوةُ التالية: «معاينة» ثم «مزامنة» في لوح المزامنة أعلاه —
             وبعدها «اربط بالذكاء الاصطناعي الآن» في الربط بوافق.
           </span>
         </Alert>
@@ -130,20 +130,20 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
             </Button>
             {impact && (
               <ul className="list-disc ps-5 text-muted-foreground space-y-1">
-                <li>{formatNumber(impact.cases)} قضيةً مستوردة</li>
+                <li><bdi>{formatNumber(impact.cases)}</bdi> قضيةً مستوردة</li>
                 <li>
-                  منها: {formatNumber(impact.withFees)} عليها أتعاب، و{formatNumber(impact.withLawyer)} عليها محامٍ،
-                  و{formatNumber(impact.withAttachments)} فيها مرفقات، و{formatNumber(impact.withMarketer)} لمسوّق
+                  منها: {formatNumber(impact.withFees)} عليها أتعاب، و<bdi>{formatNumber(impact.withLawyer)}</bdi> عليها محامٍ،
+                  و<bdi>{formatNumber(impact.withAttachments)}</bdi> فيها مرفقات، و<bdi>{formatNumber(impact.withMarketer)}</bdi> لمسوّق
                 </li>
                 {payments.length > 0 ? payments.map(([source, entry]) => (
                   <li key={source}>
-                    {formatNumber(entry.count)} دفعة {SOURCE_LABEL[source] ?? source} — <Money value={entry.amount} />
+                    <bdi>{formatNumber(entry.count)}</bdi> دفعة {SOURCE_LABEL[source] ?? source} — <Money value={entry.amount} />
                   </li>
                 )) : <li>لا دفعات</li>}
-                <li>{formatNumber(impact.commissions.count)} دفعةَ عمولة — <Money value={impact.commissions.amount} /></li>
-                <li>{formatNumber(impact.wafeqReturned)} دفعةً من وافق ترجع «بلا قضية»</li>
+                <li><bdi>{formatNumber(impact.commissions.count)}</bdi> دفعةَ عمولة — <Money value={impact.commissions.amount} /></li>
+                <li><bdi>{formatNumber(impact.wafeqReturned)}</bdi> دفعةً من وافق ترجع «بلا قضية»</li>
                 <li>
-                  {formatNumber(impact.conflicts)} اختلافاً و{formatNumber(impact.reviews)} سؤالَ مراجعة قديماً
+                  <bdi>{formatNumber(impact.conflicts)}</bdi> اختلافاً و<bdi>{formatNumber(impact.reviews)}</bdi> سؤالَ مراجعة قديماً
                 </li>
               </ul>
             )}

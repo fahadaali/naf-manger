@@ -56,11 +56,11 @@ function AiLine({ ai }: { ai: WafeqAiSummary }) {
   return (
     <p className="text-muted-foreground flex flex-wrap items-center gap-1">
       <Sparkles className="h-3 w-3" aria-hidden="true" />
-      {ai.enabled ? <>سُئل الذكاءُ الاصطناعي {formatNumber(ai.used)} مرّة</> : <>الذكاءُ الاصطناعي مطفأ</>}
-      {ai.deferred > 0 && <> · بقي {formatNumber(ai.deferred)} لضغطةٍ تالية</>}
-      {ai.failed > 0 && <> · تعذّر {formatNumber(ai.failed)}</>}
-      {skipped.disabled > 0 && <> · {formatNumber(skipped.disabled)} لم تُعرض عليه لأنّه مطفأ</>}
-      {skipped.noCandidates > 0 && <> · {formatNumber(skipped.noCandidates)} بلا قضايا مفتوحة تُرشَّح</>}
+      {ai.enabled ? <>سُئل الذكاءُ الاصطناعي <bdi>{formatNumber(ai.used)}</bdi> مرّة</> : <>الذكاءُ الاصطناعي مطفأ</>}
+      {ai.deferred > 0 && <> · بقي <bdi>{formatNumber(ai.deferred)}</bdi> لضغطةٍ تالية</>}
+      {ai.failed > 0 && <> · تعذّر <bdi>{formatNumber(ai.failed)}</bdi></>}
+      {skipped.disabled > 0 && <> · <bdi>{formatNumber(skipped.disabled)}</bdi> لم تُعرض عليه لأنّه مطفأ</>}
+      {skipped.noCandidates > 0 && <> · <bdi>{formatNumber(skipped.noCandidates)}</bdi> بلا قضايا مفتوحة تُرشَّح</>}
     </p>
   );
 }
@@ -112,7 +112,7 @@ function ProjectLinks({ version, onChanged }: { version: number; onChanged: () =
                 {link.basecampName && <span className="text-muted-foreground"> · <bdi>{link.basecampName}</bdi></span>}
               </p>
               <p className="text-xs text-muted-foreground">
-                {LINK_SOURCE[link.source] ?? link.source} · {formatNumber(link.payments)} دفعةً مربوطة
+                {LINK_SOURCE[link.source] ?? link.source} · <bdi>{formatNumber(link.payments)}</bdi> دفعةً مربوطة
               </p>
             </div>
             <Button variant="ghost" size="sm" disabled={busy === link.projectId} onClick={() => unlink(link.projectId)}>
@@ -326,18 +326,18 @@ export default function WafeqSync() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                المفتاحُ نفسُه مفتاحُ «التلخيص الآليّ» في الربط ببيسكامب. وفي كلّ ضغطةٍ يُسأل عن {formatNumber(60)} دفعةً
+                المفتاحُ نفسُه مفتاحُ «التلخيص الآليّ» في الربط ببيسكامب. وفي كلّ ضغطةٍ يُسأل عن <bdi>{formatNumber(60)}</bdi> دفعةً
                 على الأكثر — اضغط ثانيةً حتى لا يبقى شيء.
               </p>
               {rematch && (
                 <div className="text-muted-foreground">
                   <p>
-                    فُحصت {formatNumber(rematch.checked)} · رُبطت {formatNumber(rematch.linked)} ·
-                    مقترَحة {formatNumber(rematch.suggested)} · بقيت بلا قضية {formatNumber(rematch.unmatched)}
+                    فُحصت <bdi>{formatNumber(rematch.checked)}</bdi> · رُبطت <bdi>{formatNumber(rematch.linked)}</bdi> ·
+                    مقترَحة <bdi>{formatNumber(rematch.suggested)}</bdi> · بقيت بلا قضية <bdi>{formatNumber(rematch.unmatched)}</bdi>
                   </p>
                   <AiLine ai={rematch.ai} />
                   {(rematch.invoiceErrors ?? 0) > 0 && (
-                    <p className="text-destructive">تعذّرت قراءة {formatNumber(rematch.invoiceErrors ?? 0)} فاتورة</p>
+                    <p className="text-destructive">تعذّرت قراءة <bdi>{formatNumber(rematch.invoiceErrors ?? 0)}</bdi> فاتورة</p>
                   )}
                 </div>
               )}
@@ -347,7 +347,7 @@ export default function WafeqSync() {
               <div className="rounded-lg border bg-muted p-3 text-sm space-y-1">
                 <p className="flex items-center gap-2 text-foreground">
                   <CircleCheck className="h-4 w-4 text-success" aria-hidden="true" />
-                  وصلنا إلى وافق — {formatNumber(probe.count)} دفعة{probe.paginated ? '، بصفحات' : ''}
+                  وصلنا إلى وافق — <bdi>{formatNumber(probe.count)}</bdi> دفعة{probe.paginated ? '، بصفحات' : ''}
                 </p>
                 <p className="text-muted-foreground">
                   الحقول: <bdi dir="ltr">{probe.fields.join(', ') || '—'}</bdi>
@@ -379,14 +379,14 @@ export default function WafeqSync() {
               <div className="rounded-lg border bg-card p-3 text-sm">
                 <p className="font-medium text-foreground mb-1">{summary.title}</p>
                 <p className="text-muted-foreground">
-                  قُرئت {formatNumber(summary.data.read)} · رُبطت {formatNumber(summary.data.linked)} ·
-                  مقترَحة {formatNumber(summary.data.suggested)} · بلا قضية {formatNumber(summary.data.unmatched)} ·
-                  بلا تغيير {formatNumber(summary.data.unchanged)}
-                  {summary.data.skipped > 0 && <> · طُرحت {formatNumber(summary.data.skipped)} لم تُفهم</>}
+                  قُرئت <bdi>{formatNumber(summary.data.read)}</bdi> · رُبطت <bdi>{formatNumber(summary.data.linked)}</bdi> ·
+                  مقترَحة <bdi>{formatNumber(summary.data.suggested)}</bdi> · بلا قضية <bdi>{formatNumber(summary.data.unmatched)}</bdi> ·
+                  بلا تغيير <bdi>{formatNumber(summary.data.unchanged)}</bdi>
+                  {summary.data.skipped > 0 && <> · طُرحت <bdi>{formatNumber(summary.data.skipped)}</bdi> لم تُفهم</>}
                 </p>
                 <AiLine ai={summary.data.ai} />
                 {(summary.data.invoiceErrors ?? 0) > 0 && (
-                  <p className="text-destructive">تعذّرت قراءة {formatNumber(summary.data.invoiceErrors ?? 0)} فاتورة — يعيدها «اربط بالذكاء الاصطناعي الآن»</p>
+                  <p className="text-destructive">تعذّرت قراءة <bdi>{formatNumber(summary.data.invoiceErrors ?? 0)}</bdi> فاتورة — يعيدها «اربط بالذكاء الاصطناعي الآن»</p>
                 )}
                 {summary.data.truncated && <p className="text-muted-foreground">بلغت الدورةُ سقفَ الصفحات — الباقي في التي تليها.</p>}
               </div>
@@ -407,7 +407,7 @@ export default function WafeqSync() {
                   onClick={() => setTab(entry.id)}
                 >
                   {entry.label}
-                  <Badge variant="outline">{formatNumber(status.counts?.[entry.id] ?? 0)}</Badge>
+                  <Badge variant="outline"><bdi>{formatNumber(status.counts?.[entry.id] ?? 0)}</bdi></Badge>
                   {entry.id === 'general' && (status.generalTotal ?? 0) > 0 && (
                     <span className="text-xs"><Money value={status.generalTotal ?? 0} /></span>
                   )}

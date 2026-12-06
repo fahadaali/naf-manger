@@ -8,7 +8,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
-import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { ConflictsPanel, FieldMapPanel, PreviewPanel } from './BasecampPanels';
 import BasecampReviews from './BasecampReviews';
 import BasecampReset from './BasecampReset';
@@ -152,11 +152,11 @@ export default function BasecampSync() {
            وحده ولا يلتقط مشروعاً جديداً سُمّي بالاسم نفسه. */
         tone: result.failed || result.incomplete || result.renamed ? 'warning' : 'success',
         text:
-          `مُسح ${formatNumber(result.scanned)} مشروعاً — ` +
-          `${formatNumber(result.client)} لعملاء و${formatNumber(result.internal)} داخلية` +
-          (result.failed ? `، وتعذّر ${formatNumber(result.failed)}` : '') +
+          `مُسح ${formatCount(result.scanned, COUNT_FORMS.project)} — ` +
+          `${isolate(formatNumber(result.client))} لعملاء و${isolate(formatNumber(result.internal))} داخلية` +
+          (result.failed ? `، وتعذّر ${isolate(formatNumber(result.failed))}` : '') +
           (result.renamed
-            ? `. و${formatNumber(result.renamed)} ملفّاً عُرف بمعرّفه بعد أن تبدّل عنوانُه` +
+            ? `. و${formatCount(result.renamed, COUNT_FORMS.file)} عُرف بمعرّفه بعد أن تبدّل عنوانُه` +
               (result.renamedTitles?.length
                 ? ` — «${result.renamedTitles.slice(0, 3).join('»، «')}». أضِفه إلى العناوين المقبولة`
                 : '')

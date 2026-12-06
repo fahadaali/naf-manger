@@ -8,7 +8,7 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
-import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { caseOutcomeLabel, caseStatusLabel, clientTypeLabel } from '../../lib/labels';
 
 /* ألواحُ المراحل الثلاث بعد الاكتشاف: خريطةُ الحقول، والمعاينة والتنفيذ،
@@ -116,9 +116,9 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
       const added = result.suggestions.filter((entry) => !have.has(entry.label));
       setDraft([...draft, ...added.map((entry) => [entry.label, entry.target] as [string, string])]);
       setNote(
-        `أُضيف ${formatNumber(added.length)} اقتراحاً — راجِعها ثم احفظ` +
+        `أُضيف ${isolate(formatNumber(added.length))} اقتراحاً — راجِعها ثم احفظ` +
           (result.labels.length > result.suggestions.length
-            ? `. ولم يترجّح حقلٌ لـ${formatNumber(result.labels.length - result.suggestions.length)} عنواناً`
+            ? `. ولم يترجّح حقلٌ لـ${isolate(formatNumber(result.labels.length - result.suggestions.length))} عنواناً`
             : ''),
       );
     } catch (suggestError) {
@@ -164,7 +164,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
         </div>
         <Button onClick={() => setOpen(!open)} variant="outline" size="sm">
           <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
-          {open ? 'طيّ' : `عرض (${formatNumber(draft.length)})`}
+          {open ? 'طيّ' : `عرض (${isolate(formatNumber(draft.length))})`}
         </Button>
       </div>
 
@@ -421,15 +421,15 @@ export function PreviewPanel({
         <Alert variant="success">
           <CircleCheck aria-hidden="true" />
           <span>
-            {`أُنشئ ${formatNumber(applied.clientsCreated ?? 0)} عميلاً و${formatNumber(applied.casesCreated ?? 0)} قضية، ` +
-              `وحُدّثت ${formatNumber(applied.casesUpdated ?? 0)} قضيةً و${formatNumber(applied.clientsUpdated ?? 0)} عميلاً` +
-              (applied.conflicts ? `، و${formatNumber(applied.conflicts)} اختلافاً ينتظر قرارك` : '') +
+            {`أُنشئ ${isolate(formatNumber(applied.clientsCreated ?? 0))} عميلاً و${isolate(formatNumber(applied.casesCreated ?? 0))} قضية، ` +
+              `وحُدّثت ${isolate(formatNumber(applied.casesUpdated ?? 0))} قضيةً و${isolate(formatNumber(applied.clientsUpdated ?? 0))} عميلاً` +
+              (applied.conflicts ? `، و${isolate(formatNumber(applied.conflicts))} اختلافاً ينتظر قرارك` : '') +
               /* والمؤجَّلُ يُقال: سقفُ الدورة بلغ، والباقي في التي تليها —
                  لا ميزةٌ عطلت. */
               (applied.ai?.enabled
-                ? `. ولُخِّص ${formatNumber(applied.ai.cases ?? 0)} قضيةً و${formatNumber(applied.ai.clients ?? 0)} عميلاً` +
+                ? `. ولُخِّص ${isolate(formatNumber(applied.ai.cases ?? 0))} قضيةً و${isolate(formatNumber(applied.ai.clients ?? 0))} عميلاً` +
                   (applied.ai.deferred
-                    ? `، وأُجِّل ${formatNumber(applied.ai.deferred)} إلى الدورة التالية`
+                    ? `، وأُجِّل ${isolate(formatNumber(applied.ai.deferred))} إلى الدورة التالية`
                     : '')
                 : '')}
           </span>
@@ -635,10 +635,10 @@ export function PreviewPanel({
           </p>
           {phraseResult && (
             <p className="text-xs text-muted-foreground mt-1">
-              صيغت {formatNumber(phraseResult.phrased)}
-              {phraseResult.remaining > 0 && <> · بقيت {formatNumber(phraseResult.remaining)}</>}
-              {phraseResult.human > 0 && <> · {formatNumber(phraseResult.human)} عدّلتَها بيدك فلم تُمسّ</>}
-              {phraseResult.failed > 0 && <> · تعذّرت {formatNumber(phraseResult.failed)}</>}
+              صيغت <bdi>{formatNumber(phraseResult.phrased)}</bdi>
+              {phraseResult.remaining > 0 && <> · بقيت <bdi>{formatNumber(phraseResult.remaining)}</bdi></>}
+              {phraseResult.human > 0 && <> · <bdi>{formatNumber(phraseResult.human)}</bdi> عدّلتَها بيدك فلم تُمسّ</>}
+              {phraseResult.failed > 0 && <> · تعذّرت <bdi>{formatNumber(phraseResult.failed)}</bdi></>}
               {phraseResult.remaining === 0 && ' — لم يبقَ شيء'}
             </p>
           )}
