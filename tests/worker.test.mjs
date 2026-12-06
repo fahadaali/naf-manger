@@ -421,6 +421,13 @@ group('الملفّ الشخصي');
 r = await hit('GET', '/api/me');
 check('‎/api/me‎ يردّ العضو', r.body.ok && r.body.user?.role === 'admin', r.body);
 check('وصلاحياتُه محلولةٌ من افتراض الدور', r.body.user?.permissions?.clients?.create === true, r.body.user?.permissions);
+check('ولا صورةَ حين يغيب `picture` من المطالبات', r.body.user?.picture === null, r.body.user);
+
+setUser({ ...ADMIN, picture: 'https://app.naflaw.sa/avatars/u-admin.png' });
+r = await hit('GET', '/api/me');
+check('وصورتُه من مطالبة `picture`',
+  r.body.user?.picture === 'https://app.naflaw.sa/avatars/u-admin.png', r.body.user);
+setUser(ADMIN);
 
 r = await hit('PATCH', '/api/me', { notificationPrefs: { newClients: false } });
 check('وتفضيلاتُه تُكتب', r.body.ok, r.body);

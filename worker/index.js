@@ -217,7 +217,9 @@ export default {
     };
 
     if (url.pathname === '/api/me') {
-      if (request.method === 'GET') return readMember(env, user);
+      /* والصورة من المطالبات المتحقَّق منها لا من الجدول: الرمز يتجدّد كل
+         ربع ساعة فتصل معه الصورة الجديدة، ونسخةٌ في الجدول تتقادم. */
+      if (request.method === 'GET') return readMember(env, user, result.claims);
       /* والكتابة على النفس لا تحتاج تصريحاً: العضو يملك صورتَه وتفضيلاتِ
          إشعاراته. وما لا يملكه — دورَه وحالةَ تفعيله — لا يقبله المعالج
          أصلاً، ومسارُه `‎/api/members/:id‎` وهو محروس. */

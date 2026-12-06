@@ -49,7 +49,7 @@ function safeJson(text) {
  * ولا يُكتب العنوان في الحزمة، فهو في `wrangler.toml` ويختلف بين نسخة
  * وأخرى.
  */
-export async function readMember(env, user) {
+export async function readMember(env, user, claims) {
   const row = await env.DB.prepare(
     `SELECT display_name, email, created_at, last_seen_at, avatar_key, notification_prefs
      FROM members WHERE user_id = ?`,
@@ -69,6 +69,9 @@ export async function readMember(env, user) {
       createdAt: row?.created_at ?? null,
       lastSeenAt: row?.last_seen_at ?? null,
       avatarKey: row?.avatar_key ?? null,
+      /* رابطُ صورة العضو في المركز — مطالبة `picture` المعيارية، و`null` حين
+         لا صورة له. */
+      picture: claims?.picture ?? null,
       notificationPrefs: {
         ...DEFAULT_NOTIFICATION_PREFS,
         ...(safeJson(row?.notification_prefs) ?? {}),

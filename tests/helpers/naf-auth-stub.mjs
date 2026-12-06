@@ -52,7 +52,7 @@ export async function authenticate(request) {
      تقرأ اسماً لا وجود له حتى أُمسكت هنا. فالبديل يحاكي الحزمة لا يريحها. */
   return {
     user: { id: current.id, role: current.role, perms: current.perms ?? null },
-    claims: { sub: current.id },
+    claims: current.picture ? { sub: current.id, picture: current.picture } : { sub: current.id },
     session: { sub: current.id },
   };
 }
