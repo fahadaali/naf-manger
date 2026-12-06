@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Briefcase, CircleCheck, TriangleAlert } from 'lucide-react';
+import { CircleCheck, TriangleAlert } from 'lucide-react';
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
 import { CaseImportPreview, CaseImportRow } from '../../types';
@@ -106,9 +106,6 @@ export default function CaseImport() {
   return (
     <div className="rounded-lg p-8 border bg-info-soft border-border max-w-4xl mx-auto">
       <div className="text-center mb-6">
-        <div className="w-16 h-16 bg-info rounded-full flex items-center justify-center mx-auto mb-4">
-          <Briefcase className="h-8 w-8 text-info-foreground" />
-        </div>
         <h4 className="text-xl font-bold mb-2 text-info-strong">استيراد القضايا</h4>
         <p className="text-muted-foreground">
           رقمُ القضية واسمُ العميل لازمان. والعميلُ يُطابَق بهويته ثم باسمه، وإن لم يوجد يُنشأ — وتُعرض

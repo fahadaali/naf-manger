@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, Copy, ExternalLink, Plus, Trash2, TriangleAlert, User, Users, Video } from 'lucide-react';
+import { Calendar, Copy, ExternalLink, Plus, Trash2, TriangleAlert, User, Video } from 'lucide-react';
 import { Client, Meeting, Prospect } from '../../types';
 import { ApiError, api } from '../../data/api';
 import { db } from '../../data/database';
@@ -17,6 +17,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Spinner } from '@/registry/naf/ui/spinner';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface ZoomMeetingModalProps {
   client?: Client | Prospect;
@@ -96,12 +97,12 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
     if (!newInviteeEmail.trim()) return;
     
     if (!/\S+@\S+\.\S+/.test(newInviteeEmail)) {
-      setErrors(prev => ({ ...prev, newEmail: 'البريد الإلكتروني غير صحيح' }));
+      setErrors(prev => ({ ...prev, newEmail: 'أدخل بريداً إلكترونياً صحيحاً' }));
       return;
     }
 
     if (invitees.includes(newInviteeEmail)) {
-      setErrors(prev => ({ ...prev, newEmail: 'هذا البريد الإلكتروني مضاف بالفعل' }));
+      setErrors(prev => ({ ...prev, newEmail: 'هذا البريد مضاف مسبقاً' }));
       return;
     }
 
@@ -280,7 +281,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                 placeholder="مثال: مناقشة القضية التجارية"
                aria-invalid={!!errors.title} />
               {errors.title && (
-                <p className="text-destructive text-sm mt-1">{errors.title}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.title}</FieldMessage>
               )}
             </div>
 
@@ -295,7 +296,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                   onChange={(e) => setMeetingData(prev => ({ ...prev, date: e.target.value }))}
                  aria-invalid={!!errors.date} />
                 {errors.date && (
-                  <p className="text-destructive text-sm mt-1">{errors.date}</p>
+                  <FieldMessage tone="error" className="mt-1">{errors.date}</FieldMessage>
                 )}
               </div>
 
@@ -309,7 +310,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                   onChange={(e) => setMeetingData(prev => ({ ...prev, time: e.target.value }))}
                  aria-invalid={!!errors.time} />
                 {errors.time && (
-                  <p className="text-destructive text-sm mt-1">{errors.time}</p>
+                  <FieldMessage tone="error" className="mt-1">{errors.time}</FieldMessage>
                 )}
               </div>
 
@@ -344,9 +345,8 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
 
           {/* المدعوين */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Users className="h-5 w-5" />
-              المدعوين
+            <h3 className="text-lg font-semibold text-foreground">
+              المدعوون
             </h3>
 
             <div className="flex gap-2">
@@ -363,7 +363,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               </Button>
             </div>
             {errors.newEmail && (
-              <p className="text-destructive text-sm">{errors.newEmail}</p>
+              <FieldMessage tone="error">{errors.newEmail}</FieldMessage>
             )}
 
             <div className="space-y-2">
@@ -390,7 +390,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               ))}
             </div>
             {errors.invitees && (
-              <p className="text-destructive text-sm">{errors.invitees}</p>
+              <FieldMessage tone="error">{errors.invitees}</FieldMessage>
             )}
           </div>
 

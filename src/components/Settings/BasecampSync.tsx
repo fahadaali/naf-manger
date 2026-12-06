@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Building2, CircleCheck, ExternalLink, Eye, Link2, RefreshCw, TriangleAlert, Unlink } from 'lucide-react';
+import { CircleCheck, ExternalLink, Eye, Link2, RefreshCw, TriangleAlert, Unlink } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -8,12 +8,14 @@ import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
-import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { ConflictsPanel, FieldMapPanel, PreviewPanel } from './BasecampPanels';
 import BasecampReviews from './BasecampReviews';
 import BasecampReset from './BasecampReset';
 import BasecampProspects from './BasecampProspects';
 import { Spinner } from '@/registry/naf/ui/spinner';
+import { BasecampMark } from '@/registry/naf/brand/brand-marks';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 
 /* ═══ ربط بيسكامب ═══
  *
@@ -151,11 +153,11 @@ export default function BasecampSync() {
            وحده ولا يلتقط مشروعاً جديداً سُمّي بالاسم نفسه. */
         tone: result.failed || result.incomplete || result.renamed ? 'warning' : 'success',
         text:
-          `مُسح ${formatNumber(result.scanned)} مشروعاً — ` +
-          `${formatNumber(result.client)} لعملاء و${formatNumber(result.internal)} داخلية` +
-          (result.failed ? `، وتعذّر ${formatNumber(result.failed)}` : '') +
+          `مُسح ${formatCount(result.scanned, COUNT_FORMS.project)} — ` +
+          `${isolate(formatNumber(result.client))} لعملاء و${isolate(formatNumber(result.internal))} داخلية` +
+          (result.failed ? `، وتعذّر ${isolate(formatNumber(result.failed))}` : '') +
           (result.renamed
-            ? `. و${formatNumber(result.renamed)} ملفّاً عُرف بمعرّفه بعد أن تبدّل عنوانُه` +
+            ? `. و${formatCount(result.renamed, COUNT_FORMS.file)} عُرف بمعرّفه بعد أن تبدّل عنوانُه` +
               (result.renamedTitles?.length
                 ? ` — «${result.renamedTitles.slice(0, 3).join('»، «')}». أضِفه إلى العناوين المقبولة`
                 : '')
@@ -235,7 +237,7 @@ export default function BasecampSync() {
       <Card className="p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Building2 className="h-6 w-6 text-primary" aria-hidden="true" />
+            <BasecampMark className="h-6 w-6" aria-hidden="true" />
             <div>
               <h4 className="font-semibold text-foreground">حساب بيسكامب</h4>
               <p className="text-sm text-muted-foreground">
@@ -272,7 +274,7 @@ export default function BasecampSync() {
             <Button asChild>
               <a href="/api/basecamp/connect">
                 <Link2 className="h-4 w-4" />
-                اربط الحساب
+                ربط الحساب
               </a>
             </Button>
           ) : null}
@@ -334,24 +336,24 @@ export default function BasecampSync() {
               <p>لم تُمسح المشاريع بعد.</p>
               <Button onClick={scan} disabled={scanning} className="mt-4">
                 <RefreshCw className={`h-4 w-4 ${scanning ? 'animate-spin' : ''}`} />
-                امسح الحساب
+                مسح الحساب
               </Button>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border text-muted-foreground">
-                    <th className="text-start py-2 font-medium">المشروع</th>
-                    <th className="text-start py-2 font-medium">ملفّ البيانات</th>
-                    <th className="text-start py-2 font-medium">القضية</th>
-                    <th className="text-start py-2 font-medium">التصنيف</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>المشروع</TableHead>
+                    <TableHead>ملفّ البيانات</TableHead>
+                    <TableHead>القضية</TableHead>
+                    <TableHead>التصنيف</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {projects.map((project) => (
-                    <tr key={project.projectId} className="border-b border-border">
-                      <td className="py-3">
+                    <TableRow key={project.projectId}>
+                      <TableCell>
                         <div className="flex items-center gap-2">
                           <a
                             href={project.appUrl}
@@ -371,9 +373,9 @@ export default function BasecampSync() {
                             {ERRORS[project.lastError] ?? project.lastError}
                           </p>
                         )}
-                      </td>
+                      </TableCell>
 
-                      <td className="py-3">
+                      <TableCell>
                         {project.hasDocument ? (
                           <div className="space-y-1">
                             <button
@@ -393,17 +395,17 @@ export default function BasecampSync() {
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}
-                      </td>
+                      </TableCell>
 
-                      <td className="py-3">
+                      <TableCell>
                         {project.caseNumber ? (
                           <span className="text-foreground"><bdi>{project.caseNumber}</bdi></span>
                         ) : (
                           <span className="text-muted-foreground">لم تُربط</span>
                         )}
-                      </td>
+                      </TableCell>
 
-                      <td className="py-3">
+                      <TableCell>
                         <div className="flex items-center gap-1">
                           {(['client', 'internal'] as const).map((kind) => (
                             <button
@@ -423,11 +425,11 @@ export default function BasecampSync() {
                             <span className="text-xs text-muted-foreground ms-1">بيدك</span>
                           )}
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           )}
 

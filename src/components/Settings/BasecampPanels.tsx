@@ -1,16 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ArrowLeftRight,
-  ChevronDown,
-  CircleCheck,
-  Eye,
-  Lightbulb,
-  Play,
-  RefreshCw,
-  Sparkles,
-  Timer,
-  TriangleAlert,
-} from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, CircleCheck, Eye, Lightbulb, Play, Repeat, Sparkles, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { BasecampConflict, BasecampMap, BasecampPreview, BasecampSummary } from '../../types';
@@ -19,8 +8,10 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
-import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { caseOutcomeLabel, caseStatusLabel, clientTypeLabel } from '../../lib/labels';
+import { Input } from '@/registry/naf/ui/input';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 
 /* ألواحُ المراحل الثلاث بعد الاكتشاف: خريطةُ الحقول، والمعاينة والتنفيذ،
    والاختلافات. وهي في ملفٍّ ثانٍ لأنّ `BasecampSync` صار طويلاً — ولوحُ
@@ -127,9 +118,9 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
       const added = result.suggestions.filter((entry) => !have.has(entry.label));
       setDraft([...draft, ...added.map((entry) => [entry.label, entry.target] as [string, string])]);
       setNote(
-        `أُضيف ${formatNumber(added.length)} اقتراحاً — راجِعها ثم احفظ` +
+        `أُضيف ${isolate(formatNumber(added.length))} اقتراحاً — راجِعها ثم احفظ` +
           (result.labels.length > result.suggestions.length
-            ? `. ولم يترجّح حقلٌ لـ${formatNumber(result.labels.length - result.suggestions.length)} عنواناً`
+            ? `. ولم يترجّح حقلٌ لـ${isolate(formatNumber(result.labels.length - result.suggestions.length))} عنواناً`
             : ''),
       );
     } catch (suggestError) {
@@ -175,7 +166,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
         </div>
         <Button onClick={() => setOpen(!open)} variant="outline" size="sm">
           <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
-          {open ? 'طيّ' : `عرض (${formatNumber(draft.length)})`}
+          {open ? 'طيّ' : `عرض (${isolate(formatNumber(draft.length))})`}
         </Button>
       </div>
 
@@ -193,7 +184,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
         </p>
         {titles.map((title, index) => (
           <div key={index} className="flex flex-wrap items-center gap-2">
-            <input
+            <Input
               value={title}
               onChange={(event) => {
                 const next = [...titles];
@@ -201,23 +192,23 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
                 setTitles(next);
               }}
               placeholder="عنوان الملفّ في بيسكامب"
-              className="flex-1 min-w-40 h-9 px-3 rounded-md border border-border bg-card text-sm"
+              className="flex-1 min-w-40"
             />
             <Button
               onClick={() => setTitles(titles.filter((_, position) => position !== index))}
               variant="outline"
               size="sm"
             >
-              احذف
+              حذف
             </Button>
           </div>
         ))}
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={() => setTitles([...titles, ''])} variant="outline" size="sm">
-            أضف عنواناً
+            إضافة عنوان
           </Button>
           <Button onClick={() => setTitles([...data.defaultTitles])} variant="outline" size="sm">
-            أعد الافتراضي
+            إعادة الافتراضي
           </Button>
         </div>
       </div>
@@ -225,7 +216,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
       <div className="space-y-2">
         {draft.map(([label, target], index) => (
           <div key={index} className="flex flex-wrap items-center gap-2">
-            <input
+            <Input
               value={label}
               onChange={(event) => {
                 const next = [...draft];
@@ -233,7 +224,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
                 setDraft(next);
               }}
               placeholder="العنوان في الملفّ"
-              className="flex-1 min-w-40 h-9 px-3 rounded-md border border-border bg-card text-sm"
+              className="flex-1 min-w-40"
             />
             <ArrowLeftRight className="h-4 w-4 text-muted-foreground flex-none" aria-hidden="true" />
             <Select
@@ -257,7 +248,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
               variant="outline"
               size="sm"
             >
-              احذف
+              حذف
             </Button>
           </div>
         ))}
@@ -265,17 +256,17 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={() => setDraft([...draft, ['', 'client.fullName']])} variant="outline" size="sm">
-          أضف سطراً
+          إضافة سطر
         </Button>
         <Button onClick={() => setDraft(Object.entries(data.defaults))} variant="outline" size="sm">
-          أعد الافتراضي
+          إعادة الافتراضي
         </Button>
         <Button onClick={suggest} disabled={busy} variant="outline" size="sm">
           <Sparkles className="h-4 w-4" />
-          اقترح ربطاً من ملفّاتي
+          اقتراح ربط من ملفّاتي
         </Button>
         <Button onClick={save} disabled={busy} size="sm">
-          {busy ? 'جارٍ الحفظ' : 'احفظ الخريطة'}
+          {busy ? 'جارٍ الحفظ' : 'حفظ الخريطة'}
         </Button>
         {note && <span className="text-sm text-muted-foreground">{note}</span>}
       </div>
@@ -412,11 +403,11 @@ export function PreviewPanel({
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => run('preview')} disabled={busy !== null} variant="outline">
             <Eye className={`h-4 w-4 ${busy === 'preview' ? 'animate-pulse' : ''}`} />
-            {busy === 'preview' ? 'جارٍ القراءة' : 'عاين'}
+            {busy === 'preview' ? 'جارٍ القراءة' : 'معاينة'}
           </Button>
           <Button onClick={() => run('sync')} disabled={busy !== null || !preview}>
             <Play className="h-4 w-4" />
-            {busy === 'sync' ? 'جارٍ التنفيذ' : 'نفّذ المعاينة'}
+            {busy === 'sync' ? 'جارٍ التنفيذ' : 'تنفيذ المعاينة'}
           </Button>
         </div>
       </div>
@@ -432,15 +423,15 @@ export function PreviewPanel({
         <Alert variant="success">
           <CircleCheck aria-hidden="true" />
           <span>
-            {`أُنشئ ${formatNumber(applied.clientsCreated ?? 0)} عميلاً و${formatNumber(applied.casesCreated ?? 0)} قضية، ` +
-              `وحُدّثت ${formatNumber(applied.casesUpdated ?? 0)} قضيةً و${formatNumber(applied.clientsUpdated ?? 0)} عميلاً` +
-              (applied.conflicts ? `، و${formatNumber(applied.conflicts)} اختلافاً ينتظر قرارك` : '') +
+            {`أُنشئ ${isolate(formatNumber(applied.clientsCreated ?? 0))} عميلاً و${isolate(formatNumber(applied.casesCreated ?? 0))} قضية، ` +
+              `وحُدّثت ${isolate(formatNumber(applied.casesUpdated ?? 0))} قضيةً و${isolate(formatNumber(applied.clientsUpdated ?? 0))} عميلاً` +
+              (applied.conflicts ? `، و${isolate(formatNumber(applied.conflicts))} اختلافاً ينتظر قرارك` : '') +
               /* والمؤجَّلُ يُقال: سقفُ الدورة بلغ، والباقي في التي تليها —
                  لا ميزةٌ عطلت. */
               (applied.ai?.enabled
-                ? `. ولُخِّص ${formatNumber(applied.ai.cases ?? 0)} قضيةً و${formatNumber(applied.ai.clients ?? 0)} عميلاً` +
+                ? `. ولُخِّص ${isolate(formatNumber(applied.ai.cases ?? 0))} قضيةً و${isolate(formatNumber(applied.ai.clients ?? 0))} عميلاً` +
                   (applied.ai.deferred
-                    ? `، وأُجِّل ${formatNumber(applied.ai.deferred)} إلى الدورة التالية`
+                    ? `، وأُجِّل ${isolate(formatNumber(applied.ai.deferred))} إلى الدورة التالية`
                     : '')
                 : '')}
           </span>
@@ -461,22 +452,22 @@ export function PreviewPanel({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-muted-foreground">
-                  <th className="text-start py-2 font-medium">المشروع</th>
-                  <th className="text-start py-2 font-medium">العميل</th>
-                  <th className="text-start py-2 font-medium">القضية</th>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>المشروع</TableHead>
+                  <TableHead>العميل</TableHead>
+                  <TableHead>القضية</TableHead>
                   {/* «تنبيهات» لا «ملاحظات»: للملفّ حقلُ ملاحظاتٍ يُستورد
                       الآن، واسمان واحدٌ في شاشةٍ واحدة يُقرآن شيئاً واحداً. */}
-                  <th className="text-start py-2 font-medium">تنبيهات</th>
-                </tr>
-              </thead>
-              <tbody>
+                  <TableHead>تنبيهات</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {preview.plans.map((plan) => (
-                  <tr key={plan.projectId} className="border-b border-border align-top">
-                    <td className="py-3">{plan.projectName}</td>
-                    <td className="py-3">
+                  <TableRow key={plan.projectId} className="align-top">
+                    <TableCell>{plan.projectName}</TableCell>
+                    <TableCell>
                       {plan.client ? (
                         <div className="space-y-1">
                           <Badge variant={ACTION_LABEL[plan.client.action].variant}>
@@ -505,8 +496,8 @@ export function PreviewPanel({
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}
-                    </td>
-                    <td className="py-3">
+                    </TableCell>
+                    <TableCell>
                       {plan.case ? (
                         <div className="space-y-1">
                           <Badge variant={ACTION_LABEL[plan.case.action].variant}>
@@ -538,8 +529,8 @@ export function PreviewPanel({
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}
-                    </td>
-                    <td className="py-3 space-y-1">
+                    </TableCell>
+                    <TableCell className="space-y-1">
                       {plan.error && (
                         <p className="text-destructive text-xs">
                           {PLAN_ERROR[plan.error] ?? plan.error}
@@ -571,11 +562,11 @@ export function PreviewPanel({
                           {`بلا ربط: ${plan.unmapped.slice(0, 4).join('، ')}`}
                         </p>
                       )}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </>
       )}
@@ -646,17 +637,17 @@ export function PreviewPanel({
           </p>
           {phraseResult && (
             <p className="text-xs text-muted-foreground mt-1">
-              صيغت {formatNumber(phraseResult.phrased)}
-              {phraseResult.remaining > 0 && <> · بقيت {formatNumber(phraseResult.remaining)}</>}
-              {phraseResult.human > 0 && <> · {formatNumber(phraseResult.human)} عدّلتَها بيدك فلم تُمسّ</>}
-              {phraseResult.failed > 0 && <> · تعذّرت {formatNumber(phraseResult.failed)}</>}
+              صيغت <bdi>{formatNumber(phraseResult.phrased)}</bdi>
+              {phraseResult.remaining > 0 && <> · بقيت <bdi>{formatNumber(phraseResult.remaining)}</bdi></>}
+              {phraseResult.human > 0 && <> · <bdi>{formatNumber(phraseResult.human)}</bdi> عدّلتَها بيدك فلم تُمسّ</>}
+              {phraseResult.failed > 0 && <> · تعذّرت <bdi>{formatNumber(phraseResult.failed)}</bdi></>}
               {phraseResult.remaining === 0 && ' — لم يبقَ شيء'}
             </p>
           )}
         </div>
         <Button onClick={phraseNow} disabled={busy !== null || !aiEnabled} variant="outline">
           <Sparkles className={`h-4 w-4 ${busy === 'phrase' ? 'animate-pulse' : ''}`} />
-          {busy === 'phrase' ? 'جارٍ الصياغة' : 'صُغ القضايا الآن'}
+          {busy === 'phrase' ? 'جارٍ الصياغة' : 'صياغة القضايا الآن'}
         </Button>
       </div>
 
@@ -665,7 +656,7 @@ export function PreviewPanel({
           أن يرى صاحبُها ما ستكتبه خطأٌ لا يُصلَح بعده. */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
         <div className="flex items-start gap-2">
-          <Timer className="h-5 w-5 text-muted-foreground mt-0.5" aria-hidden="true" />
+          <Repeat className="h-5 w-5 text-muted-foreground mt-0.5" aria-hidden="true" />
           <div>
             <p className="font-medium text-foreground">المزامنة الآلية كلَّ ساعة</p>
             <p className="text-xs text-muted-foreground">
@@ -680,8 +671,8 @@ export function PreviewPanel({
           disabled={busy !== null || !lastSyncAt}
           variant={syncEnabled ? 'outline' : 'default'}
         >
-          <RefreshCw className={`h-4 w-4 ${busy === 'auto' ? 'animate-spin' : ''}`} />
-          {syncEnabled ? 'أوقفها' : 'شغّلها'}
+          <Repeat className="h-4 w-4" aria-hidden="true" />
+          {syncEnabled ? 'إيقاف' : 'تشغيل'}
         </Button>
       </div>
     </Card>

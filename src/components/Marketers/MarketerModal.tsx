@@ -9,7 +9,7 @@ import { db } from '../../data/database';
 import ProfilePictureUpload from '../Common/ProfilePictureUpload';
 import ProfileAvatar from '../Common/ProfileAvatar';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber, formatPhone } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPercent, formatPhone } from '@/registry/naf/lib/format';
 import { useSettingList } from '../../lib/use-settings';
 import { marketerStatusLabel, relationshipTypeLabel } from '../../lib/labels';
 import { caseStatusBadge } from '../../lib/status-badges';
@@ -22,6 +22,7 @@ import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import UnitInput from '../Common/UnitInput';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface MarketerModalProps {
   marketer?: Marketer;
@@ -198,7 +199,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
     if (!formData.email.trim()) {
       newErrors.email = 'البريد الإلكتروني مطلوب';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'البريد الإلكتروني غير صحيح';
+      newErrors.email = 'أدخل بريداً إلكترونياً صحيحاً';
     }
 
     if (!formData.startDate) {
@@ -260,8 +261,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
           <div className="p-6 space-y-6">
             {/* Marketer Information */}
             <div className="bg-muted rounded-lg p-4">
-              <h3 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
-                <User className="h-5 w-5" />
+              <h3 className="text-lg font-semibold text-foreground mb-3">
                 المعلومات الأساسية
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -281,7 +281,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                  <p className="text-foreground">{marketer.idNumber}</p>
+                  <p className="text-foreground"><bdi>{marketer.idNumber}</bdi></p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الجوال</label>
@@ -346,11 +346,11 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                   <p className="text-sm text-muted-foreground">المكتملة</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-foreground"><bdi>{formatNumber(stats.conversionRate)}%</bdi></p>
+                  <p className="text-2xl font-bold text-foreground"><bdi>{formatPercent(stats.conversionRate)}</bdi></p>
                   <p className="text-sm text-muted-foreground">معدل النجاح</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-info"><bdi>{formatNumber(stats.averageCaseValue)}</bdi></p>
+                  <p className="text-2xl font-bold text-foreground"><Money value={stats.averageCaseValue} /></p>
                   <p className="text-sm text-muted-foreground">متوسط قيمة القضية</p>
                 </div>
               </div>
@@ -597,7 +597,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('fullName', e.target.value)}
                aria-invalid={!!errors.fullName} />
               {errors.fullName && (
-                <p className="text-destructive text-sm mt-1">{errors.fullName}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.fullName}</FieldMessage>
               )}
             </div>
 
@@ -611,7 +611,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('idNumber', e.target.value)}
                aria-invalid={!!errors.idNumber} />
               {errors.idNumber && (
-                <p className="text-destructive text-sm mt-1">{errors.idNumber}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.idNumber}</FieldMessage>
               )}
             </div>
 
@@ -625,7 +625,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                aria-invalid={!!errors.phone} />
               {errors.phone && (
-                <p className="text-destructive text-sm mt-1">{errors.phone}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.phone}</FieldMessage>
               )}
             </div>
 
@@ -639,7 +639,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('email', e.target.value)}
                aria-invalid={!!errors.email} />
               {errors.email && (
-                <p className="text-destructive text-sm mt-1">{errors.email}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.email}</FieldMessage>
               )}
             </div>
 
@@ -681,7 +681,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('startDate', e.target.value)}
                aria-invalid={!!errors.startDate} />
               {errors.startDate && (
-                <p className="text-destructive text-sm mt-1">{errors.startDate}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.startDate}</FieldMessage>
               )}
             </div>
           </div>

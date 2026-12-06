@@ -13,6 +13,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface ReportBuilderProps {
   report?: CustomReport | null;
@@ -248,7 +249,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                   aria-describedby={errors.name ? 'report-name-error' : undefined}
                   autoFocus={!!errors.name}
                 />
-                {errors.name && <FieldError id="report-name-error">{errors.name}</FieldError>}
+                {errors.name && <FieldMessage tone="error" id="report-name-error" className="mt-2">{errors.name}</FieldMessage>}
               </div>
 
               <div>
@@ -311,7 +312,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
           {currentStep === 2 && (
             <div className="max-w-4xl space-y-6">
               <h2 className="text-lg font-semibold text-foreground">اختيار الحقول</h2>
-              {errors.fields && <FieldError>{errors.fields}</FieldError>}
+              {errors.fields && <FieldMessage tone="error">{errors.fields}</FieldMessage>}
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -541,16 +542,5 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
         </div>
       </div>
     </div>
-  );
-}
-
-/* رسالة خطأ الحقل: `CircleAlert` بلون `destructive-strong` (naf-icons.md
-   «رسائل الحقول والنماذج»)، ونصّها المسجّل. */
-function FieldError({ id, children }: { id?: string; children: string }) {
-  return (
-    <p id={id} role="alert" className="mt-2 flex items-center gap-1 text-sm text-destructive-strong">
-      <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
-      {children}
-    </p>
   );
 }

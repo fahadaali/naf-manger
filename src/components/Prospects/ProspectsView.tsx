@@ -11,7 +11,7 @@ import SelectionBar from '../Common/SelectionBar';
 import { useSelection } from '../../lib/use-selection';
 import { useSettingList } from '../../lib/use-settings';
 import { clientTypeLabel } from '../../lib/labels';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, formatPercent, isolate } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
@@ -108,7 +108,7 @@ export default function ProspectsView() {
       /* والصيغةُ «تم…» لأنّ `messageTone` تقرأ بها النجاح — §٤ تنصّ على
          «تم + المصدر»، ورسالةٌ تبدأ بـ«حُذف» تُقرأ خطأً فتُعرض حمراء. */
       const noun = action === 'delete' ? 'حذف' : action === 'archive' ? 'أرشفة' : 'إرجاع';
-      setNotice(`تمّ ${noun} ${formatNumber(outcome.affected)} من ${formatNumber(outcome.requested)}`);
+      setNotice(`تم ${noun} ${isolate(formatNumber(outcome.affected))} من ${isolate(formatNumber(outcome.requested))}`);
       selection.clear();
       loadProspects();
     } catch (error) {
@@ -373,7 +373,7 @@ export default function ProspectsView() {
         ))}
         <Card className="p-4">
           <p className="text-xs sm:text-sm text-muted-foreground">معدل التحويل</p>
-          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatNumber(conversionRate)}%</bdi></p>
+          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatPercent(conversionRate)}</bdi></p>
         </Card>
       </div>
 

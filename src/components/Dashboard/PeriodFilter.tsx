@@ -1,4 +1,4 @@
-import { CalendarRange } from 'lucide-react';
+import {  } from 'lucide-react';
 import { Card } from '@/registry/naf/ui/card';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
@@ -34,7 +34,6 @@ export default function PeriodFilter({ value, onChange }: { value: Period; onCha
   return (
     <Card className="p-4 space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <CalendarRange className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <Button size="sm" variant={value.kind === 'all' ? 'default' : 'outline'} onClick={() => onChange({ kind: 'all' })}>
           الكل
         </Button>

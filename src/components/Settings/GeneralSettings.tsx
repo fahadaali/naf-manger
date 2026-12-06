@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Building2, CircleCheck, Image, Palette, TriangleAlert } from 'lucide-react';
+import { Building, CircleCheck, Image, Palette, TriangleAlert } from 'lucide-react';
 import { db } from '../../data/database';
 import { SystemSettings } from '../../types';
 import { pictureUrl, uploadFile } from '../../data/api';
@@ -122,7 +122,7 @@ export default function GeneralSettings() {
 
     } catch (error) {
       console.error('Error saving settings:', error);
-      setSaveMessage('حدث خطأ أثناء حفظ الإعدادات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
       setTimeout(() => {
         setSaveMessage('');
       }, 3000);
@@ -175,7 +175,7 @@ export default function GeneralSettings() {
       {/* معلومات الشركة */}
       <div className="bg-muted rounded-lg p-6">
         <div className="flex items-center gap-2 mb-4">
-          <Building2 className="h-6 w-6 text-muted-foreground" />
+          <Building className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
           <h4 className="font-medium text-foreground">معلومات الشركة</h4>
         </div>
         

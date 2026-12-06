@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
    الملفّ نداءً للشاشة لا رسماً لأيقونة — تستدعي نفسَها بلا قرار توقّف،
    فتنمو شجرةُ التصيير حتى يعلق المتصفّح والجهاز معه.
    فالأيقونة تُستعار باسمٍ صريح، ويبقى الاسم الأصلي للشاشة وحدها. */
-import { Bell, Check, CircleCheck, ExternalLink, FileOutput, Globe, Import, Info, Landmark, Link2, Mail, Scale, Settings as SettingsIcon, ShieldCheck, TriangleAlert, Tv, User, Users } from 'lucide-react';
+import { Bell, Check, CircleCheck, CircleUser, ExternalLink, FileOutput, Gavel, Import, Info, Link2, Mail, Server, Settings as SettingsIcon, TriangleAlert, Tv, Users } from 'lucide-react';
 import UserManagement from './UserManagement';
 import SystemConfiguration from './SystemConfiguration';
 import DataExport from './DataExport';
@@ -76,11 +76,10 @@ export default function Settings() {
     {
       id: 'personal',
       name: 'الإعدادات الشخصية',
-      icon: User,
+      icon: CircleUser,
       color: 'blue',
       tabs: [
-        { id: 'profile', label: 'الملف الشخصي', icon: User, description: 'تحديث معلوماتك الشخصية والصورة', permission: null },
-        { id: 'security', label: 'الأمان', icon: ShieldCheck, description: 'تغيير كلمة المرور والمصادقة الثنائية', permission: null },
+        { id: 'profile', label: 'الملف الشخصي', icon: CircleUser, description: 'تحديث معلوماتك الشخصية والصورة', permission: null },
         { id: 'notifications', label: 'الإشعارات', icon: Bell, description: 'إدارة تفضيلات الإشعارات والتنبيهات', permission: null }
       ]
     },
@@ -90,7 +89,7 @@ export default function Settings() {
       icon: SettingsIcon,
       color: 'purple',
       tabs: [
-        { id: 'general', label: 'الإعدادات العامة', icon: Globe, description: 'اسم المكتب ووصفه وشعاره', permission: 'settings.update' },
+        { id: 'general', label: 'الإعدادات العامة', icon: SettingsIcon, description: 'اسم المكتب ووصفه وشعاره', permission: 'settings.update' },
         { id: 'system', label: 'تكوين النظام', icon: SettingsIcon, description: 'إدارة أنواع العملاء والقضايا والحالات', permission: 'settings.update' },
         { id: 'email', label: 'البريد الإلكتروني', icon: Mail, description: 'حالة ربط البريد (Resend) ورسالة تجريبية', permission: 'admin.only' }
       ]
@@ -102,11 +101,11 @@ export default function Settings() {
       color: 'green',
       tabs: [
         { id: 'users', label: 'إدارة المستخدمين', icon: Users, description: 'إضافة وتعديل المستخدمين والصلاحيات', permission: 'users.read' },
-        { id: 'lawyers', label: 'المحامون', icon: Scale, description: 'المحامون الذين تُسند إليهم القضايا — ولو بلا دخولٍ على المنصة', permission: 'settings.update' },
+        { id: 'lawyers', label: 'المحامون', icon: Gavel, description: 'المحامون الذين تُسند إليهم القضايا — ولو بلا دخولٍ على المنصة', permission: 'settings.update' },
         { id: 'export', label: 'تصدير البيانات', icon: FileOutput, description: 'تصدير بيانات العملاء والقضايا', permission: 'settings.read' },
         { id: 'import', label: 'استيراد البيانات', icon: Import, description: 'استيراد البيانات من ملفات Excel', permission: 'settings.update' },
         { id: 'basecamp', label: 'الربط ببيسكامب', icon: Link2, description: 'استيراد بيانات العملاء من بيسكامب ومزامنتها', permission: 'admin.only' },
-        { id: 'wafeq', label: 'الربط بوافق', icon: Landmark, description: 'قراءة مدفوعات الموكّلين من وافق وربطها بالقضايا', permission: 'admin.only' }
+        { id: 'wafeq', label: 'الربط بوافق', icon: Server, description: 'قراءة مدفوعات الموكّلين من وافق وربطها بالقضايا', permission: 'admin.only' }
       ]
     },
     {
@@ -185,11 +184,11 @@ export default function Settings() {
   };
 
   const handleProfileSave = () =>
-    save({ avatarKey: avatarKey ?? null }, 'حدث خطأ أثناء حفظ التغييرات');
+    save({ avatarKey: avatarKey ?? null }, 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
 
   const handleNotificationsSave = () => {
     if (!prefs) return;
-    return save({ notificationPrefs: prefs }, 'حدث خطأ أثناء حفظ الإشعارات');
+    return save({ notificationPrefs: prefs }, 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
   };
 
   const togglePref = (key: keyof NotificationPrefs) =>
@@ -333,46 +332,8 @@ export default function Settings() {
       case 'lawyers':
         return <LawyersSettings />;
 
-      case 'security':
-        return (
-          <div className="space-y-8">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-foreground mb-2">إعدادات الأمان</h3>
-              <p className="text-muted-foreground">إدارة كلمة المرور والمصادقة الثنائية</p>
-            </div>
-            
-            {/* كانت هنا ثلاثةُ حقولِ كلمةِ مرور وزرٌّ ينتظر ثانيةً ثم يقول
-                «تم تغيير كلمة المرور» بلا نداءٍ لأي مسار، وزرُّ «تفعيل»
-                للمصادقة الثنائية بلا مُعالِج أصلاً.
-
-                والاثنان يخصّان الهوية، والهويةُ في المركز `naf-id` لا في هذه
-                المنصة: لا كلمةَ مرورٍ في مخطَّطها ولا مسارَ لها، و`naf-auth`
-                لا تُصدِّر لهما شيئاً. فلا سبيل لربطهما من هنا، والشاشة تقود
-                إلى موضعهما. */}
-            <div className="max-w-2xl mx-auto space-y-6">
-              <div className="bg-muted rounded-lg p-8 border border-border space-y-4">
-                <h4 className="text-lg font-bold text-foreground flex items-center gap-3">
-                  <ShieldCheck className="h-6 w-6 text-primary" />
-                  كلمة المرور والمصادقة الثنائية
-                </h4>
-                <p className="text-muted-foreground">
-                  دخولك إلى ناف مركزيّ: كلمةُ مرورك والمصادقةُ الثنائية تخصّان حسابك في
-                  المركز، لا هذه المنصة وحدها. وتغييرُهما هناك يسري على منصات ناف جميعاً.
-                </p>
-                <CenterLink>إدارة الأمان في المركز</CenterLink>
-              </div>
-
-              <div className="bg-info-soft rounded-lg p-8 border border-border">
-                <h4 className="text-lg font-bold text-foreground mb-2">جلستك في هذه المنصة</h4>
-                <p className="text-muted-foreground">
-                  تُغلَق بالخروج من الشريط الجانبي. وإن خرجتَ من المركز أُنهيت جلساتُك في
-                  منصات ناف كلِّها.
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-      
+      /* لا تبويبَ «الأمان»: كلمة المرور والمصادقة الثنائية في حساب المركز
+         `naf-id` وحده (naf-terms، v2.35.0). وكانت هنا شاشةٌ تقود إليه. */
       case 'notifications':
         return (
           <div className="space-y-8">

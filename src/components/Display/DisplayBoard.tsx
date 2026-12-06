@@ -4,7 +4,7 @@ import { Doughnut, Bar } from 'react-chartjs-2';
 
 import { DashboardStats } from '../../types';
 import { useChartPalette } from '../../lib/chart-tokens';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, formatPercent, isolate } from '@/registry/naf/lib/format';
 import { NafLogo } from '@/registry/naf/brand/naf-logo';
 import { caseStatusLabel, clientTypeLabel } from '../../lib/labels';
 
@@ -69,8 +69,8 @@ export default function DisplayBoard({ token }: { token: string }) {
     { label: 'إجمالي العملاء المحتملين', value: stats.totalProspects, tone: 'text-chart-2' },
     { label: 'القضايا', value: stats.totalCases, tone: 'text-chart-3' },
     { label: 'القضايا المنظورة', value: stats.pendingCases, tone: 'text-chart-4' },
-    { label: 'نسبة كسب القضايا', value: `${formatNumber(stats.winRate)}%`, tone: 'text-chart-5' },
-    { label: 'معدّل التحويل', value: `${formatNumber(stats.conversionRate)}%`, tone: 'text-primary' }
+    { label: 'نسبة كسب القضايا', value: `${isolate(formatPercent(stats.winRate))}`, tone: 'text-chart-5' },
+    { label: 'معدّل التحويل', value: `${isolate(formatPercent(stats.conversionRate))}`, tone: 'text-primary' }
   ];
 
   /* والفئاتُ من الأرقام نفسها لا مكتوبةً هنا: هذه الشاشة عامّةٌ بلا جلسة،

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, HandHeart } from 'lucide-react';
+import { FileOutput, HandHeart } from 'lucide-react';
 import { Case } from '../../types';
 import { db } from '../../data/database';
 import { downloadXlsx } from '../../lib/xlsx';
@@ -71,7 +71,7 @@ export default function ProBonoReport() {
             ))}
           </Select>
           <Button variant="outline" size="sm" onClick={exportYear} disabled={!shown.length}>
-            <Download aria-hidden="true" />
+            <FileOutput aria-hidden="true" />
             تصدير Excel
           </Button>
         </div>

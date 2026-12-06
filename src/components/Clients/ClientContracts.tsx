@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { CalendarRange, ChevronDown, Pencil, Plus, RefreshCw, Trash2, TriangleAlert } from 'lucide-react';
+import { CalendarPlus, ChevronDown, Pencil, Plus, Stamp, Trash2, TriangleAlert } from 'lucide-react';
 import { ClientContract, ContractFrequency, ContractRateChange, ContractSummary } from '../../types';
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDate } from '@/registry/naf/lib/format';
 import { contractFrequencyLabel, contractStatusLabel } from '../../lib/labels';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
@@ -195,7 +195,7 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
     <div className="bg-info-soft rounded-lg p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <CalendarRange className="h-5 w-5" aria-hidden="true" />
+          <Stamp className="h-5 w-5" aria-hidden="true" />
           العقد السنوي
         </h3>
         {canEdit && editing === null && (
@@ -346,7 +346,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
           </div>
           <p className="text-sm text-muted-foreground">
             دفعة {contractFrequencyLabel(contract.frequency)}: <Money value={summary.currentAmount} />
-            {summary.status !== 'expired' && summary.daysLeft >= 0 && ` · يتبقّى ${formatNumber(summary.daysLeft)} يوماً`}
+            {summary.status !== 'expired' && summary.daysLeft >= 0 && ` · يتبقّى ${formatCount(summary.daysLeft, COUNT_FORMS.day)}`}
           </p>
           {contract.notes && <p className="text-sm text-muted-foreground">{contract.notes}</p>}
         </div>
@@ -357,7 +357,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               تعديل
             </Button>
             <Button type="button" variant="ghost" size="sm" onClick={onRenew} disabled={busy}>
-              <RefreshCw aria-hidden="true" />
+              <CalendarPlus aria-hidden="true" />
               تجديد
             </Button>
             <Button type="button" variant="ghost" size="icon-sm" aria-label="حذف العقد" onClick={onDelete} disabled={busy}>

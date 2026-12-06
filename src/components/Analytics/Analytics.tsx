@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Award, ContactRound, Download, Gavel, TrendingUp } from 'lucide-react';
+import { Award, ContactRound, FileOutput, Gavel, TrendingUp } from 'lucide-react';
 import { useChartPalette, softFill } from '../../lib/chart-tokens';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, LineElement, PointElement } from 'chart.js';
 import { Doughnut, Bar, Line } from 'react-chartjs-2';
@@ -7,7 +7,7 @@ import { Client, Prospect, Case, ActivityLog } from '../../types';
 import { subDays, subMonths, startOfMonth, endOfMonth, isWithinInterval } from 'date-fns';
 import { db } from '../../data/database';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDateTime, formatMonth, formatNumber } from '@/registry/naf/lib/format';
+import { formatDateTime, formatDecimal, formatMonth, formatNumber, formatPercent } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
@@ -374,7 +374,7 @@ export default function Analytics() {
               <option value="365">آخر سنة</option>
             </Select>
             <Button onClick={exportAnalytics} className="text-primary" variant="outline">
-              <Download className="h-5 w-5" />
+              <FileOutput className="h-5 w-5" aria-hidden="true" />
               تصدير
             </Button>
           </div>
@@ -429,7 +429,7 @@ export default function Analytics() {
             </div>
             <div>
               <p className="text-sm text-muted-foreground">نسبة كسب القضايا</p>
-              <p className="text-2xl font-bold text-foreground"><bdi>{formatNumber(kpis.winRate)}%</bdi></p>
+              <p className="text-2xl font-bold text-foreground"><bdi>{formatPercent(kpis.winRate)}</bdi></p>
             </div>
           </div>
         </Card>
@@ -498,15 +498,15 @@ export default function Analytics() {
                 </div>
                 <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">العملاء الحاليين</span>
-                  <span className="font-bold text-success"><bdi>{formatNumber(clients.filter(c => c.status === 'current').length)}</bdi></span>
+                  <span className="font-bold text-foreground"><bdi>{formatNumber(clients.filter(c => c.status === 'current').length)}</bdi></span>
                 </div>
                 <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">متوسط القضايا لكل عميل</span>
-                  <span className="font-bold text-primary">{kpis.avgCasesPerClient}</span>
+                  <span className="font-bold text-foreground"><bdi>{formatDecimal(kpis.avgCasesPerClient)}</bdi></span>
                 </div>
                 <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">معدل التحويل</span>
-                  <span className="font-bold text-info"><bdi>{formatNumber(kpis.conversionRate)}%</bdi></span>
+                  <span className="font-bold text-foreground"><bdi>{formatPercent(kpis.conversionRate)}</bdi></span>
                 </div>
               </div>
             </Card>
@@ -573,17 +573,17 @@ export default function Analytics() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">نمو العملاء (شهرياً)</span>
-                  <span className="font-medium text-success"><bdi>+{formatNumber(Math.round(kpis.totalClients / 6))}%</bdi></span>
+                  <span className="font-medium text-emphasis-strong"><bdi>+{formatPercent(Math.round(kpis.totalClients / 6))}</bdi></span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">معدل الاحتفاظ</span>
-                  <span className="font-medium text-primary">
-                    <bdi>{formatNumber(clients.length > 0 ? Math.round((clients.filter(c => c.status === 'current').length / clients.length) * 100) : 0)}%</bdi>
+                  <span className="font-medium text-foreground">
+                    <bdi>{formatPercent(clients.length > 0 ? Math.round((clients.filter(c => c.status === 'current').length / clients.length) * 100) : 0)}</bdi>
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">متوسط القضايا لكل عميل</span>
-                  <span className="font-medium text-info">{kpis.avgCasesPerClient}</span>
+                  <span className="font-medium text-foreground"><bdi>{formatDecimal(kpis.avgCasesPerClient)}</bdi></span>
                 </div>
               </div>
             </div>
@@ -593,17 +593,17 @@ export default function Analytics() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">معدل الإنجاز</span>
-                  <span className="font-medium text-success">
-                    <bdi>{formatNumber(cases.length > 0 ? Math.round((kpis.completedCases / cases.length) * 100) : 0)}%</bdi>
+                  <span className="font-medium text-foreground">
+                    <bdi>{formatPercent(cases.length > 0 ? Math.round((kpis.completedCases / cases.length) * 100) : 0)}</bdi>
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">القضايا النشطة</span>
-                  <span className="font-medium text-primary"><bdi>{formatNumber(kpis.activeCases)}</bdi></span>
+                  <span className="font-medium text-foreground"><bdi>{formatNumber(kpis.activeCases)}</bdi></span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">نسبة كسب القضايا</span>
-                  <span className="font-medium text-warning"><bdi>{formatNumber(kpis.winRate)}%</bdi></span>
+                  <span className="font-medium text-foreground"><bdi>{formatPercent(kpis.winRate)}</bdi></span>
                 </div>
               </div>
             </div>
@@ -613,17 +613,17 @@ export default function Analytics() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">معدل التحويل</span>
-                  <span className="font-medium text-info"><bdi>{formatNumber(kpis.conversionRate)}%</bdi></span>
+                  <span className="font-medium text-foreground"><bdi>{formatPercent(kpis.conversionRate)}</bdi></span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">العملاء المحتملين قيد المتابعة</span>
-                  <span className="font-medium text-primary">
+                  <span className="font-medium text-foreground">
                     <bdi>{formatNumber(prospects.filter(p => !stages.isClosed(p.prospectStatus)).length)}</bdi>
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">القيمة المتوقعة الإجمالية</span>
-                  <span className="font-medium text-success">
+                  <span className="font-medium text-foreground">
                     <Money value={prospects.reduce((sum, p) => sum + (p.expectedValue || 0), 0)} />
                   </span>
                 </div>

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Card } from '@/registry/naf/ui/card';
 import { Growth } from '../../types';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, formatPercent, isolate } from '@/registry/naf/lib/format';
 
 /* و`against` ما يُقارَن به: «الشهر الماضي» بلا فترة، و«الفترة السابقة» بها. */
 function trendLine(trend?: Growth, against = 'period') {
@@ -14,14 +14,14 @@ function trendLine(trend?: Growth, against = 'period') {
     const up = trend.percent >= 0;
     return {
       up,
-      figure: `${up ? '+' : '−'}${formatNumber(Math.abs(trend.percent))}%`,
+      figure: `${up ? '+' : '−'}${isolate(formatPercent(Math.abs(trend.percent)))}`,
       label: vs,
     };
   }
 
   /* لا نسبةَ من شهرٍ فارغ — لكنّ ثلاثةً جدداً خبرٌ يُقال. */
   if (trend.current > 0) {
-    return { up: true, figure: `+${formatNumber(trend.current)}`, label: here };
+    return { up: true, figure: `+${isolate(formatNumber(trend.current))}`, label: here };
   }
 
   return null;

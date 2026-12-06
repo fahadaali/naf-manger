@@ -4,7 +4,7 @@ import { Marketer, MarketerStats } from '../../types';
 import ProfileAvatar from '../Common/ProfileAvatar';
 import { db } from '../../data/database';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber, formatPhone } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPercent, formatPhone } from '@/registry/naf/lib/format';
 import { relationshipTypeLabel } from '../../lib/labels';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
@@ -174,7 +174,7 @@ export default function MarketerCard({ marketer, onViewDetails, onEdit, onDelete
           عرض التفاصيل
         </button>
         <div className="text-xs text-muted-foreground">
-          معدل النجاح: <bdi>{formatNumber(stats.conversionRate)}%</bdi>
+          معدل النجاح: <bdi>{formatPercent(stats.conversionRate)}</bdi>
         </div>
       </div>
     </Card>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, RotateCcw, TriangleAlert } from 'lucide-react';
+import { Download, Eraser, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { BasecampResetImpact } from '../../types';
@@ -79,8 +79,8 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-          <RotateCcw aria-hidden="true" />
-          ابدأ
+          <Eraser aria-hidden="true" />
+          بدء
         </Button>
       </Card>
     );
@@ -109,7 +109,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
       {done ? (
         <Alert>
           <span>
-            حُذفت {formatNumber(done.cases)} قضيةً مستوردة. الخطوةُ التالية: «معاينة» ثم «مزامنة» في لوح المزامنة أعلاه —
+            حُذفت <bdi>{formatNumber(done.cases)}</bdi> قضيةً مستوردة. الخطوةُ التالية: «معاينة» ثم «مزامنة» في لوح المزامنة أعلاه —
             وبعدها «اربط بالذكاء الاصطناعي الآن» في الربط بوافق.
           </span>
         </Alert>
@@ -119,7 +119,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
             <p className="font-medium text-foreground">١) نسخةٌ احتياطية</p>
             <Button variant="outline" size="sm" disabled={busy !== null} onClick={backup}>
               <Download aria-hidden="true" />
-              {backedUp ? 'نُزّلت — نزّلها ثانيةً' : 'نزّل نسخةً احتياطية'}
+              {backedUp ? 'تم التنزيل — تنزيلها ثانيةً' : 'تنزيل نسخة احتياطية'}
             </Button>
           </li>
 
@@ -130,20 +130,20 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
             </Button>
             {impact && (
               <ul className="list-disc ps-5 text-muted-foreground space-y-1">
-                <li>{formatNumber(impact.cases)} قضيةً مستوردة</li>
+                <li><bdi>{formatNumber(impact.cases)}</bdi> قضيةً مستوردة</li>
                 <li>
-                  منها: {formatNumber(impact.withFees)} عليها أتعاب، و{formatNumber(impact.withLawyer)} عليها محامٍ،
-                  و{formatNumber(impact.withAttachments)} فيها مرفقات، و{formatNumber(impact.withMarketer)} لمسوّق
+                  منها: {formatNumber(impact.withFees)} عليها أتعاب، و<bdi>{formatNumber(impact.withLawyer)}</bdi> عليها محامٍ،
+                  و<bdi>{formatNumber(impact.withAttachments)}</bdi> فيها مرفقات، و<bdi>{formatNumber(impact.withMarketer)}</bdi> لمسوّق
                 </li>
                 {payments.length > 0 ? payments.map(([source, entry]) => (
                   <li key={source}>
-                    {formatNumber(entry.count)} دفعة {SOURCE_LABEL[source] ?? source} — <Money value={entry.amount} />
+                    <bdi>{formatNumber(entry.count)}</bdi> دفعة {SOURCE_LABEL[source] ?? source} — <Money value={entry.amount} />
                   </li>
                 )) : <li>لا دفعات</li>}
-                <li>{formatNumber(impact.commissions.count)} دفعةَ عمولة — <Money value={impact.commissions.amount} /></li>
-                <li>{formatNumber(impact.wafeqReturned)} دفعةً من وافق ترجع «بلا قضية»</li>
+                <li><bdi>{formatNumber(impact.commissions.count)}</bdi> دفعةَ عمولة — <Money value={impact.commissions.amount} /></li>
+                <li><bdi>{formatNumber(impact.wafeqReturned)}</bdi> دفعةً من وافق ترجع «بلا قضية»</li>
                 <li>
-                  {formatNumber(impact.conflicts)} اختلافاً و{formatNumber(impact.reviews)} سؤالَ مراجعة قديماً
+                  <bdi>{formatNumber(impact.conflicts)}</bdi> اختلافاً و<bdi>{formatNumber(impact.reviews)}</bdi> سؤالَ مراجعة قديماً
                 </li>
               </ul>
             )}
@@ -167,7 +167,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
                 disabled={busy !== null || !impact || phrase.trim() !== PHRASE}
                 onClick={reset}
               >
-                {busy === 'reset' ? 'جارٍ الحذف' : 'احذف المستورد'}
+                {busy === 'reset' ? 'جارٍ الحذف' : 'حذف المستورد'}
               </Button>
               <Button variant="ghost" size="sm" disabled={busy !== null} onClick={() => setOpen(false)}>
                 إلغاء

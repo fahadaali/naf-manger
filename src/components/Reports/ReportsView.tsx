@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, ChartColumn, Eye, Files, Funnel, Pencil, Plus, Share2, Table2, Trash2 } from 'lucide-react';
+import { CalendarClock, ChartColumn, Eye, Files, Funnel, Pencil, Plus, Share2, Table2, Trash2 } from 'lucide-react';
 import { CustomReport } from '../../types';
 import ReportBuilder from './ReportBuilder';
 import ReportViewer from './ReportViewer';
@@ -230,7 +230,7 @@ export default function ReportsView() {
                           )}
                           {report.schedule?.enabled && (
                             <Badge variant="info">
-                              <Calendar aria-hidden="true" />
+                              <CalendarClock aria-hidden="true" />
                               مجدول
                             </Badge>
                           )}

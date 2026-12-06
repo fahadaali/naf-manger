@@ -23,6 +23,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import UnitInput from '../Common/UnitInput';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface ProspectModalProps {
   prospect?: Prospect;
@@ -83,7 +84,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
     if (!formData.email.trim()) {
       newErrors.email = 'البريد الإلكتروني مطلوب';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'البريد الإلكتروني غير صحيح';
+      newErrors.email = 'أدخل بريداً إلكترونياً صحيحاً';
     }
 
     if (formData.clientType === 'company' && !formData.commercialRegister.trim()) {
@@ -171,7 +172,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                  <p className="text-foreground">{prospect.idNumber}</p>
+                  <p className="text-foreground"><bdi>{prospect.idNumber}</bdi></p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الجوال</label>
@@ -222,7 +223,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                      <p className="text-foreground">{prospect.legalRepresentative.idNumber}</p>
+                      <p className="text-foreground"><bdi>{prospect.legalRepresentative.idNumber}</bdi></p>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground">وسيلة التواصل</label>
@@ -302,7 +303,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('fullName', e.target.value)}
                aria-invalid={!!errors.fullName} />
               {errors.fullName && (
-                <p className="text-destructive text-sm mt-1">{errors.fullName}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.fullName}</FieldMessage>
               )}
             </div>
 
@@ -318,7 +319,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                 placeholder="اختياري"
                aria-invalid={!!errors.idNumber} />
               {errors.idNumber && (
-                <p className="text-destructive text-sm mt-1">{errors.idNumber}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.idNumber}</FieldMessage>
               )}
             </div>
 
@@ -352,7 +353,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                aria-invalid={!!errors.phone} />
               {errors.phone && (
-                <p className="text-destructive text-sm mt-1">{errors.phone}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.phone}</FieldMessage>
               )}
             </div>
 
@@ -370,7 +371,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('email', e.target.value)}
                aria-invalid={!!errors.email} />
               {errors.email && (
-                <p className="text-destructive text-sm mt-1">{errors.email}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.email}</FieldMessage>
               )}
             </div>
 
@@ -456,7 +457,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                   onChange={(e) => handleInputChange('commercialRegister', e.target.value)}
                  aria-invalid={!!errors.commercialRegister} />
                 {errors.commercialRegister && (
-                  <p className="text-destructive text-sm mt-1">{errors.commercialRegister}</p>
+                  <FieldMessage tone="error" className="mt-1">{errors.commercialRegister}</FieldMessage>
                 )}
               </div>
 
