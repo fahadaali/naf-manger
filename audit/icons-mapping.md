@@ -88,3 +88,11 @@
 - `Eye` لـ«المعاينة والحفظ»، و`Eye` = إظهار، ولا «معاينة» مسجّلة.
 
 المقترح `Funnel` للتصفية (ثقة متوسطة)، والخطوتان الأخريان تحتاجان قراراً.
+
+## ٧. قرارات المالك — الدفعة الثانية (naf-ui PR #112 عند `47aca20`، غير مدموج)
+
+| الموضع | الحالي | يصير |
+|---|---|---|
+| `BasecampTimeline.tsx:23` (رسالة) | `Megaphone` | `MessageSquareQuote` |
+| `BasecampTimeline.tsx:25` (مستند) | `FileText` | `File` |
+| `ReportBuilder.tsx:153-157` (خطوات المعالج) | `Settings` و`Table2` و`Plus` و`ChartColumn` و`Eye` | لا أيقونة لكل خطوة: رقمها واسمها، و`Check` عند اكتمالها، و`CircleAlert` عند فشلها (قاعدة سجلّ) |
