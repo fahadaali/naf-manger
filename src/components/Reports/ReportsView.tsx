@@ -13,7 +13,7 @@ import ProBonoReport from './ProBonoReport';
 import { Card } from '@/registry/naf/ui/card';
 import { confirmDialog } from '@/registry/naf/ui/dialogs';
 import { Badge } from '@/registry/naf/ui/badge';
-import { useNotice, SAVE_FAILED, DELETE_FAILED } from '../../lib/use-notice';
+import { useNotice } from '@/registry/naf/ui/notice';
 
 export default function ReportsView() {
   const [reports, setReports] = useState<CustomReport[]>([]);
@@ -71,7 +71,7 @@ export default function ReportsView() {
       setEditingReport(null);
     } catch (error) {
       console.error('Error saving report:', error);
-      showNotice(SAVE_FAILED);
+      showNotice('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة', 'error');
     }
   };
 
@@ -82,7 +82,7 @@ export default function ReportsView() {
       await loadReports();
     } catch (error) {
       console.error('Error deleting report:', error);
-      showNotice(DELETE_FAILED);
+      showNotice('تعذّر الحذف. تحقّق من الاتصال وأعد المحاولة', 'error');
     }
   };
 

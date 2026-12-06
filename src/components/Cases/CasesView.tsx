@@ -21,7 +21,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
-import { useNotice, SAVE_FAILED } from '../../lib/use-notice';
+import { useNotice } from '@/registry/naf/ui/notice';
 
 /* القضيةُ المقدَّمة مجاناً تطوّعاً — تُعلَّم في البطاقة والجدول معاً. */
 function ProBonoBadge() {
@@ -204,7 +204,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving case:', error);
-        showNotice(SAVE_FAILED);
+        showNotice('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة', 'error');
       }
     };
     
