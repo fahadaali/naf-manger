@@ -9,7 +9,7 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Input } from '@/registry/naf/ui/input';
 import { Money } from '@/registry/naf/currency/money';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber } from '@/registry/naf/lib/format';
 
 /* ═══ إعادةُ الاستيراد من الصفر ═══
  *
@@ -109,8 +109,8 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
       {done ? (
         <Alert>
           <span>
-            حُذفت <bdi>{formatNumber(done.cases)}</bdi> قضيةً مستوردة. الخطوةُ التالية: «معاينة» ثم «مزامنة» في لوح المزامنة أعلاه —
-            وبعدها «اربط بالذكاء الاصطناعي الآن» في الربط بوافق.
+            حُذفت {formatCount(done.cases, COUNT_FORMS.case)} مستوردة. الخطوةُ التالية: «معاينة» ثم «مزامنة» في لوح المزامنة أعلاه —
+            وبعدها «ربط بالذكاء الاصطناعي الآن» في الربط بوافق.
           </span>
         </Alert>
       ) : (
@@ -130,20 +130,20 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
             </Button>
             {impact && (
               <ul className="list-disc ps-5 text-muted-foreground space-y-1">
-                <li><bdi>{formatNumber(impact.cases)}</bdi> قضيةً مستوردة</li>
+                <li>{formatCount(impact.cases, COUNT_FORMS.case)} مستوردة</li>
                 <li>
                   منها: {formatNumber(impact.withFees)} عليها أتعاب، و<bdi>{formatNumber(impact.withLawyer)}</bdi> عليها محامٍ،
                   و<bdi>{formatNumber(impact.withAttachments)}</bdi> فيها مرفقات، و<bdi>{formatNumber(impact.withMarketer)}</bdi> لمسوّق
                 </li>
                 {payments.length > 0 ? payments.map(([source, entry]) => (
                   <li key={source}>
-                    <bdi>{formatNumber(entry.count)}</bdi> دفعة {SOURCE_LABEL[source] ?? source} — <Money value={entry.amount} />
+                    {formatCount(entry.count, COUNT_FORMS.payment)} {SOURCE_LABEL[source] ?? source} — <Money value={entry.amount} />
                   </li>
                 )) : <li>لا دفعات</li>}
                 <li><bdi>{formatNumber(impact.commissions.count)}</bdi> دفعةَ عمولة — <Money value={impact.commissions.amount} /></li>
-                <li><bdi>{formatNumber(impact.wafeqReturned)}</bdi> دفعةً من وافق ترجع «بلا قضية»</li>
+                <li>{formatCount(impact.wafeqReturned, COUNT_FORMS.payment)} من وافق ترجع «بلا قضية»</li>
                 <li>
-                  <bdi>{formatNumber(impact.conflicts)}</bdi> اختلافاً و<bdi>{formatNumber(impact.reviews)}</bdi> سؤالَ مراجعة قديماً
+                  {formatCount(impact.conflicts, COUNT_FORMS.difference)} و<bdi>{formatNumber(impact.reviews)}</bdi> سؤالَ مراجعة قديماً
                 </li>
               </ul>
             )}

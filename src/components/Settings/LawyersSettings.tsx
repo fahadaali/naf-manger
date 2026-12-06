@@ -10,7 +10,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount } from '@/registry/naf/lib/format';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* ═══ المحامون ═══
@@ -162,7 +162,7 @@ export default function LawyersSettings() {
                   {lawyer.title && <span className="text-sm text-muted-foreground"> · {lawyer.title}</span>}
                 </p>
                 <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-2">
-                  <span><bdi>{formatNumber(lawyer.openCases)}</bdi> قضيةً جارية</span>
+                  <span>{formatCount(lawyer.openCases, COUNT_FORMS.case)} جارية</span>
                   {lawyer.memberId
                     ? <Badge variant="outline">له حساب: {members.find((member) => member.id === lawyer.memberId)?.name ?? '—'}</Badge>
                     : <Badge variant="outline">بلا حساب</Badge>}
