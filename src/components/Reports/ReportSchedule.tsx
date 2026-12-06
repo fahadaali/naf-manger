@@ -6,6 +6,7 @@ import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { formatDateTime } from '@/registry/naf/lib/format';
 
 type Schedule = NonNullable<CustomReport['schedule']>;
 
@@ -123,7 +124,7 @@ export default function ReportSchedule({
           )}
 
           {value.lastSentAt && (
-            <p className="text-xs text-muted-foreground">آخرُ إرسال: <bdi>{new Date(value.lastSentAt).toLocaleString('ar-SA-u-nu-latn')}</bdi></p>
+            <p className="text-xs text-muted-foreground">آخرُ إرسال: <bdi>{formatDateTime(value.lastSentAt)}</bdi></p>
           )}
         </>
       )}

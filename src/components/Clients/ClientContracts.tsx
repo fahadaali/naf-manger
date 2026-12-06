@@ -12,6 +12,7 @@ import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
 import { confirmDialog, promptDialog } from '../../lib/dialogs';
+import UnitInput from '../Common/UnitInput';
 
 const FREQUENCIES: ContractFrequency[] = ['monthly', 'quarterly', 'semiannual', 'annual'];
 
@@ -239,8 +240,8 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
               </Select>
             </label>
             <label className="block text-sm">
-              <span className="block font-medium text-foreground mb-1">مبلغ الدفعة بالريال</span>
-              <Input type="number" min="0" value={draft.amount} onChange={(e) => setField('amount', e.target.value)} placeholder="5000" />
+              <span className="block font-medium text-foreground mb-1">مبلغ الدفعة</span>
+              <UnitInput unit="riyal" type="number" min="0" value={draft.amount} onChange={(e) => setField('amount', e.target.value)} placeholder="5000" />
             </label>
           </div>
 

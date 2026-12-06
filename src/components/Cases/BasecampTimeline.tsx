@@ -3,7 +3,7 @@ import { CircleCheck, ExternalLink, File, History, ListTodo, type LucideIcon, Me
 import { db } from '../../data/database';
 import { CaseTimeline } from '../../types';
 import { Button } from '@/registry/naf/ui/button';
-import { formatDate, formatTime } from '@/registry/naf/lib/format';
+import { formatDayHeading, formatTime } from '@/registry/naf/lib/format';
 
 const ERRORS: Record<string, string> = {
   not_configured: 'ربطُ بيسكامب غير مُعدّ',
@@ -26,26 +26,10 @@ const DONE = { icon: CircleCheck, tone: 'bg-success-soft text-success-strong' };
 
 const FIRST = 5;
 
-/* «اليوم» و«أمس» ثم التاريخ — بتقويم الجهاز لا بتوقيت الخادم. */
-const dayKey = (at: Date) => `${at.getFullYear()}-${at.getMonth()}-${at.getDate()}`;
-function dayLabel(at: Date): string {
-  const today = new Date();
-  const yesterday = new Date(today);
-  yesterday.setDate(today.getDate() - 1);
-  if (dayKey(at) === dayKey(today)) return 'اليوم';
-  if (dayKey(at) === dayKey(yesterday)) return 'أمس';
-  return formatDate(at);
-}
-
-/* وقتٌ نسبيّ لما قرُب، والساعةُ لما بعُد في اليوم نفسِه. */
-const relative = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' });
-function sinceLabel(at: Date): string {
-  const minutes = Math.round((Date.now() - at.getTime()) / 60000);
-  if (minutes < 1) return 'الآن';
-  if (minutes < 60) return relative.format(-minutes, 'minute');
-  if (minutes < 24 * 60) return relative.format(-Math.round(minutes / 60), 'hour');
-  return formatTime(at);
-}
+/* «اليوم» و«أمس» ثم التاريخ عناوينَ للأيام، والساعةُ داخل الحدث — من
+   `naf-format` بتوقيت الرياض. ولا وقتٌ نسبيّ («منذ ٥ دقائق»): ممنوعٌ في
+   naf-terms.md §٥، يفرض على قارئه حساباً ويتقادم والصفحة مفتوحة. */
+const dayLabel = (at: Date) => formatDayHeading(at);
 
 function EventCard({ event }: { event: TimelineEvent }) {
   const at = new Date(event.at);
@@ -66,7 +50,7 @@ function EventCard({ event }: { event: TimelineEvent }) {
         {event.excerpt && <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{event.excerpt}</p>}
         <p className="mt-1 text-xs text-muted-foreground">
           {event.author && <>{event.author} · </>}
-          <bdi>{sinceLabel(at)}</bdi>
+          <bdi>{formatTime(at)}</bdi>
         </p>
       </div>
       {event.url && <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}

@@ -21,6 +21,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
+import UnitInput from '../Common/UnitInput';
 
 interface MarketerModalProps {
   marketer?: Marketer;
@@ -480,8 +481,9 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                       </Select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ بالريال</label>
-                      <Input
+                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ</label>
+                      <UnitInput
+                        unit="riyal"
                         type="number"
                         min="0"
                         step="0.01"

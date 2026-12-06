@@ -12,6 +12,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
 import { confirmDialog } from '../../lib/dialogs';
+import UnitInput from '../Common/UnitInput';
 
 /* طرقُ الدفع كما يقولها المكتب — نصٌّ يُحفظ كما هو، لا رمزٌ تقرؤه إحصاءات. */
 const METHODS = ['تحويل بنكي', 'نقد', 'شيك', 'بطاقة'];
@@ -135,8 +136,9 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
         <div className="bg-card rounded-lg border p-3 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1">المبلغ بالريال</label>
-              <Input
+              <label className="block text-sm font-medium text-foreground mb-1">المبلغ</label>
+              <UnitInput
+                unit="riyal"
                 type="number"
                 min="0"
                 step="0.01"

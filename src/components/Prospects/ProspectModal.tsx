@@ -22,6 +22,7 @@ import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
+import UnitInput from '../Common/UnitInput';
 
 interface ProspectModalProps {
   prospect?: Prospect;
@@ -418,9 +419,10 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                القيمة المتوقعة بالريال
+                القيمة المتوقعة
               </label>
-              <Input
+              <UnitInput
+                unit="riyal"
                 type="number"
                 value={formData.expectedValue}
                 onChange={(e) => handleInputChange('expectedValue', e.target.value)}
