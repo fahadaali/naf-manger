@@ -38,7 +38,7 @@ export default function Header({ currentView, onNavigate }: HeaderProps) {
         <Breadcrumbs items={[{ label: 'إدارة العملاء' }, { label: sectionLabel(currentView) }]} />
       </HeaderStart>
       <HeaderEnd>
-        <NotificationBell onNavigate={onNavigate} />
+        <NotificationBell placement="header" onNavigate={onNavigate} />
         <AccountMenu
           name={user?.name || null}
           role={roleLabel(user?.role)}

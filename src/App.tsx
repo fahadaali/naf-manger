@@ -4,6 +4,7 @@ import type { ViewFilter } from './types';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Sidebar from './components/Layout/Sidebar';
 import Header from './components/Layout/Header';
+import NotificationBell from './components/Layout/NotificationBell';
 import Dashboard from './components/Dashboard/Dashboard';
 import ClientsView from './components/Clients/ClientsView';
 import ProspectsView from './components/Prospects/ProspectsView';
@@ -141,6 +142,8 @@ function AppContent() {
         currentId={rail.currentId}
         mark={<NafLogo variant="mark" onSurface="deep" className="h-8" />}
       >
+        {/* الإشعارات على الجوال بندٌ في الشريط قبل «الإعدادات»؛ وعلى الشاشة الواسعة في الترويسة. */}
+        <NotificationBell placement="rail" onNavigate={(view) => navigate(view)} />
         {hasSettings && (
           <RailItem
             href="#"

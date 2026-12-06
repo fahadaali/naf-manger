@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Archive, Banknote, ChartColumn, CircleCheck, CircleSlash, TriangleAlert, User } from 'lucide-react';
+import { Archive, Banknote, CircleCheck, CircleSlash, TrendingUp, TriangleAlert, User } from 'lucide-react';
 import { Case, CommissionPayment, Marketer, MarketerStats } from '../../types';
 /* date-fns هنا لقيمة <input type="date"> وحدها: الوسم يقبل yyyy-MM-dd
    ولا يقبل غيرها، وهي صيغة نقل لا صيغة عرض. كل تاريخ يقرؤه المستخدم
@@ -333,7 +333,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
             {/* Performance Dashboard */}
             <div className="bg-primary-soft rounded-lg p-4">
               <h3 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
-                <ChartColumn className="h-5 w-5" />
+                <TrendingUp className="h-5 w-5" />
                 لوحة الأداء
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

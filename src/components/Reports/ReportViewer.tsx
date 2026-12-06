@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChartColumn, FileOutput, Pencil, Table2, TriangleAlert, X } from 'lucide-react';
+import { ChartNoAxesColumn, FileOutput, Pencil, Table2, TriangleAlert, X } from 'lucide-react';
 import { chartPalette } from '../../lib/chart-tokens';
 import { CustomReport, ReportResult } from '../../types';
 import { db } from '../../data/database';
@@ -141,7 +141,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <ChartColumn className="h-4 w-4" />
+                <ChartNoAxesColumn className="h-4 w-4" />
               </button>
             </div>
             
@@ -255,7 +255,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
                 />
               ) : (
                 <div className="text-center py-12">
-                  <ChartColumn className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <ChartNoAxesColumn className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                   <p className="text-muted-foreground">يظهر الرسم بعد أول مجموعة مكتملة من البيانات.</p>
                 </div>
               )}

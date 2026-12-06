@@ -37,7 +37,7 @@ const VERB = {
   update: { past: 'عُدِّل', suffix: 'updated' },
   delete: { past: 'حُذف', suffix: 'deleted' },
   archive: { past: 'أُرشف', suffix: 'archived' },
-  restore: { past: 'أُرجع من الأرشيف', suffix: 'restored' },
+  restore: { past: 'استُعيد', suffix: 'restored' },
 };
 
 /* ما يُعرَف به الصفُّ في الرسالة: اسمُ الموكّل، ورقمُ القضية. ويُقرأ من
