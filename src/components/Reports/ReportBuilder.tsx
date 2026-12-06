@@ -196,7 +196,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                 onClick={() => setCurrentStep(step.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-start transition-colors ${
                   currentStep === step.id
-                    ? 'bg-primary-soft text-primary-strong border border-primary/30'
+                    ? 'bg-primary-soft text-primary-strong border border-border'
                     : 'text-muted-foreground hover:bg-muted'
                 }`}
               >
@@ -324,7 +324,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                       return field ? (
                         <div
                           key={fieldId}
-                          className="flex items-center justify-between p-3 bg-primary-soft border border-primary/30 rounded-lg"
+                          className="flex items-center justify-between p-3 bg-primary-soft border border-border rounded-lg"
                         >
                           <span className="font-medium text-primary-strong">{field.name}</span>
                           <Button onClick={() => handleFieldToggle(fieldId)} variant="link">
@@ -494,7 +494,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                 )}
               </div>
               
-              <div className="bg-primary-soft border border-primary/30 rounded-lg p-4">
+              <div className="bg-primary-soft border border-border rounded-lg p-4">
                 <h4 className="font-medium text-primary-strong mb-2">ملخص التقرير</h4>
                 <ul className="list-disc ps-5 text-sm text-primary-strong space-y-1">
                   <li>الاسم: {reportData.name}</li>

@@ -461,7 +461,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
         {/* بعد الإنشاء: الرابط والرقم — وهما الفائدة كلُّها. وكانت النافذة
             تُغلق على `alert` فيضيع الرابط قبل أن يُنسخ. */}
         {meeting && (
-          <div className="mx-6 mb-2 bg-success-soft border border-success/30 rounded-lg p-4 space-y-3">
+          <div className="mx-6 mb-2 bg-success-soft border border-border rounded-lg p-4 space-y-3">
             <p className="font-semibold text-success-strong">أُنشئ الاجتماع</p>
             {/* والدعوةُ أُرسلت بالبريد إن رُبط — والنسخُ باقٍ لمن يرسلها بنفسه. */}
             {meeting.invitationSent && (

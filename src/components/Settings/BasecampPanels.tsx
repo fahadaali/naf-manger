@@ -474,7 +474,7 @@ export function PreviewPanel({
               </thead>
               <tbody>
                 {preview.plans.map((plan) => (
-                  <tr key={plan.projectId} className="border-b border-border/50 align-top">
+                  <tr key={plan.projectId} className="border-b border-border align-top">
                     <td className="py-3">{plan.projectName}</td>
                     <td className="py-3">
                       {plan.client ? (

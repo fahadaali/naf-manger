@@ -236,7 +236,7 @@ function ImportPanel<T>({
     }
   };
 
-  const soft = tone === 'primary' ? 'bg-primary-soft border-primary/30' : 'bg-success-soft border-success/30';
+  const soft = tone === 'primary' ? 'bg-primary-soft border-border' : 'bg-success-soft border-border';
   const solid = tone === 'primary' ? 'bg-primary' : 'bg-success';
   const fg = tone === 'primary' ? 'text-primary-foreground' : 'text-success-foreground';
   const strong = tone === 'primary' ? 'text-primary-strong' : 'text-success-strong';

@@ -49,7 +49,7 @@ export default function ProspectsBoard({ prospects, statuses, canMove, onOpen, o
             key={status}
             aria-label={status}
             className={`flex-none w-72 rounded-xl border p-3 space-y-3 transition-colors ${
-              isOver ? 'border-primary bg-primary-soft' : 'border-border bg-muted/40'
+              isOver ? 'border-primary bg-primary-soft' : 'border-border bg-muted'
             }`}
             onDragOver={(event) => {
               if (!canMove || !dragging) return;

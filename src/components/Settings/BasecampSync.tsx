@@ -358,7 +358,7 @@ export default function BasecampSync() {
                 </thead>
                 <tbody>
                   {projects.map((project) => (
-                    <tr key={project.projectId} className="border-b border-border/50">
+                    <tr key={project.projectId} className="border-b border-border">
                       <td className="py-3">
                         <div className="flex items-center gap-2">
                           <a

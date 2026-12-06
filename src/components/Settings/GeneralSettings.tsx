@@ -260,7 +260,7 @@ export default function GeneralSettings() {
           {[
             { cls: 'bg-primary text-primary-foreground', label: 'أساسي' },
             { cls: 'bg-secondary text-secondary-foreground', label: 'ثانوي' },
-            { cls: 'bg-accent text-accent-foreground', label: 'تمييز' },
+            { cls: 'bg-emphasis text-emphasis-foreground', label: 'تمييز' },
             { cls: 'bg-success text-success-foreground', label: 'نجاح' },
             { cls: 'bg-warning text-warning-foreground', label: 'تحذير' },
             { cls: 'bg-destructive text-destructive-foreground', label: 'خطأ' },

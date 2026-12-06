@@ -264,7 +264,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
 
         {/* Applied Filters */}
         {report.filters && report.filters.length > 0 && (
-          <div className="mt-6 bg-primary-soft border border-primary/30 rounded-lg p-4">
+          <div className="mt-6 bg-primary-soft border border-border rounded-lg p-4">
             <h3 className="font-medium text-primary-strong mb-2">الفلاتر المطبقة:</h3>
             <div className="space-y-1">
               {report.filters.map((filter, index) => (

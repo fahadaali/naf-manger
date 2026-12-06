@@ -342,17 +342,24 @@ export default function DataExport() {
     }
 
     /* نافذةٌ مستقلّة بأنماطها: أنماطُ المنصة مبنيّةٌ للشاشة، وجدولٌ عريض
-       يُقصّ في الورقة. وهذه أنماطُ طباعةٍ وحدها. */
+       يُقصّ في الورقة. وهذه أنماطُ طباعةٍ وحدها.
+
+       استثناء الطباعة في CLAUDE.md §1: المستند في نافذته لا يقرأ ‎var(--…)‎
+       ويبقى فاتحاً في كل وضع، فالقيم مكتوبة هنا وحدها ولا تتسرّب إلى الواجهة.
+       وهي مرآة القيم الفاتحة في naf-theme.css (v2.32.0) محوّلةً إلى sRGB:
+       النصّ ‎--foreground‎ ‎#1B1E24‎، والثانوي ‎--muted-foreground‎ ‎#5F636A‎،
+       والحدود ‎--border‎ ‎#D2D4D7‎، ورأس الجدول ‎--primary‎ ‎#222F3F‎ بنصّ
+       ‎--primary-foreground‎ ‎#FFFFFF‎. تتغيّر معها إن تغيّرت. */
     win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>تقرير بيانات ${escapeHtml(settingsName)}</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 24px; color: #111; }
+  body { font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif; margin: 24px; color: #1B1E24; }
   h1 { font-size: 20px; margin: 0 0 4px; }
-  .meta { color: #555; font-size: 12px; margin-bottom: 24px; }
+  .meta { color: #5F636A; font-size: 12px; margin-bottom: 24px; }
   h2 { font-size: 15px; margin: 24px 0 8px; page-break-after: avoid; }
   table { width: 100%; border-collapse: collapse; font-size: 11px; }
-  th, td { border: 1px solid #bbb; padding: 5px 7px; text-align: start; }
-  thead th { background: #eee; }
+  th, td { border: 1px solid #D2D4D7; padding: 5px 7px; text-align: start; }
+  thead th { background: #222F3F; color: #FFFFFF; }
   tr { page-break-inside: avoid; }
   @page { size: A4 landscape; margin: 12mm; }
 </style></head><body>
@@ -638,7 +645,7 @@ ${tables}
       </div>
 
       {/* Migration Notice */}
-      <div className="bg-warning-soft border border-warning/30 rounded-lg p-4">
+      <div className="bg-warning-soft border border-border rounded-lg p-4">
         <h4 className="font-medium text-warning-strong mb-2">ملاحظة مهمة حول قاعدة البيانات:</h4>
         <ul className="list-disc ps-5 text-sm text-warning-strong space-y-2">
           <li>بيانات المنصة كلُّها في قاعدة D1 المركزية — مشتركة بين جميع المستخدمين</li>

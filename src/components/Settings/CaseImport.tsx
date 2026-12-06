@@ -104,7 +104,7 @@ export default function CaseImport() {
   const flagged = (preview?.rows ?? []).filter((row) => row.status === 'rejected' || row.warnings.length);
 
   return (
-    <div className="rounded-2xl p-8 border bg-info-soft border-info/30 max-w-4xl mx-auto">
+    <div className="rounded-2xl p-8 border bg-info-soft border-border max-w-4xl mx-auto">
       <div className="text-center mb-6">
         <div className="w-16 h-16 bg-info rounded-full flex items-center justify-center mx-auto mb-4">
           <Briefcase className="h-8 w-8 text-info-foreground" />

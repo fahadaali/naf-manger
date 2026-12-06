@@ -18,13 +18,13 @@ type TimelineEvent = CaseTimeline['events'][number];
 
 /* أيقونةٌ ولونٌ لكلّ نوع — من توكنات ناف، لا ألوانٌ خام. */
 const KIND: Record<string, { icon: LucideIcon; tone: string }> = {
-  Todo: { icon: ListTodo, tone: 'bg-info/10 text-info' },
-  Comment: { icon: MessageSquare, tone: 'bg-primary/10 text-primary' },
-  Message: { icon: Megaphone, tone: 'bg-warning/10 text-warning' },
+  Todo: { icon: ListTodo, tone: 'bg-info-soft text-info-strong' },
+  Comment: { icon: MessageSquare, tone: 'bg-primary-soft text-primary-strong' },
+  Message: { icon: Megaphone, tone: 'bg-warning-soft text-warning-strong' },
   Upload: { icon: Paperclip, tone: 'bg-muted text-muted-foreground' },
   Document: { icon: FileText, tone: 'bg-muted text-muted-foreground' },
 };
-const DONE = { icon: CircleCheck, tone: 'bg-success/10 text-success' };
+const DONE = { icon: CircleCheck, tone: 'bg-success-soft text-success-strong' };
 
 const FIRST = 5;
 

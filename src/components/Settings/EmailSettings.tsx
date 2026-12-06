@@ -244,7 +244,7 @@ export default function EmailSettings() {
       </div>
 
       {/* معلومات مساعدة */}
-      <div className="bg-primary-soft border border-primary/30 rounded-lg p-4">
+      <div className="bg-primary-soft border border-border rounded-lg p-4">
         <h4 className="font-medium text-primary-strong mb-2">معلومات مهمة:</h4>
         <ul className="list-disc ps-5 text-sm text-primary-strong space-y-1">
           <li>تأكد من تفعيل SMTP في إعدادات البريد الإلكتروني لدى مزود الخدمة</li>
@@ -293,8 +293,8 @@ export default function EmailSettings() {
       {/* حالة الخادم */}
       <div className={`border rounded-lg p-4 ${
         settings?.host && settings?.user && settings?.password 
-          ? 'bg-success-soft border-success/30' 
-          : 'bg-primary-soft border-primary/30'
+          ? 'bg-success-soft border-border' 
+          : 'bg-primary-soft border-border'
       }`}>
         <h4 className={`font-medium mb-2 ${
           settings?.host && settings?.user && settings?.password 
@@ -336,7 +336,7 @@ export default function EmailSettings() {
       </div>
 
       {/* تعليمات تشغيل الخادم */}
-      <div className="bg-warning-soft border border-warning/30 rounded-lg p-4">
+      <div className="bg-warning-soft border border-border rounded-lg p-4">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0">
             <div className="w-6 h-6 bg-warning-soft rounded-full flex items-center justify-center">

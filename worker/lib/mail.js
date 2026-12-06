@@ -31,6 +31,12 @@ export const escapeHtml = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+/* استثناء البريد في CLAUDE.md §1: عملاء البريد لا يقرؤون ‎var(--…)‎ ولا
+ * الخصائص المنطقية، فالقيم والاتجاه الفيزيائي (‎text-align:right‎ للعربية)
+ * مكتوبة هنا وحدها. والقيم مرآة الفاتح في naf-theme.css (v2.32.0) محوّلةً
+ * إلى sRGB: النصّ الثانوي ‎--muted-foreground‎ ‎#5F636A‎، والحدود ‎--border‎
+ * ‎#D2D4D7‎. والخطّ سطرُ البريد المسجّل. تتغيّر معها إن تغيّرت. */
+
 /**
  * قالبٌ واحد للرسائل كلِّها: عربيٌّ من اليمين، عنوانٌ وأسطر.
  *
@@ -41,16 +47,16 @@ export function renderMail(title, lines, table = null) {
   const body = lines
     .map((line) => `<p style="margin:0 0 8px">${escapeHtml(line).replace(/\n/g, '<br>')}</p>`)
     .join('') + renderTable(table);
-  return `<!doctype html><html lang="ar" dir="rtl"><body style="font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:1.7">
+  return `<!doctype html><html lang="ar" dir="rtl"><body style="font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:1.7">
 <h2 style="margin:0 0 12px">${escapeHtml(title)}</h2>${body}
-<p style="margin-top:16px;color:#888;font-size:12px">نظام إدارة العملاء — شركة ناف</p></body></html>`;
+<p style="margin-top:16px;color:#5F636A;font-size:12px">نظام إدارة العملاء — شركة ناف</p></body></html>`;
 }
 
 /* جدولٌ — للتقارير المجدولة. خلاياه نصوصٌ تُهرَّب كبقية الرسالة. */
 function renderTable(table) {
   if (!table?.headers?.length) return '';
   const cell = (value, tag) =>
-    `<${tag} style="border:1px solid #ddd;padding:4px 8px;text-align:right">${escapeHtml(value ?? '')}</${tag}>`;
+    `<${tag} style="border:1px solid #D2D4D7;padding:4px 8px;text-align:right">${escapeHtml(value ?? '')}</${tag}>`;
   const head = `<tr>${table.headers.map((header) => cell(header, 'th')).join('')}</tr>`;
   const rows = (table.rows ?? []).map((row) => `<tr>${row.map((value) => cell(value, 'td')).join('')}</tr>`).join('');
   return `<table style="border-collapse:collapse;margin-top:8px;font-size:13px">${head}${rows}</table>`;

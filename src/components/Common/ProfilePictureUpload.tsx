@@ -124,7 +124,7 @@ export default function ProfilePictureUpload({
 
         {/* Loading indicator */}
         {isUploading && (
-          <div className="absolute inset-0 bg-card/75 rounded-full flex items-center justify-center">
+          <div className="absolute inset-0 bg-overlay rounded-full flex items-center justify-center">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
           </div>
         )}

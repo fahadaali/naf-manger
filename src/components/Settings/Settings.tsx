@@ -146,10 +146,10 @@ export default function Settings() {
    */
   const getColorClasses = (color: string, variant: 'soft' | 'text' | 'border') => {
     const colors = {
-      blue: { soft: 'bg-primary-soft', text: 'text-primary', border: 'border-primary/30' },
-      purple: { soft: 'bg-info-soft', text: 'text-info', border: 'border-info/30' },
-      green: { soft: 'bg-success-soft', text: 'text-success', border: 'border-success/30' },
-      amber: { soft: 'bg-warning-soft', text: 'text-warning', border: 'border-warning/30' }
+      blue: { soft: 'bg-primary-soft', text: 'text-primary', border: 'border-border' },
+      purple: { soft: 'bg-info-soft', text: 'text-info', border: 'border-border' },
+      green: { soft: 'bg-success-soft', text: 'text-success', border: 'border-border' },
+      amber: { soft: 'bg-warning-soft', text: 'text-warning', border: 'border-border' }
     };
     return colors[color as keyof typeof colors]?.[variant] || colors.blue[variant];
   };
@@ -360,7 +360,7 @@ export default function Settings() {
                 <CenterLink>إدارة الأمان في المركز</CenterLink>
               </div>
 
-              <div className="bg-info-soft rounded-2xl p-8 border border-info/30">
+              <div className="bg-info-soft rounded-2xl p-8 border border-border">
                 <h4 className="text-lg font-bold text-foreground mb-2">جلستك في هذه المنصة</h4>
                 <p className="text-muted-foreground">
                   تُغلَق بالخروج من الشريط الجانبي. وإن خرجتَ من المركز أُنهيت جلساتُك في

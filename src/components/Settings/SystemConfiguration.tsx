@@ -182,7 +182,7 @@ export default function SystemConfiguration() {
               ))}
               
               {editingCategory === category && (
-                <div className="bg-card rounded p-3 border-2 border-primary/30">
+                <div className="bg-card rounded p-3 border-2 border-border">
                   <div className="flex gap-2">
                     <Input
                       type="text"
