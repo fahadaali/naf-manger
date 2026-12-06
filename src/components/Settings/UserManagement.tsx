@@ -4,7 +4,7 @@ import { User, UserPermissions } from '../../types';
 import { db } from '../../data/database';
 import { useAuth } from '../../contexts/AuthContext';
 import { roleLabel } from '../../lib/labels';
-import { formatDate } from '@/registry/naf/lib/format';
+import { formatDate, formatRelativeTime } from '@/registry/naf/lib/format';
 import { Dialog, DialogContent, DialogTitle } from '@/registry/naf/ui/dialog';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
@@ -76,22 +76,9 @@ export default function UserManagement() {
     ROLE[role as keyof typeof ROLE] ??
     { variant: 'default' as const, Icon: CircleQuestionMark };
 
-  const formatLastLogin = (date?: Date) => {
-    if (!date) return 'لم يدخل بعد';
-    
-    const now = new Date();
-    const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
-    
-    if (diffInMinutes < 60) {
-      return `منذ ${diffInMinutes} دقيقة`;
-    } else if (diffInMinutes < 1440) {
-      const hours = Math.floor(diffInMinutes / 60);
-      return `منذ ${hours} ساعة`;
-    } else {
-      const days = Math.floor(diffInMinutes / 1440);
-      return `منذ ${days} يوم`;
-    }
-  };
+  /* آخر دخول بالوقت النسبي من `formatRelativeTime` (CLAUDE.md §8). */
+  const formatLastLogin = (date?: Date) =>
+    date ? formatRelativeTime(date) : 'لم يدخل بعد';
 
   /* ═══ العضوية تبدأ من المركز لا من هنا ═══
    *
