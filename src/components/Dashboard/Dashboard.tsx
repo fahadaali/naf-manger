@@ -12,7 +12,7 @@ import { Period, periodRange } from '../../lib/periods';
 
 const PERIOD_KEY = 'dashboard-period';
 import { useChartPalette } from '../../lib/chart-tokens';
-import { formatDate, formatNumber } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPercent } from '@/registry/naf/lib/format';
 import { useSettingList } from '../../lib/use-settings';
 import { caseStatusLabel, clientTypeLabel, contractFrequencyLabel } from '../../lib/labels';
 
@@ -187,7 +187,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
         <StatsCard
           title="نسبة كسب القضايا"
           value={<>
-            {`${formatNumber(stats.winRate)}%`}
+            {`${formatPercent(stats.winRate)}`}
             {stats.outcomes && (
               <span className="block text-xs font-normal text-muted-foreground">
                 {/* والتسويةُ والصلحُ كسبٌ للموكّل. */}

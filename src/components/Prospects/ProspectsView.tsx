@@ -11,7 +11,7 @@ import SelectionBar from '../Common/SelectionBar';
 import { useSelection } from '../../lib/use-selection';
 import { useSettingList } from '../../lib/use-settings';
 import { clientTypeLabel } from '../../lib/labels';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, formatPercent } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
@@ -373,7 +373,7 @@ export default function ProspectsView() {
         ))}
         <Card className="p-4">
           <p className="text-xs sm:text-sm text-muted-foreground">معدل التحويل</p>
-          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatNumber(conversionRate)}%</bdi></p>
+          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatPercent(conversionRate)}</bdi></p>
         </Card>
       </div>
 

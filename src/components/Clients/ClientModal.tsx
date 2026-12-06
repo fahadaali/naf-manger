@@ -243,7 +243,7 @@ export default function ClientModal({ client, onClose, onSave, isEditing = false
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                      <p className="text-foreground">{client.legalRepresentative.idNumber}</p>
+                      <p className="text-foreground"><bdi>{client.legalRepresentative.idNumber}</bdi></p>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground">وسيلة التواصل</label>

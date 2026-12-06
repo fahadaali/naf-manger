@@ -9,7 +9,7 @@ import { db } from '../../data/database';
 import ProfilePictureUpload from '../Common/ProfilePictureUpload';
 import ProfileAvatar from '../Common/ProfileAvatar';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber, formatPhone } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPercent, formatPhone } from '@/registry/naf/lib/format';
 import { useSettingList } from '../../lib/use-settings';
 import { marketerStatusLabel, relationshipTypeLabel } from '../../lib/labels';
 import { caseStatusBadge } from '../../lib/status-badges';
@@ -280,7 +280,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                  <p className="text-foreground">{marketer.idNumber}</p>
+                  <p className="text-foreground"><bdi>{marketer.idNumber}</bdi></p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الجوال</label>
@@ -345,11 +345,11 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                   <p className="text-sm text-muted-foreground">المكتملة</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-foreground"><bdi>{formatNumber(stats.conversionRate)}%</bdi></p>
+                  <p className="text-2xl font-bold text-foreground"><bdi>{formatPercent(stats.conversionRate)}</bdi></p>
                   <p className="text-sm text-muted-foreground">معدل النجاح</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-info"><bdi>{formatNumber(stats.averageCaseValue)}</bdi></p>
+                  <p className="text-2xl font-bold text-foreground"><Money value={stats.averageCaseValue} /></p>
                   <p className="text-sm text-muted-foreground">متوسط قيمة القضية</p>
                 </div>
               </div>

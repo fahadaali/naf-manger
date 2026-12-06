@@ -12,7 +12,7 @@ import { db } from '../../data/database';
 import { useSettingList } from '../../lib/use-settings';
 import { caseStatusLabel } from '../../lib/labels';
 import { caseOutcomeBadge, caseStatusBadge } from '../../lib/status-badges';
-import { formatDate, formatNumber } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPercent } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
@@ -370,7 +370,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
         </Card>
         <Card className="p-4">
           <p className="text-xs sm:text-sm text-muted-foreground">نسبة كسب القضايا</p>
-          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatNumber(winRate)}%</bdi></p>
+          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatPercent(winRate)}</bdi></p>
           <p className="text-xs text-muted-foreground">
             <bdi>{formatNumber(wonCases.length)}</bdi> من <bdi>{formatNumber(decidedCases.length)}</bdi> محسومة
           </p>

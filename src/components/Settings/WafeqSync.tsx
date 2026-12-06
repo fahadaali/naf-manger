@@ -13,7 +13,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDateTime, formatNumber } from '@/registry/naf/lib/format';
+import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* ═══ الربط بوافق ═══
@@ -475,7 +475,8 @@ export default function WafeqSync() {
                             <option value="">اختر القضية</option>
                             {cases.map((kase) => (
                               <option key={kase.id} value={kase.id}>
-                                {kase.caseNumber}{kase.courtCaseNumber ? ` (${kase.courtCaseNumber})` : ''} — {kase.clientName}
+                                {/* `<option>` لا يقبل `<bdi>`: العزل بحرفَي يونيكود من `isolate` (§2). */}
+                                {isolate(kase.caseNumber)}{kase.courtCaseNumber ? ` (${isolate(kase.courtCaseNumber)})` : ''} — {kase.clientName}
                               </option>
                             ))}
                           </Select>

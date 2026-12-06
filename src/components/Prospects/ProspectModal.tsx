@@ -171,7 +171,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                  <p className="text-foreground">{prospect.idNumber}</p>
+                  <p className="text-foreground"><bdi>{prospect.idNumber}</bdi></p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground">رقم الجوال</label>
@@ -222,7 +222,7 @@ export default function ProspectModal({ prospect, onClose, onSave, isEditing = f
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground">رقم الهوية</label>
-                      <p className="text-foreground">{prospect.legalRepresentative.idNumber}</p>
+                      <p className="text-foreground"><bdi>{prospect.legalRepresentative.idNumber}</bdi></p>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground">وسيلة التواصل</label>
