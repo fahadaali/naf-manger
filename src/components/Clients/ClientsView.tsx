@@ -62,6 +62,11 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
   useEffect(() => {
     if (initialFilter?.clientId) setPendingOpen(initialFilter.clientId);
   }, [initialFilter?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* «إضافة عميل» في لوحة الأقسام: يصل القسم ومعه طلبُ النموذج نفسه الذي
+     يفتحه زرّ الشاشة، بشرط التصريح نفسه. */
+  useEffect(() => {
+    if (initialFilter?.create && hasPermission('clients', 'create')) handleCreateClient();
+  }, [initialFilter?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!pendingOpen) return;
     const target = clients.find((client) => client.id === pendingOpen);

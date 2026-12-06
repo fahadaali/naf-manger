@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Settings as SettingsIcon } from 'lucide-react';
 import type { ViewFilter } from './types';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Sidebar from './components/Layout/Sidebar';
@@ -14,6 +15,20 @@ import MarketersView from './components/Marketers/MarketersView';
 import Denied from './components/Auth/Denied';
 import DisplayBoard from './components/Display/DisplayBoard';
 import ErrorBoundary from './components/Common/ErrorBoundary';
+import '@/registry/naf/ui/naf-app-shell.css';
+import '@/registry/naf/ui/naf-platform-switch.css';
+import { NafLogo } from '@/registry/naf/brand/naf-logo';
+import { Spinner } from '@/registry/naf/ui/spinner';
+import {
+  AppContent as ShellContent,
+  AppMain,
+  AppShell,
+  Page,
+  Rail,
+  RailItem,
+  ShellBackdrop,
+  type RailPlatform,
+} from '@/registry/naf/ui/app-shell';
 
 /* كان هنا `LoginModal` يعرض `LoginPage` فوق `LandingPage`. وسقط الثلاثة
    حين صار البابُ مركزياً: الوسيط يحرس الجذر، فلا يبلغ هذه الحزمةَ متصفّحٌ
@@ -27,8 +42,24 @@ function AppContent() {
     setViewFilter(filter ? { ...filter, stamp: Date.now() } : null);
     setCurrentView(view);
   };
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, center, hasPermission } = useAuth();
+
+  /* المنصات للشريط من المركز (docs/naf-rail.md)، مرّةً بعد الدخول. وإن فشل
+     الطلب يُرسم الشريط بأوّله وآخره وحدهما — لا قائمة تُخترع هنا. */
+  const [rail, setRail] = useState<{ platforms: RailPlatform[]; currentId?: string }>({ platforms: [] });
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    fetch('/api/rail', { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => {
+        if (!cancelled && body?.ok) setRail({ platforms: body.platforms ?? [], currentId: body.currentId });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated]);
 
   /* ═══ ما كان هنا ═══
    *
@@ -45,8 +76,8 @@ function AppContent() {
   if (loading) {
     return (
       <div className="min-h-screen bg-muted flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+        <div className="flex flex-col items-center gap-4">
+          <Spinner className="size-8 text-primary" />
           <p className="text-muted-foreground">جارٍ التحميل</p>
         </div>
       </div>
@@ -66,8 +97,6 @@ function AppContent() {
       </div>
     );
   }
-
-  const closeSidebar = () => setSidebarOpen(false);
 
   /* اختيارُ الشاشة وحده. والأخطاء يمسكها `ErrorBoundary` أدناه لا
      `try/catch` هنا: الدالة تبني عنصراً، والتصيير يقع بعدها في React
@@ -96,50 +125,56 @@ function AppContent() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-muted flex relative" dir="rtl">
-      {/* Mobile overlay */}
-      {sidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-overlay z-40 lg:hidden"
-          onClick={closeSidebar}
-        />
-      )}
-      
-      <Sidebar 
-        currentView={currentView} 
-        onViewChange={(view) => {
-          navigate(view);
-          setSidebarOpen(false);
-        }}
-        isOpen={sidebarOpen}
-        onClose={closeSidebar}
-      />
-      
-      {/* ═══ `min-w-0` ولولاها لانزاحت المنصة كلُّها ═══
-          عمودُ المحتوى عنصرٌ مرن، و`min-width` المرنِ `auto` — أي أضيقُ ما
-          يقبله محتواه. فجدولٌ عريض (المستخدمون، القضايا، العملاء) يدفع
-          العمودَ إلى ٥٢٥ بكسل على شاشةٍ عرضُها ٣٩٠، فتُمرَّر الصفحةُ كلُّها
-          أفقياً — الترويسةُ والشريطُ معها — بدل أن يُمرَّر الجدولُ وحده.
+  /* «الإعدادات» آخرَ الشريط وفي «النظام» من اللوحة — رابطان إلى الشاشة نفسها
+     (naf-terms.md §٢)، وبالتصريح نفسه. */
+  const hasSettings = hasPermission('settings', 'read');
 
-          و`Table` في السجلّ يلفّ نفسَه بـ`overflow-x-auto` أصلاً، وهذا
-          القيدُ ما يجعل ذلك اللفَّ يعمل: عمودٌ يقبل الانكماش. */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <Header 
-          currentView={currentView} 
-          onMenuClick={() => setSidebarOpen(true)}
-          onNavigate={(view) => navigate(view)}
-        />
-        
-        <main className="flex-1 p-4 sm:p-6 overflow-auto">
-          {/* الحاجز حول الشاشة وحدها: شاشةٌ تسقط لا تُسقط الشريط والترويسة
-              معها، فيُنتقل منها إلى غيرها بلا إعادة تحميل. */}
-          <ErrorBoundary resetKey={currentView}>
-            {renderCurrentView()}
-          </ErrorBoundary>
-        </main>
-      </div>
-    </div>
+  /* ═══ الهيكل ═══ — يُركَّب من السجلّ ولا يُبنى: الشريط ثم لوحة الأقسام ثم
+     مساحة العمل (الترويسة والمحتوى). والترتيب والمقاسات كلها في
+     `naf-app-shell.css`؛ ولا يُكتب هنا مقاسٌ ولا حشوٌ لعناصره. */
+  return (
+    <AppShell>
+      <Rail
+        homeHref={center}
+        platforms={rail.platforms}
+        currentId={rail.currentId}
+        mark={<NafLogo variant="mark" onSurface="deep" className="h-8" />}
+      >
+        {hasSettings && (
+          <RailItem
+            href="#"
+            label="الإعدادات"
+            icon={<SettingsIcon size={24} aria-hidden="true" />}
+            current={currentView === 'settings'}
+            onClick={(event) => {
+              event.preventDefault();
+              navigate('settings');
+            }}
+          />
+        )}
+      </Rail>
+
+      <Sidebar
+        currentView={currentView}
+        onViewChange={(view) => navigate(view)}
+        onCreateClient={() => navigate('clients', { create: true })}
+      />
+
+      <AppMain>
+        <Header currentView={currentView} onNavigate={(view) => navigate(view)} />
+        <ShellContent>
+          <Page width="full">
+            {/* الحاجز حول الشاشة وحدها: شاشةٌ تسقط لا تُسقط الشريط والترويسة
+                معها، فيُنتقل منها إلى غيرها بلا إعادة تحميل. */}
+            <ErrorBoundary resetKey={currentView}>
+              {renderCurrentView()}
+            </ErrorBoundary>
+          </Page>
+        </ShellContent>
+      </AppMain>
+
+      <ShellBackdrop />
+    </AppShell>
   );
 }
 
