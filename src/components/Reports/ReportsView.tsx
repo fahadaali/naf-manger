@@ -11,11 +11,13 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import ProBonoReport from './ProBonoReport';
 import { Card } from '@/registry/naf/ui/card';
-import { alertDialog, confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 import { Badge } from '@/registry/naf/ui/badge';
+import { useNotice, SAVE_FAILED, DELETE_FAILED } from '../../lib/use-notice';
 
 export default function ReportsView() {
   const [reports, setReports] = useState<CustomReport[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [showBuilder, setShowBuilder] = useState(false);
   const [editingReport, setEditingReport] = useState<CustomReport | null>(null);
   const [viewingReport, setViewingReport] = useState<CustomReport | null>(null);
@@ -69,7 +71,7 @@ export default function ReportsView() {
       setEditingReport(null);
     } catch (error) {
       console.error('Error saving report:', error);
-      alertDialog({ title: 'تعذّر حفظ التقرير' });
+      showNotice(SAVE_FAILED);
     }
   };
 
@@ -80,7 +82,7 @@ export default function ReportsView() {
       await loadReports();
     } catch (error) {
       console.error('Error deleting report:', error);
-      alertDialog({ title: 'تعذّر حذف التقرير' });
+      showNotice(DELETE_FAILED);
     }
   };
 
@@ -105,11 +107,14 @@ export default function ReportsView() {
 
   if (showBuilder) {
     return (
+      <>
+      {noticeView}
       <ReportBuilder
         report={editingReport}
         onSave={handleSaveReport}
         onClose={handleCloseBuilder}
       />
+      </>
     );
   }
 
@@ -125,6 +130,7 @@ export default function ReportsView() {
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="bg-surface-deep text-surface-deep-foreground rounded-lg p-6">
         <div className="flex justify-between items-start">

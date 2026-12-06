@@ -14,7 +14,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
-import { confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 
 export default function MarketersView() {
   const [marketers, setMarketers] = useState<Marketer[]>([]);

@@ -18,7 +18,8 @@ import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
-import { alertDialog, confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import { useNotice, SAVE_FAILED, CONVERT_FAILED } from '../../lib/use-notice';
 
 /* ═══ العرض ═══
    لوحةٌ بالحالات أو بطاقات — والاختيارُ يُحفظ في المتصفّح وحده. والقراءةُ
@@ -37,6 +38,7 @@ function readView(): View {
 export default function ProspectsView() {
   const [view, setView] = useState<View>(readView);
   const [prospects, setProspects] = useState<Prospect[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [selectedProspect, setSelectedProspect] = useState<Prospect | null>(null);
   const [showProspectModal, setShowProspectModal] = useState(false);
   const [showMeetingModal, setShowMeetingModal] = useState(false);
@@ -154,7 +156,7 @@ export default function ProspectsView() {
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving prospect:', error);
-        alertDialog({ title: 'حدث خطأ أثناء حفظ بيانات العميل المحتمل' });
+        showNotice(SAVE_FAILED);
       }
     };
     
@@ -177,10 +179,10 @@ export default function ProspectsView() {
           await db.convertProspectToClient(prospect.id);
 
             loadProspects(); // إعادة تحميل القائمة
-            alertDialog({ title: `تم تحويل «${prospect.fullName}» إلى عميل` });
+            showNotice('تم التحويل إلى عميل');
         } catch (error) {
           console.error('Error converting prospect:', error);
-          alertDialog({ title: 'حدث خطأ أثناء تحويل العميل المحتمل' });
+          showNotice(CONVERT_FAILED);
         }
       };
       
@@ -251,6 +253,7 @@ export default function ProspectsView() {
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>

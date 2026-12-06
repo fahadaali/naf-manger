@@ -21,7 +21,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
-import { alertDialog } from '../../lib/dialogs';
+import { useNotice, SAVE_FAILED } from '../../lib/use-notice';
 
 /* القضيةُ المقدَّمة مجاناً تطوّعاً — تُعلَّم في البطاقة والجدول معاً. */
 function ProBonoBadge() {
@@ -35,6 +35,7 @@ function ProBonoBadge() {
 
 export default function CasesView({ initialFilter }: { initialFilter?: ViewFilter | null } = {}) {
   const [cases, setCases] = useState<Case[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterType, setFilterType] = useState('all');
@@ -203,7 +204,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving case:', error);
-        alertDialog({ title: 'حدث خطأ أثناء حفظ بيانات القضية' });
+        showNotice(SAVE_FAILED);
       }
     };
     
@@ -234,6 +235,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>

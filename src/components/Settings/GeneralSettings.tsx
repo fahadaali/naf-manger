@@ -7,7 +7,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
-import { confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* الحدّان مرآةُ `LOGO` في `worker/lib/files.js` — والخادم هو الحاكم.

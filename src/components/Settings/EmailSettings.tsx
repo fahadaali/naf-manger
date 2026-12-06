@@ -6,7 +6,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
-import { confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 export default function EmailSettings() {

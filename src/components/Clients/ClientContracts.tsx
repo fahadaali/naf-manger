@@ -11,7 +11,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
-import { confirmDialog, promptDialog } from '../../lib/dialogs';
+import { confirmDialog, promptDialog } from '@/registry/naf/ui/dialogs';
 import UnitInput from '../Common/UnitInput';
 
 const FREQUENCIES: ContractFrequency[] = ['monthly', 'quarterly', 'semiannual', 'annual'];

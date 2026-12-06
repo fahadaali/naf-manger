@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import ReportSchedule from './ReportSchedule';
-import { ChartColumn, Check, Plus, Table2, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ChartColumn, Check, CircleAlert, Plus, Table2, Trash2, TriangleAlert, X } from 'lucide-react';
 import { CustomReport, ReportField, ReportFilter, ReportResult, ReportVisualization } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import { db } from '../../data/database';
@@ -12,7 +12,6 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Alert } from '@/registry/naf/ui/alert';
-import { alertDialog } from '../../lib/dialogs';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 interface ReportBuilderProps {
@@ -24,6 +23,8 @@ interface ReportBuilderProps {
 export default function ReportBuilder({ report, onSave, onClose }: ReportBuilderProps) {
   const { user } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
+  /* الحقل الناقص رسالةٌ تحته لا نافذة (naf-terms §٤)، وخطوتُه تحمل `CircleAlert`. */
+  const [errors, setErrors] = useState<{ name?: string; fields?: string }>({});
   const [reportData, setReportData] = useState<Partial<CustomReport>>({
     name: report?.name || '',
     description: report?.description || '',
@@ -115,15 +116,18 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
 
   const handleSave = () => {
     if (!reportData.name?.trim()) {
-      alertDialog({ title: 'يرجى إدخال اسم التقرير' });
-      return;
-    }
-    
-    if (!reportData.fields?.length) {
-      alertDialog({ title: 'يرجى اختيار حقل واحد على الأقل' });
+      setErrors({ name: 'هذا الحقل مطلوب' });
+      setCurrentStep(1);
       return;
     }
 
+    if (!reportData.fields?.length) {
+      setErrors({ fields: 'اختر حقلاً واحداً على الأقل' });
+      setCurrentStep(2);
+      return;
+    }
+
+    setErrors({});
     onSave(reportData);
   };
 
@@ -212,7 +216,9 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                     step.id < currentStep ? 'border-primary bg-primary text-primary-foreground' : 'border-border'
                   }`}
                 >
-                  {step.id < currentStep ? <Check className="size-4" /> : formatNumber(step.id)}
+                  {(step.id === 1 && errors.name) || (step.id === 2 && errors.fields)
+                    ? <CircleAlert className="size-4 text-destructive-strong" />
+                    : step.id < currentStep ? <Check className="size-4" /> : formatNumber(step.id)}
                 </span>
                 <span className="text-sm font-medium">{step.name}</span>
               </button>
@@ -233,9 +239,16 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                 <Input
                   type="text"
                   value={reportData.name || ''}
-                  onChange={(e) => setReportData(prev => ({ ...prev, name: e.target.value }))}
+                  onChange={(e) => {
+                    setReportData(prev => ({ ...prev, name: e.target.value }));
+                    if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                  }}
                   placeholder="مثال: تقرير الأداء الشهري"
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={errors.name ? 'report-name-error' : undefined}
+                  autoFocus={!!errors.name}
                 />
+                {errors.name && <FieldError id="report-name-error">{errors.name}</FieldError>}
               </div>
 
               <div>
@@ -298,6 +311,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
           {currentStep === 2 && (
             <div className="max-w-4xl space-y-6">
               <h2 className="text-lg font-semibold text-foreground">اختيار الحقول</h2>
+              {errors.fields && <FieldError>{errors.fields}</FieldError>}
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -527,5 +541,16 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
         </div>
       </div>
     </div>
+  );
+}
+
+/* رسالة خطأ الحقل: `CircleAlert` بلون `destructive-strong` (naf-icons.md
+   «رسائل الحقول والنماذج»)، ونصّها المسجّل. */
+function FieldError({ id, children }: { id?: string; children: string }) {
+  return (
+    <p id={id} role="alert" className="mt-2 flex items-center gap-1 text-sm text-destructive-strong">
+      <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+      {children}
+    </p>
   );
 }

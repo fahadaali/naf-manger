@@ -15,7 +15,7 @@ import MarketersView from './components/Marketers/MarketersView';
 import Denied from './components/Auth/Denied';
 import DisplayBoard from './components/Display/DisplayBoard';
 import ErrorBoundary from './components/Common/ErrorBoundary';
-import { DialogHost } from './lib/dialogs';
+import { DialogHost } from '@/registry/naf/ui/dialogs';
 import '@/registry/naf/ui/naf-app-shell.css';
 import '@/registry/naf/ui/naf-platform-switch.css';
 import { NafLogo } from '@/registry/naf/brand/naf-logo';

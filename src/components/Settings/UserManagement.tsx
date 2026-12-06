@@ -13,7 +13,7 @@ import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
-import { confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* الموردُ والفعلُ بأسمائهما — مرآةُ `NONE` في `worker/lib/roles.js`. وكان
@@ -177,11 +177,11 @@ export default function UserManagement() {
   const handleToggleActive = async (user: User) => {
     const next = !(user.isActive ?? true);
     const confirmed = next
-      ? await confirmDialog({ title: 'إعادة التفعيل', description: `يعود وصول «${user.name}» إلى المنصة.`, confirmLabel: 'إعادة التفعيل' })
+      ? await confirmDialog({ title: 'تفعيل المستخدم', description: `يعود وصول «${user.name}» إلى المنصة.`, confirmLabel: 'تفعيل' })
       : await confirmDialog({
-          title: 'إيقاف الوصول',
-          description: `يسري إيقاف «${user.name}» في طلبه التالي، وبياناتُه وسجلُّه يبقيان.`,
-          confirmLabel: 'إيقاف',
+          title: 'تعطيل المستخدم',
+          description: `يسري تعطيل «${user.name}» في طلبه التالي، وبياناتُه وسجلُّه يبقيان.`,
+          confirmLabel: 'تعطيل',
           destructive: true,
         });
     if (!confirmed) return;
@@ -191,7 +191,7 @@ export default function UserManagement() {
     try {
       await db.setUserActive(user.id, next);
       await loadUsers();
-      setSaveMessage(next ? 'تم تفعيل الوصول' : 'تم إيقاف الوصول');
+      setSaveMessage(next ? 'تم تفعيل المستخدم' : 'تم تعطيل المستخدم');
       setTimeout(() => setSaveMessage(''), 3000);
     } catch (error) {
       console.error('Error toggling access:', error);
@@ -298,7 +298,7 @@ export default function UserManagement() {
                       أحد، فيُوقَف عضوٌ ولا يتغيّر في الجدول شيء. */}
                   <Badge variant={active ? 'success' : 'default'}>
                     {active ? <CircleCheck aria-hidden="true" /> : <CircleSlash aria-hidden="true" />}
-                    {active ? 'مفعَّل' : 'موقوف'}
+                    {active ? 'نشط' : 'معطّل'}
                   </Badge>
                 </TableCell>
                 <TableCell>
@@ -319,7 +319,8 @@ export default function UserManagement() {
                         onClick={() => handleToggleActive(user)}
                         disabled={isSaving}
                         className={active ? 'text-destructive hover:text-destructive-strong' : 'text-success hover:text-success-strong'}
-                        title={active ? 'إيقاف الوصول' : 'إعادة التفعيل'}
+                        title={active ? 'تعطيل المستخدم' : 'تفعيل المستخدم'}
+                        aria-label={active ? 'تعطيل المستخدم' : 'تفعيل المستخدم'}
                         variant="ghost"
                         size="icon-sm"
                       >

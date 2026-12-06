@@ -11,7 +11,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
-import { confirmDialog } from '../../lib/dialogs';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 import UnitInput from '../Common/UnitInput';
 
 /* طرقُ الدفع كما يقولها المكتب — نصٌّ يُحفظ كما هو، لا رمزٌ تقرؤه إحصاءات. */
