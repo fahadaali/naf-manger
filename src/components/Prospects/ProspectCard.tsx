@@ -1,4 +1,4 @@
-import { Archive, ArrowRight, Mail, Pencil, Phone, Video } from 'lucide-react';
+import { Archive, ArrowLeft, Mail, Pencil, Phone, Video } from 'lucide-react';
 import { Prospect } from '../../types';
 import ProfileAvatar from '../Common/ProfileAvatar';
 import RowCheckbox from '../Common/RowCheckbox';
@@ -152,7 +152,7 @@ export default function ProspectCard({
                 : 'bg-primary hover:bg-primary/90 text-primary-foreground'
             }`}
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" />
             تحويل إلى عميل
           </button>
         )}

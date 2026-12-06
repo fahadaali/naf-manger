@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { CircleCheck, CircleHelp, CircleSlash, Gavel, ShieldCheck, TriangleAlert, UserCheck, UserCog, UserX } from 'lucide-react';
+import { CircleCheck, CircleQuestionMark, CircleSlash, Gavel, Info, ShieldCheck, TriangleAlert, UserCheck, UserCog, UserX } from 'lucide-react';
 import { User, UserPermissions } from '../../types';
 import { db } from '../../data/database';
 import { useAuth } from '../../contexts/AuthContext';
@@ -72,7 +72,7 @@ export default function UserManagement() {
 
   const roleOf = (role: string) =>
     ROLE[role as keyof typeof ROLE] ??
-    { variant: 'default' as const, Icon: CircleHelp };
+    { variant: 'default' as const, Icon: CircleQuestionMark };
 
   const formatLastLogin = (date?: Date) => {
     if (!date) return 'لم يدخل بعد';
@@ -202,7 +202,7 @@ export default function UserManagement() {
       {/* كان هنا زرُّ «إضافة مستخدم جديد» ونموذجُه — ومسارُه ينتهي دائماً
           بخطأ. والعضوية تبدأ من المركز، وهذه الشاشة ترقّي وتوقف. */}
       <Alert variant="info">
-        <CircleHelp aria-hidden="true" />
+        <Info aria-hidden="true" />
         <span>
           يُضاف العضو من المركز، ويظهر هنا بعد أول دخولٍ له بدور «إداري». ومن هذه
           الشاشة تُغيَّر صلاحياتُه أو يُوقف وصولُه.

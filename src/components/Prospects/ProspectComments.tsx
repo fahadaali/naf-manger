@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, MessageSquare, Send } from 'lucide-react';
+import { ExternalLink, MessageCircle, Send } from 'lucide-react';
 import { BoardKind, ProspectComment } from '../../types';
 import { db } from '../../data/database';
 import { formatDateTime } from '@/registry/naf/lib/format';
@@ -61,7 +61,7 @@ export default function ProspectComments({
     <div className="rounded-lg border border-border p-4 space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-          <MessageSquare className="h-5 w-5" aria-hidden="true" />
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
           التعليقات
         </h3>
         {basecampUrl && (

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { CircleCheck, Plus, Search, TriangleAlert, Users } from 'lucide-react';
+import { CircleCheck, HandCoins, Plus, Search, TriangleAlert } from 'lucide-react';
 import { Marketer } from '../../types';
 import MarketerCard from './MarketerCard';
 import MarketerModal from './MarketerModal';
@@ -147,7 +147,7 @@ export default function MarketersView() {
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-surface-inset rounded-full">
-              <Users className="h-8 w-8" />
+              <HandCoins className="h-8 w-8" />
             </div>
             <div>
               <h1 className="text-2xl font-bold mb-2">إدارة المسوّقين</h1>
@@ -251,7 +251,7 @@ export default function MarketersView() {
 
       {filteredMarketers.length === 0 && (
         <div className="text-center py-12">
-          <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <HandCoins className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <p className="text-muted-foreground">لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</p>
         </div>
       )}

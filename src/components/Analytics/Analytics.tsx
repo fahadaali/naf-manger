@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChartColumn, Download, FileText, TrendingUp, Users } from 'lucide-react';
+import { Award, ContactRound, Download, Gavel, TrendingUp } from 'lucide-react';
 import { useChartPalette, softFill } from '../../lib/chart-tokens';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, LineElement, PointElement } from 'chart.js';
 import { Doughnut, Bar, Line } from 'react-chartjs-2';
@@ -388,7 +388,7 @@ export default function Analytics() {
         <Card className="p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-primary-soft rounded-lg">
-              <Users className="h-6 w-6 text-primary-strong" />
+              <ContactRound className="h-6 w-6 text-primary-strong" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">العملاء الجدد</p>
@@ -412,7 +412,7 @@ export default function Analytics() {
         <Card className="p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-success-soft rounded-lg">
-              <FileText className="h-6 w-6 text-success-strong" />
+              <Gavel className="h-6 w-6 text-success-strong" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">القضايا الجديدة</p>
@@ -424,7 +424,7 @@ export default function Analytics() {
         <Card className="p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-warning-soft rounded-lg">
-              <ChartColumn className="h-6 w-6 text-warning-strong" />
+              <Award className="h-6 w-6 text-warning-strong" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">نسبة كسب القضايا</p>

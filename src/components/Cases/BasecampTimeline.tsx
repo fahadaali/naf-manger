@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  CircleCheck, ExternalLink, FileText, History, ListTodo, Megaphone, MessageSquare, Paperclip, type LucideIcon,
-} from 'lucide-react';
+import { CircleCheck, ExternalLink, File, History, ListTodo, type LucideIcon, MessageCircle, MessageSquareQuote, Paperclip } from 'lucide-react';
 import { db } from '../../data/database';
 import { CaseTimeline } from '../../types';
 import { Button } from '@/registry/naf/ui/button';
@@ -19,10 +17,10 @@ type TimelineEvent = CaseTimeline['events'][number];
 /* أيقونةٌ ولونٌ لكلّ نوع — من توكنات ناف، لا ألوانٌ خام. */
 const KIND: Record<string, { icon: LucideIcon; tone: string }> = {
   Todo: { icon: ListTodo, tone: 'bg-info-soft text-info-strong' },
-  Comment: { icon: MessageSquare, tone: 'bg-primary-soft text-primary-strong' },
-  Message: { icon: Megaphone, tone: 'bg-warning-soft text-warning-strong' },
+  Comment: { icon: MessageCircle, tone: 'bg-primary-soft text-primary-strong' },
+  Message: { icon: MessageSquareQuote, tone: 'bg-warning-soft text-warning-strong' },
   Upload: { icon: Paperclip, tone: 'bg-muted text-muted-foreground' },
-  Document: { icon: FileText, tone: 'bg-muted text-muted-foreground' },
+  Document: { icon: File, tone: 'bg-muted text-muted-foreground' },
 };
 const DONE = { icon: CircleCheck, tone: 'bg-success-soft text-success-strong' };
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, ChartColumn, Eye, Funnel, Pencil, Plus, Share2, Table2, Trash2 } from 'lucide-react';
+import { Calendar, ChartColumn, Eye, Files, Funnel, Pencil, Plus, Share2, Table2, Trash2 } from 'lucide-react';
 import { CustomReport } from '../../types';
 import ReportBuilder from './ReportBuilder';
 import ReportViewer from './ReportViewer';
@@ -255,7 +255,7 @@ export default function ReportsView() {
           </div>
         ) : (
           <div className="p-12 text-center">
-            <ChartColumn className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <Files className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-foreground mb-2">لم تُنشئ أي تقرير بعد. ابدأ بإنشاء أول تقرير.</h3>
             <p className="text-muted-foreground mb-4">ابدأ بإنشاء تقرير مخصص أو استخدم أحد القوالب السريعة</p>
             <Button onClick={handleCreateReport}>
