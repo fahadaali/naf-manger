@@ -318,7 +318,7 @@ export default function BasecampReviews({ onChanged }: { onChanged: () => void }
                 <div className="flex flex-wrap gap-2">
                   <Button onClick={() => settle(review, 'merge')} disabled={busy === review.id} size="sm">
                     <Merge className="h-4 w-4" />
-                    هما واحد — ادمجهما
+                    دمج
                   </Button>
                   <Button
                     onClick={() => settle(review, 'separate')}

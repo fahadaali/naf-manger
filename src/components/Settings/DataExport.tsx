@@ -271,7 +271,7 @@ export default function DataExport() {
 
   const SHEET_TITLE: Record<string, string> = {
     clients: 'العملاء',
-    prospects: 'العملاء المحتملين',
+    prospects: 'العملاء المحتملون',
     cases: 'القضايا',
     users: 'المستخدمين',
     marketers: 'المسوّقين',

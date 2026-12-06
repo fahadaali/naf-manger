@@ -49,7 +49,7 @@ export function renderMail(title, lines, table = null) {
     .join('') + renderTable(table);
   return `<!doctype html><html lang="ar" dir="rtl"><body style="font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:1.7">
 <h2 style="margin:0 0 12px">${escapeHtml(title)}</h2>${body}
-<p style="margin-top:16px;color:#5F636A;font-size:12px">نظام إدارة العملاء — شركة ناف</p></body></html>`;
+<p style="margin-top:16px;color:#5F636A;font-size:12px">ناف — إدارة العملاء</p></body></html>`;
 }
 
 /* جدولٌ — للتقارير المجدولة. خلاياه نصوصٌ تُهرَّب كبقية الرسالة. */
@@ -139,7 +139,7 @@ export async function sendTestMail(request, env, user) {
   try { body = await request.json(); } catch { return fail('invalid_body', 400); }
   const result = await sendMail(env, {
     to: body?.to,
-    subject: 'رسالةٌ تجريبية من نظام إدارة العملاء',
+    subject: 'رسالةٌ تجريبية من إدارة العملاء',
     lines: ['وصلت هذه الرسالة، فالبريدُ مربوطٌ ويعمل.', `أرسلها: ${user.name ?? ''}`],
   });
   if (!result.ok) {

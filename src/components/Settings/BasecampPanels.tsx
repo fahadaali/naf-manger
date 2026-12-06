@@ -175,7 +175,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
         </div>
         <Button onClick={() => setOpen(!open)} variant="outline" size="sm">
           <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
-          {open ? 'اطوِ' : `اعرض (${formatNumber(draft.length)})`}
+          {open ? 'طيّ' : `عرض (${formatNumber(draft.length)})`}
         </Button>
       </div>
 

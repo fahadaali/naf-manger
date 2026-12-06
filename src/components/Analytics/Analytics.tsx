@@ -224,7 +224,7 @@ export default function Analytics() {
           tension: 0.4
         },
         {
-          label: 'العملاء المحتملين',
+          label: 'العملاء المحتملون',
           data: monthlyData.map(m => m.prospects),
           borderColor: palette[2],
           backgroundColor: softFill(palette[2]),
@@ -404,7 +404,7 @@ export default function Analytics() {
               <TrendingUp className="h-6 w-6 text-info-strong" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">العملاء المحتملين</p>
+              <p className="text-sm text-muted-foreground">إجمالي العملاء المحتملين</p>
               <p className="text-2xl font-bold text-foreground"><bdi>{formatNumber(kpis.totalProspects)}</bdi></p>
             </div>
           </div>

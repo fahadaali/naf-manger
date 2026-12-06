@@ -66,7 +66,7 @@ export default function DisplayBoard({ token }: { token: string }) {
 
   const tiles = [
     { label: 'العملاء', value: stats.totalClients, tone: 'text-chart-1' },
-    { label: 'العملاء المحتملين', value: stats.totalProspects, tone: 'text-chart-2' },
+    { label: 'إجمالي العملاء المحتملين', value: stats.totalProspects, tone: 'text-chart-2' },
     { label: 'القضايا', value: stats.totalCases, tone: 'text-chart-3' },
     { label: 'القضايا المنظورة', value: stats.pendingCases, tone: 'text-chart-4' },
     { label: 'نسبة كسب القضايا', value: `${formatNumber(stats.winRate)}%`, tone: 'text-chart-5' },

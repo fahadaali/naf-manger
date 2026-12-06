@@ -150,7 +150,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
           onClick={go('clients')}
         />
         <StatsCard
-          title={ranged ? 'محتملون جدد في الفترة' : 'العملاء المحتملين'}
+          title={ranged ? 'محتملون جدد في الفترة' : 'إجمالي العملاء المحتملين'}
           value={stats.totalProspects}
           icon={UserPlus}
           color="bg-chart-2"

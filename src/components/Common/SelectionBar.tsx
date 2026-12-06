@@ -55,7 +55,7 @@ export default function SelectionBar({
           {showRestore && (
             <Button type="button" onClick={() => onAction('restore')} variant="outline" size="sm" disabled={busy}>
               <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
-              إرجاع من الأرشيف
+              استعادة
             </Button>
           )}
 

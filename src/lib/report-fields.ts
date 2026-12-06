@@ -59,7 +59,7 @@ export const VISUALIZATION_LABEL: Record<string, string> = {
 /** تسميةُ المصدر — والمصادرُ ما في `REPORT_FIELDS` لا أكثر. */
 export const SOURCE_LABEL: Record<string, string> = {
   clients: 'العملاء',
-  prospects: 'العملاء المحتملين',
+  prospects: 'العملاء المحتملون',
   cases: 'القضايا'
 };
 

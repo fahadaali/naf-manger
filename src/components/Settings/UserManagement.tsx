@@ -21,7 +21,7 @@ import { Checkbox } from '@/registry/naf/ui/checkbox';
    كلِّها. */
 const RESOURCE_LABEL: Record<string, string> = {
   clients: 'العملاء',
-  prospects: 'العملاء المحتملين',
+  prospects: 'العملاء المحتملون',
   cases: 'القضايا',
   marketers: 'المسوّقين',
   analytics: 'التحليلات',

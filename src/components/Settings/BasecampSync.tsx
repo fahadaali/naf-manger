@@ -391,7 +391,7 @@ export default function BasecampSync() {
                               className="text-primary hover:text-primary-strong inline-flex items-center gap-1"
                             >
                               <FileText className="h-4 w-4" aria-hidden="true" />
-                              اعرض
+                              عرض
                             </button>
                             {/* واسمُه كما هو عندهم: مشروعٌ لم يُعَد تسميةُ
                                 ملفّه يُرى بلا فتحه. */}
