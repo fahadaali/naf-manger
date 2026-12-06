@@ -208,7 +208,7 @@ export default function Settings() {
         href={accountUrl}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-2 text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+        className="inline-flex items-center gap-2 text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring rounded-sm"
       >
         {children}
         <ExternalLink className="h-4 w-4" aria-hidden="true" />

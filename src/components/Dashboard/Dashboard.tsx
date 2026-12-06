@@ -315,7 +315,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
                     <button
                       type="button"
                       onClick={go('clients', { clientId: row.clientId })}
-                      className="flex w-full flex-wrap items-center justify-between gap-2 rounded-md p-2 text-start text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                      className="flex w-full flex-wrap items-center justify-between gap-2 rounded-md p-2 text-start text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <span className="font-medium text-foreground">{row.clientName || 'عميل'}</span>
                       <span className="text-muted-foreground">
@@ -350,7 +350,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
                       <button
                         type="button"
                         onClick={go('cases', { lawyer: row.lawyerId ?? 'none' })}
-                        className="block w-full space-y-1 rounded-md p-1 text-start hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                        className="block w-full space-y-1 rounded-md p-1 text-start hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <span className="flex justify-between text-sm">
                           <span className={row.lawyerId ? 'text-foreground' : 'text-warning-strong font-medium'}>

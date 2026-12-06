@@ -81,7 +81,7 @@ function EventCard({ event }: { event: TimelineEvent }) {
       href={event.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="block rounded-lg border border-border bg-card p-3 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+      className="block rounded-lg border border-border bg-card p-3 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       aria-label={`${event.label}${event.title ? ` — ${event.title}` : ''} — افتح في بيسكامب`}
     >
       {body}

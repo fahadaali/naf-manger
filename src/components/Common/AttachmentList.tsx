@@ -120,7 +120,7 @@ export default function AttachmentList({ value, onChange, readOnly = false }: At
                   target="_blank"
                   rel="noreferrer"
                   title="فتح المرفق"
-                  className="p-2 rounded-sm text-primary hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="p-2 rounded-sm text-primary hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                 </a>

@@ -45,7 +45,7 @@ export default function ViewToggle({
   onChange: (next: ViewMode) => void;
 }) {
   const base =
-    'inline-flex items-center gap-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+    'inline-flex items-center gap-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
   const on = 'bg-primary text-primary-foreground';
   const off = 'bg-card text-muted-foreground hover:bg-muted';
 
