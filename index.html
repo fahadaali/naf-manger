@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/brand/naf-mark.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- أيقونة التبويب العلامةُ على مربّع الخلفية لا الشفافة (docs/naf-pwa.md). -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>ناف — إدارة العملاء</title>
 
     <!--
@@ -15,6 +16,15 @@
     -->
     <meta name="theme-color" content="#E4E6E9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0E1114" media="(prefers-color-scheme: dark)" />
+
+    <!-- تطبيق الشاشة الرئيسية — docs/naf-pwa.md. الأسماء من naf-terms.md §١٢،
+         والأيقونات تُولَّد بـ‎npm run icons‎ ولا تُصدَّر يدوياً. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- آيفون لا يقرأ أيقونات المانيفست — هذا الوسم وحده ما يقرؤه. -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="إدارة العملاء" />
 
     <!--
       ‎APPEARANCE_BOOT_SCRIPT‎ من ‎naf-appearance-lib‎ في السجلّ — منسوخٌ حرفاً

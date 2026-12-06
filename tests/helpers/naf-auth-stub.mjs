@@ -57,6 +57,11 @@ export async function authenticate(request) {
   };
 }
 
+/* القوائم الافتراضية كما تصدّرها الحزمة — `platformConfig` تبني عليها
+   المانيفست وأيقونات تطبيق الشاشة الرئيسية. */
+export const DEFAULT_PUBLIC_PATHS = ['/auth/callback', '/auth/backchannel-logout', '/denied', '/health'];
+export const DEFAULT_PUBLIC_PREFIXES = ['/assets/'];
+
 /* `createConfig` الحقيقية تقرأ `wrangler.toml` وتبني إعداد المصادقة.
    والذي يهمّ هنا منها اسمُ ارتباط القاعدة ومخطَّطُ جدول الأعضاء — لأنّ
    `platformConfig` تستعملهما في إدراج الآدمن الأول. والباقي لا يُنادى. */
