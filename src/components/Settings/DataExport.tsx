@@ -10,6 +10,7 @@ import { Sheet, downloadXlsx } from '../../lib/xlsx';
 import { useSettings } from '../../lib/use-settings';
 import { ContactNumber } from '../../types';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { Radio, RadioGroup } from '@/registry/naf/ui/radio-group';
 
 /** يحمي النصّ داخل HTML نافذة الطباعة — بياناتُ العملاء نصٌّ لا وسوم. */
 const escapeHtml = (value: unknown): string =>
@@ -458,53 +459,45 @@ ${tables}
 
       {/* Format Selection */}
       <div className="bg-muted rounded-lg p-6">
-        <h4 className="font-medium text-foreground mb-4">تنسيق الملف</h4>
-        <div className="flex flex-wrap gap-4">
+        <h4 id="export-format" className="font-medium text-foreground mb-4">تنسيق الملف</h4>
+        <RadioGroup aria-labelledby="export-format" className="flex flex-wrap gap-4">
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="json"
               checked={selectedFormat === 'json'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">JSON (.json) - نسخة احتياطية كاملة</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="xlsx"
               checked={selectedFormat === 'xlsx'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">Excel (.xlsx) — دفتر بأوراق</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="csv"
               checked={selectedFormat === 'csv'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">CSV (.csv) — ملفّ لكل جدول</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="print"
               checked={selectedFormat === 'print'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">طباعة — ومنها «حفظ كـPDF»</span>
           </label>
-        </div>
+        </RadioGroup>
       </div>
 
       {/* Field Selection */}

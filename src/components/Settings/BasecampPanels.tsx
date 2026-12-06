@@ -10,6 +10,8 @@ import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
 import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { caseOutcomeLabel, caseStatusLabel, clientTypeLabel } from '../../lib/labels';
+import { Input } from '@/registry/naf/ui/input';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 
 /* ألواحُ المراحل الثلاث بعد الاكتشاف: خريطةُ الحقول، والمعاينة والتنفيذ،
    والاختلافات. وهي في ملفٍّ ثانٍ لأنّ `BasecampSync` صار طويلاً — ولوحُ
@@ -182,7 +184,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
         </p>
         {titles.map((title, index) => (
           <div key={index} className="flex flex-wrap items-center gap-2">
-            <input
+            <Input
               value={title}
               onChange={(event) => {
                 const next = [...titles];
@@ -190,7 +192,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
                 setTitles(next);
               }}
               placeholder="عنوان الملفّ في بيسكامب"
-              className="flex-1 min-w-40 h-9 px-3 rounded-md border border-border bg-card text-sm"
+              className="flex-1 min-w-40"
             />
             <Button
               onClick={() => setTitles(titles.filter((_, position) => position !== index))}
@@ -214,7 +216,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
       <div className="space-y-2">
         {draft.map(([label, target], index) => (
           <div key={index} className="flex flex-wrap items-center gap-2">
-            <input
+            <Input
               value={label}
               onChange={(event) => {
                 const next = [...draft];
@@ -222,7 +224,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
                 setDraft(next);
               }}
               placeholder="العنوان في الملفّ"
-              className="flex-1 min-w-40 h-9 px-3 rounded-md border border-border bg-card text-sm"
+              className="flex-1 min-w-40"
             />
             <ArrowLeftRight className="h-4 w-4 text-muted-foreground flex-none" aria-hidden="true" />
             <Select
@@ -450,22 +452,22 @@ export function PreviewPanel({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-muted-foreground">
-                  <th className="text-start py-2 font-medium">المشروع</th>
-                  <th className="text-start py-2 font-medium">العميل</th>
-                  <th className="text-start py-2 font-medium">القضية</th>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>المشروع</TableHead>
+                  <TableHead>العميل</TableHead>
+                  <TableHead>القضية</TableHead>
                   {/* «تنبيهات» لا «ملاحظات»: للملفّ حقلُ ملاحظاتٍ يُستورد
                       الآن، واسمان واحدٌ في شاشةٍ واحدة يُقرآن شيئاً واحداً. */}
-                  <th className="text-start py-2 font-medium">تنبيهات</th>
-                </tr>
-              </thead>
-              <tbody>
+                  <TableHead>تنبيهات</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {preview.plans.map((plan) => (
-                  <tr key={plan.projectId} className="border-b border-border align-top">
-                    <td className="py-3">{plan.projectName}</td>
-                    <td className="py-3">
+                  <TableRow key={plan.projectId} className="align-top">
+                    <TableCell>{plan.projectName}</TableCell>
+                    <TableCell>
                       {plan.client ? (
                         <div className="space-y-1">
                           <Badge variant={ACTION_LABEL[plan.client.action].variant}>
@@ -494,8 +496,8 @@ export function PreviewPanel({
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}
-                    </td>
-                    <td className="py-3">
+                    </TableCell>
+                    <TableCell>
                       {plan.case ? (
                         <div className="space-y-1">
                           <Badge variant={ACTION_LABEL[plan.case.action].variant}>
@@ -527,8 +529,8 @@ export function PreviewPanel({
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}
-                    </td>
-                    <td className="py-3 space-y-1">
+                    </TableCell>
+                    <TableCell className="space-y-1">
                       {plan.error && (
                         <p className="text-destructive text-xs">
                           {PLAN_ERROR[plan.error] ?? plan.error}
@@ -560,11 +562,11 @@ export function PreviewPanel({
                           {`بلا ربط: ${plan.unmapped.slice(0, 4).join('، ')}`}
                         </p>
                       )}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </>
       )}

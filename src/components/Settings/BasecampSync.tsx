@@ -15,6 +15,7 @@ import BasecampReset from './BasecampReset';
 import BasecampProspects from './BasecampProspects';
 import { Spinner } from '@/registry/naf/ui/spinner';
 import { BasecampMark } from '@/registry/naf/brand/brand-marks';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 
 /* ═══ ربط بيسكامب ═══
  *
@@ -340,19 +341,19 @@ export default function BasecampSync() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border text-muted-foreground">
-                    <th className="text-start py-2 font-medium">المشروع</th>
-                    <th className="text-start py-2 font-medium">ملفّ البيانات</th>
-                    <th className="text-start py-2 font-medium">القضية</th>
-                    <th className="text-start py-2 font-medium">التصنيف</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>المشروع</TableHead>
+                    <TableHead>ملفّ البيانات</TableHead>
+                    <TableHead>القضية</TableHead>
+                    <TableHead>التصنيف</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {projects.map((project) => (
-                    <tr key={project.projectId} className="border-b border-border">
-                      <td className="py-3">
+                    <TableRow key={project.projectId}>
+                      <TableCell>
                         <div className="flex items-center gap-2">
                           <a
                             href={project.appUrl}
@@ -372,9 +373,9 @@ export default function BasecampSync() {
                             {ERRORS[project.lastError] ?? project.lastError}
                           </p>
                         )}
-                      </td>
+                      </TableCell>
 
-                      <td className="py-3">
+                      <TableCell>
                         {project.hasDocument ? (
                           <div className="space-y-1">
                             <button
@@ -394,17 +395,17 @@ export default function BasecampSync() {
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}
-                      </td>
+                      </TableCell>
 
-                      <td className="py-3">
+                      <TableCell>
                         {project.caseNumber ? (
                           <span className="text-foreground"><bdi>{project.caseNumber}</bdi></span>
                         ) : (
                           <span className="text-muted-foreground">لم تُربط</span>
                         )}
-                      </td>
+                      </TableCell>
 
-                      <td className="py-3">
+                      <TableCell>
                         <div className="flex items-center gap-1">
                           {(['client', 'internal'] as const).map((kind) => (
                             <button
@@ -424,11 +425,11 @@ export default function BasecampSync() {
                             <span className="text-xs text-muted-foreground ms-1">بيدك</span>
                           )}
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           )}
 
