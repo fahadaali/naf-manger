@@ -175,7 +175,7 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
         </div>
         <Button onClick={() => setOpen(!open)} variant="outline" size="sm">
           <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
-          {open ? 'اطوِ' : `اعرض (${formatNumber(draft.length)})`}
+          {open ? 'طيّ' : `عرض (${formatNumber(draft.length)})`}
         </Button>
       </div>
 
@@ -474,7 +474,7 @@ export function PreviewPanel({
               </thead>
               <tbody>
                 {preview.plans.map((plan) => (
-                  <tr key={plan.projectId} className="border-b border-border/50 align-top">
+                  <tr key={plan.projectId} className="border-b border-border align-top">
                     <td className="py-3">{plan.projectName}</td>
                     <td className="py-3">
                       {plan.client ? (
@@ -727,7 +727,7 @@ export function ConflictsPanel({ onResolved }: { onResolved: () => void }) {
 
       <div className="space-y-3">
         {conflicts.map((conflict) => (
-          <div key={conflict.id} className="border border-border rounded-xl p-4 space-y-3">
+          <div key={conflict.id} className="border border-border rounded-md p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="font-medium text-foreground">
                 {FIELD_LABEL[conflict.field] ?? conflict.field}

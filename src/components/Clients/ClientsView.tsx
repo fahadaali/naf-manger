@@ -22,9 +22,11 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Card } from '@/registry/naf/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
+import { useNotice, SAVE_FAILED } from '../../lib/use-notice';
 
 export default function ClientsView({ initialFilter }: { initialFilter?: ViewFilter | null } = {}) {
   const [clients, setClients] = useState<Client[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
   const [showClientModal, setShowClientModal] = useState(false);
   const [showMeetingModal, setShowMeetingModal] = useState(false);
@@ -61,6 +63,11 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
   const [pendingOpen, setPendingOpen] = useState<string | null>(null);
   useEffect(() => {
     if (initialFilter?.clientId) setPendingOpen(initialFilter.clientId);
+  }, [initialFilter?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* «إضافة عميل» في لوحة الأقسام: يصل القسم ومعه طلبُ النموذج نفسه الذي
+     يفتحه زرّ الشاشة، بشرط التصريح نفسه. */
+  useEffect(() => {
+    if (initialFilter?.create && hasPermission('clients', 'create')) handleCreateClient();
   }, [initialFilter?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!pendingOpen) return;
@@ -163,7 +170,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving client:', error);
-        alert('حدث خطأ أثناء حفظ بيانات العميل');
+        showNotice(SAVE_FAILED);
       }
     };
     
@@ -189,6 +196,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>

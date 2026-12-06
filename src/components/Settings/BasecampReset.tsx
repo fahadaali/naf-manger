@@ -126,7 +126,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
           <li className="space-y-2">
             <p className="font-medium text-foreground">٢) ما سيُحذف</p>
             <Button variant="outline" size="sm" disabled={busy !== null || !backedUp} onClick={preview}>
-              اعرض الأعداد
+              عرض الأعداد
             </Button>
             {impact && (
               <ul className="list-disc ps-5 text-muted-foreground space-y-1">

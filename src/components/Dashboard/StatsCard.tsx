@@ -79,7 +79,7 @@ export default function StatsCard({ title, value, icon: Icon, color, trend, agai
 
   /* زرٌّ لا بطاقةٌ تُنقر: يبلغه لوحُ المفاتيح ويُقرأ زرّاً. */
   return onClick ? (
-    <button type="button" onClick={onClick} className="group block w-full text-start rounded-xl focus-visible:outline-2 focus-visible:outline-primary">
+    <button type="button" onClick={onClick} className="group block w-full text-start rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
       {card}
     </button>
   ) : card;

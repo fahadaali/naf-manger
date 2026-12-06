@@ -8,6 +8,8 @@ import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { formatDateTime } from '@/registry/naf/lib/format';
+import { Spinner } from '@/registry/naf/ui/spinner';
+import { Badge } from '@/registry/naf/ui/badge';
 
 /* ═══ استبصارات التحليلات ═══
  *
@@ -22,10 +24,10 @@ import { formatDateTime } from '@/registry/naf/lib/format';
  * يقرأ «تحليلاً ذكياً» في منصةِ مكتبِ محاماة يستحقّ أن يعرف ما الذي غادر.
  */
 
-const TONE: Record<ApiInsight['tone'], { chip: string; label: string }> = {
-  warning: { chip: 'bg-warning-soft text-warning-strong', label: 'يحتاج تدخّلاً' },
-  opportunity: { chip: 'bg-success-soft text-success-strong', label: 'فرصة' },
-  info: { chip: 'bg-info-soft text-info-strong', label: 'ملاحظة' },
+const TONE: Record<ApiInsight['tone'], { chip: 'warning' | 'success' | 'info'; label: string }> = {
+  warning: { chip: 'warning' as const, label: 'يحتاج تدخّلاً' },
+  opportunity: { chip: 'success' as const, label: 'فرصة' },
+  info: { chip: 'info' as const, label: 'ملاحظة' },
 };
 
 export default function AiInsights() {
@@ -95,19 +97,17 @@ export default function AiInsights() {
         </Alert>
       ) : loading && !result ? (
         <div className="flex items-center justify-center py-10">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+          <Spinner className="size-8 text-primary" />
         </div>
       ) : result && result.insights.length > 0 ? (
         <ul className="space-y-3">
           {result.insights.map((insight, index) => {
             const tone = TONE[insight.tone];
             return (
-              <li key={index} className="border border-border rounded-xl p-4 space-y-2">
+              <li key={index} className="border border-border rounded-md p-4 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-semibold text-foreground">{insight.title}</h4>
-                  <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${tone.chip}`}>
-                    {tone.label}
-                  </span>
+                  <Badge variant={tone.chip}>{tone.label}</Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">{insight.body}</p>
                 {insight.action && (

@@ -1,14 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Building2,
-  CircleCheck,
-  ExternalLink,
-  FileText,
-  Link2,
-  RefreshCw,
-  TriangleAlert,
-  Unlink,
-} from 'lucide-react';
+import { Building2, CircleCheck, ExternalLink, Eye, Link2, RefreshCw, TriangleAlert, Unlink } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -22,6 +13,7 @@ import { ConflictsPanel, FieldMapPanel, PreviewPanel } from './BasecampPanels';
 import BasecampReviews from './BasecampReviews';
 import BasecampReset from './BasecampReset';
 import BasecampProspects from './BasecampProspects';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* ═══ ربط بيسكامب ═══
  *
@@ -209,7 +201,7 @@ export default function BasecampSync() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <Spinner className="size-8 text-primary" />
       </div>
     );
   }
@@ -358,7 +350,7 @@ export default function BasecampSync() {
                 </thead>
                 <tbody>
                   {projects.map((project) => (
-                    <tr key={project.projectId} className="border-b border-border/50">
+                    <tr key={project.projectId} className="border-b border-border">
                       <td className="py-3">
                         <div className="flex items-center gap-2">
                           <a
@@ -389,8 +381,8 @@ export default function BasecampSync() {
                               onClick={() => showSample(project)}
                               className="text-primary hover:text-primary-strong inline-flex items-center gap-1"
                             >
-                              <FileText className="h-4 w-4" aria-hidden="true" />
-                              اعرض
+                              <Eye className="h-4 w-4" aria-hidden="true" />
+                              عرض
                             </button>
                             {/* واسمُه كما هو عندهم: مشروعٌ لم يُعَد تسميةُ
                                 ملفّه يُرى بلا فتحه. */}
@@ -506,7 +498,7 @@ export default function BasecampSync() {
               {/* نصٌّ لا HTML مُصيَّر: محتوى الملفّ يأتي من بيسكامب، وتصييرُه
                   في صفحة المنصة يجعله شيفرةً تعمل. والمقصود قراءتُه لا عرضُه
                   منسَّقاً. */}
-              <pre className="text-xs bg-muted rounded-xl p-4 overflow-x-auto whitespace-pre-wrap max-h-96">
+              <pre className="text-xs bg-muted rounded-md p-4 overflow-x-auto whitespace-pre-wrap max-h-96">
                 {sample?.content}
               </pre>
             </>

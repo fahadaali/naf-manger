@@ -18,6 +18,7 @@ import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
+import UnitInput from '../Common/UnitInput';
 
 /** حالةُ التحصيل من الرقمين — مرآةُ `collectionStatusOf` في `worker/lib/payments.js`. */
 function derivedCollectionStatus(total: number, collected: number): PaymentStatus['collectionStatus'] {
@@ -691,7 +692,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             </div>
 
             {annual && (
-              <div className="flex items-start gap-2 p-3 bg-card rounded border">
+              <div className="flex items-start gap-2 p-3 bg-card rounded-lg border">
                 <CalendarRange className="h-5 w-5 text-primary mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-muted-foreground">
                   {retainer
@@ -702,7 +703,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             )}
 
             {formData.feeType === 'pro_bono' && (
-              <div className="flex items-start gap-2 p-3 bg-card rounded border">
+              <div className="flex items-start gap-2 p-3 bg-card rounded-lg border">
                 <HandHeart className="h-5 w-5 text-primary mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-muted-foreground">
                   قضيةٌ يقدّمها المكتب مجاناً تطوّعاً — بلا أتعابٍ ولا تحصيلٍ ولا عمولة،
@@ -717,8 +718,9 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             {formData.feeType === 'pro_bono' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">القيمة التقديرية بالريال</label>
-                  <Input
+                  <label className="block text-sm font-medium text-foreground mb-1">القيمة التقديرية</label>
+                  <UnitInput
+                    unit="riyal"
                     type="number"
                     min="0"
                     value={formData.proBonoValue}
@@ -742,7 +744,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
 
             {/* Advance Fee */}
             {(formData.feeType === 'advance_only' || formData.feeType === 'advance_and_deferred') && (
-              <div className="space-y-3 p-3 bg-card rounded border">
+              <div className="space-y-3 p-3 bg-card rounded-lg border">
                 <h5 className="font-medium text-foreground">الأتعاب المقدمة</h5>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
@@ -757,9 +759,10 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-1">
-                      {formData.advanceFeeType === 'percentage' ? 'النسبة (%)' : 'المبلغ بالريال'}
+                      {formData.advanceFeeType === 'percentage' ? 'النسبة' : 'المبلغ'}
                     </label>
-                    <Input
+                    <UnitInput
+                      unit={formData.advanceFeeType === 'percentage' ? 'percent' : 'riyal'}
                       type="number"
                       value={formData.advanceFeeValue}
                       onChange={(e) => handleInputChange('advanceFeeValue', e.target.value)}
@@ -768,8 +771,9 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                   </div>
                   {formData.advanceFeeType === 'percentage' && (
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ الأساسي بالريال</label>
-                      <Input
+                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ الأساسي</label>
+                      <UnitInput
+                        unit="riyal"
                         type="number"
                         value={formData.advanceBaseAmount}
                         onChange={(e) => handleInputChange('advanceBaseAmount', e.target.value)}
@@ -783,7 +787,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
 
             {/* Deferred Fee */}
             {(formData.feeType === 'deferred_only' || formData.feeType === 'advance_and_deferred') && (
-              <div className="space-y-3 p-3 bg-card rounded border">
+              <div className="space-y-3 p-3 bg-card rounded-lg border">
                 <h5 className="font-medium text-foreground">الأتعاب المؤخرة</h5>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
@@ -798,9 +802,10 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-1">
-                      {formData.deferredFeeType === 'percentage' ? 'النسبة (%)' : 'المبلغ بالريال'}
+                      {formData.deferredFeeType === 'percentage' ? 'النسبة' : 'المبلغ'}
                     </label>
-                    <Input
+                    <UnitInput
+                      unit={formData.deferredFeeType === 'percentage' ? 'percent' : 'riyal'}
                       type="number"
                       value={formData.deferredFeeValue}
                       onChange={(e) => handleInputChange('deferredFeeValue', e.target.value)}
@@ -809,8 +814,9 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                   </div>
                   {formData.deferredFeeType === 'percentage' && (
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ الأساسي بالريال</label>
-                      <Input
+                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ الأساسي</label>
+                      <UnitInput
+                        unit="riyal"
                         type="number"
                         value={formData.deferredBaseAmount}
                         onChange={(e) => handleInputChange('deferredBaseAmount', e.target.value)}
@@ -831,9 +837,10 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  المبلغ الإجمالي بالريال
+                  المبلغ الإجمالي
                 </label>
-                <Input
+                <UnitInput
+                  unit="riyal"
                   type="number"
                   value={formData.totalAmount}
                   onChange={(e) => handleInputChange('totalAmount', e.target.value)}
@@ -863,7 +870,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             </div>
 
             {formData.totalAmount && (
-              <div className="p-3 bg-card rounded border">
+              <div className="p-3 bg-card rounded-lg border">
                 <p className="text-sm text-muted-foreground">
                   المبلغ المتبقي: <span className="font-medium text-destructive">
                     <Money value={Math.max((parseFloat(formData.totalAmount) || 0) - (parseFloat(formData.collectedAmount) || 0), 0)} />
@@ -905,9 +912,10 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                 
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
-                    {formData.commissionType === 'percentage' ? 'النسبة (%)' : 'المبلغ بالريال'}
+                    {formData.commissionType === 'percentage' ? 'النسبة' : 'المبلغ'}
                   </label>
-                  <Input
+                  <UnitInput
+                    unit={formData.commissionType === 'percentage' ? 'percent' : 'riyal'}
                     type="number"
                     value={formData.commissionValue}
                     onChange={(e) => handleInputChange('commissionValue', e.target.value)}
@@ -917,7 +925,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
               </div>
               
               {formData.commissionType === 'percentage' && formData.commissionValue && formData.collectedAmount && (
-                <div className="p-3 bg-card rounded border">
+                <div className="p-3 bg-card rounded-lg border">
                   <p className="text-sm text-muted-foreground">
                     العمولة المحسوبة: <span className="font-medium text-info">
                       <Money value={((parseFloat(formData.collectedAmount) * parseFloat(formData.commissionValue)) / 100)} />

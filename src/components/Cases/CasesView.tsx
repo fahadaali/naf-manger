@@ -21,6 +21,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
+import { useNotice, SAVE_FAILED } from '../../lib/use-notice';
 
 /* القضيةُ المقدَّمة مجاناً تطوّعاً — تُعلَّم في البطاقة والجدول معاً. */
 function ProBonoBadge() {
@@ -34,6 +35,7 @@ function ProBonoBadge() {
 
 export default function CasesView({ initialFilter }: { initialFilter?: ViewFilter | null } = {}) {
   const [cases, setCases] = useState<Case[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterType, setFilterType] = useState('all');
@@ -202,7 +204,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving case:', error);
-        alert('حدث خطأ أثناء حفظ بيانات القضية');
+        showNotice(SAVE_FAILED);
       }
     };
     
@@ -233,6 +235,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
@@ -459,7 +462,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
                         href={case_.basecampUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded text-xs font-medium transition-colors"
+                        className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded-sm text-xs font-medium transition-colors"
                         title="فتح في Basecamp"
                       >
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -595,7 +598,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
                           href={case_.basecampUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-1 sm:px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-1 sm:px-2 py-1 rounded-sm text-xs font-medium transition-colors"
                           title="فتح في Basecamp"
                         >
                           <ExternalLink className="w-2 h-2 sm:w-3 sm:h-3" aria-hidden="true" />
@@ -729,7 +732,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
                               href={case_.basecampUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded text-xs font-medium transition-colors"
+                              className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded-sm text-xs font-medium transition-colors"
                               title="فتح في Basecamp"
                             >
                               <ExternalLink className="w-3 h-3" aria-hidden="true" />

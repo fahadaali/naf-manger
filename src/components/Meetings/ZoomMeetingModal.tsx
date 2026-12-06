@@ -15,6 +15,8 @@ import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
+import { Spinner } from '@/registry/naf/ui/spinner';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 interface ZoomMeetingModalProps {
   client?: Client | Prospect;
@@ -413,21 +415,17 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
 
             <div className="space-y-3">
               <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={meetingData.waitingRoom}
                   onChange={(e) => setMeetingData(prev => ({ ...prev, waitingRoom: e.target.checked }))}
-                  className="rounded border-border text-primary focus-visible:ring-ring"
                 />
                 <span className="text-sm text-foreground">تفعيل غرفة الانتظار</span>
               </label>
 
               <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={meetingData.recordMeeting}
                   onChange={(e) => setMeetingData(prev => ({ ...prev, recordMeeting: e.target.checked }))}
-                  className="rounded border-border text-primary focus-visible:ring-ring"
                 />
                 <span className="text-sm text-foreground">تسجيل الاجتماع تلقائياً</span>
               </label>
@@ -461,7 +459,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
         {/* بعد الإنشاء: الرابط والرقم — وهما الفائدة كلُّها. وكانت النافذة
             تُغلق على `alert` فيضيع الرابط قبل أن يُنسخ. */}
         {meeting && (
-          <div className="mx-6 mb-2 bg-success-soft border border-success/30 rounded-lg p-4 space-y-3">
+          <div className="mx-6 mb-2 bg-success-soft border border-border rounded-lg p-4 space-y-3">
             <p className="font-semibold text-success-strong">أُنشئ الاجتماع</p>
             {/* والدعوةُ أُرسلت بالبريد إن رُبط — والنسخُ باقٍ لمن يرسلها بنفسه. */}
             {meeting.invitationSent && (
@@ -471,7 +469,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               <p>رقم الاجتماع: <bdi>{meeting.providerId}</bdi></p>
               {meeting.passcode && <p>كلمة المرور: <bdi>{meeting.passcode}</bdi></p>}
             </div>
-            <code className="block truncate text-xs bg-card rounded px-3 py-2" dir="ltr">
+            <code className="block truncate text-xs bg-card rounded-sm px-3 py-2" dir="ltr">
               {meeting.joinUrl}
             </code>
             <div className="flex flex-wrap gap-2">
@@ -483,7 +481,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                 href={meeting.joinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1"
+                className="inline-flex items-center gap-2 text-sm text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring rounded-sm px-1"
               >
                 فتح الاجتماع
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -505,7 +503,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               <Button onClick={createMeeting} disabled={isCreating}>
                 {isCreating ? (
                   <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-card"></div>
+                    <Spinner className="size-4 text-primary-foreground" />
                     جارٍ الإنشاء
                   </>
                 ) : (

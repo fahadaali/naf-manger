@@ -208,7 +208,7 @@ async function sendWeekly(env) {
 
   await sendMail(env, {
     to,
-    subject: 'التقريرُ الأسبوعي — نظام إدارة العملاء',
+    subject: 'التقريرُ الأسبوعي — إدارة العملاء',
     title: 'التقريرُ الأسبوعي',
     lines: [
       `العملاء: ${stats.totalClients ?? 0} · المحتملون: ${stats.totalProspects ?? 0}`,

@@ -143,7 +143,7 @@ export default function ClientStatement({ client, cases }: ClientStatementProps)
         </div>
       </div>
 
-      <ul className="divide-y divide-border rounded border bg-card">
+      <ul className="divide-y divide-border rounded-lg border bg-card">
         {rows.map(({ case_, proBono, retainer, total, collected, remaining }) => (
           <li key={case_.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
             <span className="font-medium text-foreground">

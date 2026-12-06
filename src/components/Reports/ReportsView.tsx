@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, ChartColumn, Eye, Funnel, Pencil, Plus, Share2, Table2, Trash2 } from 'lucide-react';
+import { Calendar, ChartColumn, Eye, Files, Funnel, Pencil, Plus, Share2, Table2, Trash2 } from 'lucide-react';
 import { CustomReport } from '../../types';
 import ReportBuilder from './ReportBuilder';
 import ReportViewer from './ReportViewer';
@@ -11,9 +11,13 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import ProBonoReport from './ProBonoReport';
 import { Card } from '@/registry/naf/ui/card';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import { Badge } from '@/registry/naf/ui/badge';
+import { useNotice, SAVE_FAILED, DELETE_FAILED } from '../../lib/use-notice';
 
 export default function ReportsView() {
   const [reports, setReports] = useState<CustomReport[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [showBuilder, setShowBuilder] = useState(false);
   const [editingReport, setEditingReport] = useState<CustomReport | null>(null);
   const [viewingReport, setViewingReport] = useState<CustomReport | null>(null);
@@ -67,18 +71,18 @@ export default function ReportsView() {
       setEditingReport(null);
     } catch (error) {
       console.error('Error saving report:', error);
-      alert('تعذّر حفظ التقرير');
+      showNotice(SAVE_FAILED);
     }
   };
 
   const handleDeleteReport = async (reportId: string) => {
-    if (!window.confirm('هل أنت متأكد من حذف هذا التقرير؟')) return;
+    if (!(await confirmDialog({ title: 'حذف التقرير', description: 'لا يمكن التراجع عن هذا.', confirmLabel: 'حذف', destructive: true }))) return;
     try {
       await db.deleteCustomReport(reportId);
       await loadReports();
     } catch (error) {
       console.error('Error deleting report:', error);
-      alert('تعذّر حذف التقرير');
+      showNotice(DELETE_FAILED);
     }
   };
 
@@ -103,11 +107,14 @@ export default function ReportsView() {
 
   if (showBuilder) {
     return (
+      <>
+      {noticeView}
       <ReportBuilder
         report={editingReport}
         onSave={handleSaveReport}
         onClose={handleCloseBuilder}
       />
+      </>
     );
   }
 
@@ -123,6 +130,7 @@ export default function ReportsView() {
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="bg-surface-deep text-surface-deep-foreground rounded-lg p-6">
         <div className="flex justify-between items-start">
@@ -215,16 +223,16 @@ export default function ReportsView() {
                           <span>مصدر البيانات: {report.dataSource}</span>
                           <span>آخر تعديل: <bdi>{formatDate(report.lastModified)}</bdi></span>
                           {report.isTemplate && (
-                            <span className="bg-success-soft text-success-strong px-2 py-1 rounded-full">قالب</span>
+                            <Badge variant="success">قالب</Badge>
                           )}
                           {report.isPublic && (
-                            <span className="bg-primary-soft text-primary-strong px-2 py-1 rounded-full">عام</span>
+                            <Badge variant="primary">عام</Badge>
                           )}
                           {report.schedule?.enabled && (
-                            <span className="bg-info-soft text-info-strong px-2 py-1 rounded-full flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
+                            <Badge variant="info">
+                              <Calendar aria-hidden="true" />
                               مجدول
-                            </span>
+                            </Badge>
                           )}
                         </div>
                       </div>
@@ -255,7 +263,7 @@ export default function ReportsView() {
           </div>
         ) : (
           <div className="p-12 text-center">
-            <ChartColumn className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <Files className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-foreground mb-2">لم تُنشئ أي تقرير بعد. ابدأ بإنشاء أول تقرير.</h3>
             <p className="text-muted-foreground mb-4">ابدأ بإنشاء تقرير مخصص أو استخدم أحد القوالب السريعة</p>
             <Button onClick={handleCreateReport}>

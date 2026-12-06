@@ -444,6 +444,8 @@ export interface ViewFilter {
   clientType?: string;
   /** موكّلٌ بعينه — تُفتح تفاصيلُه (من «عقودٌ تنتهي قريباً»). */
   clientId?: string;
+  /** يفتح نموذج «إضافة عميل» — من الإجراء الرئيسي في لوحة الأقسام. */
+  create?: boolean;
   /** يتبدّل مع كلّ نقرة فتُطبَّق التصفيةُ ولو تكرّرت. */
   stamp?: number;
 }
@@ -781,6 +783,10 @@ export interface User {
   avatarKey?: string;
   /** عنوانُ قراءة الصورة، مشتقٌّ من المفتاح. لا بايتات فيه. */
   profilePicture?: string;
+  /** صورة المركز — مطالبة `picture` في رمز الدخول (docs/naf-rail.md). */
+  centerPicture?: string;
+  /** لقطة المظهر من الرمز وقت إصداره — تمرّ عبر `parseAppearance`. */
+  appearanceSnapshot?: unknown;
   notificationPrefs?: NotificationPrefs;
 }
 

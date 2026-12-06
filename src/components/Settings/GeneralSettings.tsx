@@ -7,6 +7,8 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* الحدّان مرآةُ `LOGO` في `worker/lib/files.js` — والخادم هو الحاكم.
    وSVG مستثنًى هناك قصداً: يحمل نصّاً يُنفَّذ حين يُفتح على أصلنا. */
@@ -132,8 +134,8 @@ export default function GeneralSettings() {
   /* والمحوُ يُرسَل `null` لا `undefined`: الثاني يُسقطه `JSON.stringify`
      من الجسم، فلا يبلغ الخادمَ مفتاحٌ يمحوه ويبقى الشعارُ القديم بعد أن
      فُرّغت معاينتُه — فيُقرأ الحفظُ ناجحاً ويعود الشعار مع إعادة التحميل. */
-  const resetToDefaults = () => {
-    if (window.confirm('هل أنت متأكد من إعادة تعيين الإعدادات إلى القيم الافتراضية؟')) {
+  const resetToDefaults = async () => {
+    if (await confirmDialog({ title: 'إعادة الافتراضي', description: 'تعود الإعدادات إلى قيمها الافتراضية.', confirmLabel: 'إعادة الافتراضي' })) {
       setSettings({
         companyName: 'شركة ناف',
         companyDescription: 'نظام إدارة العملاء',
@@ -145,7 +147,7 @@ export default function GeneralSettings() {
   if (!settings) {
     return (
       <div className="flex items-center justify-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <Spinner className="size-8 text-primary" />
       </div>
     );
   }
@@ -155,7 +157,7 @@ export default function GeneralSettings() {
       <div className="flex justify-between items-center">
         <h3 className="text-lg font-semibold text-foreground">الإعدادات العامة</h3>
         <Button onClick={resetToDefaults} variant="ghost" size="sm">
-          إعادة تعيين للافتراضي
+          إعادة الافتراضي
         </Button>
       </div>
 
@@ -260,7 +262,7 @@ export default function GeneralSettings() {
           {[
             { cls: 'bg-primary text-primary-foreground', label: 'أساسي' },
             { cls: 'bg-secondary text-secondary-foreground', label: 'ثانوي' },
-            { cls: 'bg-accent text-accent-foreground', label: 'تمييز' },
+            { cls: 'bg-emphasis text-emphasis-foreground', label: 'تمييز' },
             { cls: 'bg-success text-success-foreground', label: 'نجاح' },
             { cls: 'bg-warning text-warning-foreground', label: 'تحذير' },
             { cls: 'bg-destructive text-destructive-foreground', label: 'خطأ' },

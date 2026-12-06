@@ -8,6 +8,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Alert } from '@/registry/naf/ui/alert';
 import { formatDateTime } from '@/registry/naf/lib/format';
 import { messageTone } from '../../lib/status-message';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 
 /* ═══ ما كان هنا ═══
  *
@@ -54,16 +55,21 @@ export default function DashboardDisplay() {
 
   const revoke = async (token: DisplayToken) => {
     const name = token.label || 'بلا اسم';
-    if (!window.confirm(`إبطال رابط «${name}»؟ ستتوقّف الشاشة التي تستعمله في الحال.`)) return;
+    if (!(await confirmDialog({
+      title: 'سحب الرابط',
+      description: `ستتوقّف الشاشة التي تستعمل «${name}» في الحال.`,
+      confirmLabel: 'سحب',
+      destructive: true,
+    }))) return;
 
     try {
       await db.deleteDisplayToken(token.token);
       await load();
-      setMessage('أُبطل الرابط');
+      setMessage('تم سحب الرابط');
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
-      console.error('تعذّر إبطال الرابط:', error);
-      setMessage('تعذّر إبطال الرابط');
+      console.error('تعذّر سحب الرابط:', error);
+      setMessage('تعذّر سحب الرابط');
     }
   };
 
@@ -153,7 +159,8 @@ export default function DashboardDisplay() {
                 <Button
                   onClick={() => revoke(token)}
                   className="text-destructive hover:text-destructive-strong"
-                  title="إبطال الرابط"
+                  title="سحب الرابط"
+                  aria-label="سحب الرابط"
                   variant="ghost"
                   size="icon-sm"
                 >
@@ -162,7 +169,7 @@ export default function DashboardDisplay() {
               </div>
 
               <div className="flex items-center gap-2">
-                <code className="flex-1 min-w-0 truncate text-xs bg-muted rounded px-3 py-2" dir="ltr">
+                <code className="flex-1 min-w-0 truncate text-xs bg-muted rounded-sm px-3 py-2" dir="ltr">
                   {linkFor(token.token)}
                 </code>
                 <Button

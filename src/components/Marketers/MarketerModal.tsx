@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Archive, Banknote, ChartColumn, CircleCheck, CircleSlash, TriangleAlert, User } from 'lucide-react';
+import { Archive, Banknote, CircleCheck, CircleSlash, TrendingUp, TriangleAlert, User } from 'lucide-react';
 import { Case, CommissionPayment, Marketer, MarketerStats } from '../../types';
 /* date-fns هنا لقيمة <input type="date"> وحدها: الوسم يقبل yyyy-MM-dd
    ولا يقبل غيرها، وهي صيغة نقل لا صيغة عرض. كل تاريخ يقرؤه المستخدم
@@ -21,6 +21,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
+import UnitInput from '../Common/UnitInput';
 
 interface MarketerModalProps {
   marketer?: Marketer;
@@ -332,7 +333,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
             {/* Performance Dashboard */}
             <div className="bg-primary-soft rounded-lg p-4">
               <h3 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
-                <ChartColumn className="h-5 w-5" />
+                <TrendingUp className="h-5 w-5" />
                 لوحة الأداء
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -480,8 +481,9 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                       </Select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ بالريال</label>
-                      <Input
+                      <label className="block text-sm font-medium text-foreground mb-1">المبلغ</label>
+                      <UnitInput
+                        unit="riyal"
                         type="number"
                         min="0"
                         step="0.01"

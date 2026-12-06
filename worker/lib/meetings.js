@@ -13,6 +13,7 @@
 // والسرُّ `wrangler secret` لا `VITE_*`.
 
 import { sendMail } from './mail.js';
+import { COUNT_FORMS, formatCount, formatDateTime } from '../../src/registry/naf/lib/format.ts';
 
 const fail = (error, status) => Response.json({ ok: false, error }, { status });
 
@@ -186,9 +187,9 @@ export async function createMeeting(request, env, user) {
      كانت تُنسخ وتُرسل باليد لأنّ البريد غير مربوط. فإن رُبط أُرسلت إلى
      المدعوّين هنا، وإلا بقي زرُّ النسخ في الشاشة كما كان. ولا يُسقط سقوطُها
      اجتماعاً أُنشئ. */
-  const when = new Intl.DateTimeFormat('ar-SA-u-nu-latn', {
-    dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Riyadh',
-  }).format(new Date(input.startAt * 1000));
+  /* التاريخ والوقت والمدة من `naf-format` (بتوقيت الرياض، ٢٤ ساعة)، لا
+     `Intl` في الموضع — والمدة بصيغة العدد مع معدوده. */
+  const when = formatDateTime(new Date(input.startAt * 1000));
   const passcode = meeting.password ?? input.passcode;
   const invitation = await sendMail(env, {
     to: input.invitees,
@@ -196,7 +197,7 @@ export async function createMeeting(request, env, user) {
     title: input.topic,
     lines: [
       `التاريخ والوقت: ${when}`,
-      `المدة: ${input.duration} دقيقة`,
+      `المدة: ${formatCount(Number(input.duration), COUNT_FORMS.minute)}`,
       `رقم الاجتماع: ${String(meeting.id)}`,
       passcode ? `كلمة المرور: ${passcode}` : '',
       `رابط الدخول: ${meeting.join_url ?? ''}`,

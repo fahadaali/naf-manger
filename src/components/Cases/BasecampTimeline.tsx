@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
-import {
-  CircleCheck, ExternalLink, FileText, History, ListTodo, Megaphone, MessageSquare, Paperclip, type LucideIcon,
-} from 'lucide-react';
+import { CircleCheck, ExternalLink, File, History, ListTodo, type LucideIcon, MessageCircle, MessageSquareQuote, Paperclip } from 'lucide-react';
 import { db } from '../../data/database';
 import { CaseTimeline } from '../../types';
 import { Button } from '@/registry/naf/ui/button';
-import { formatDate, formatTime } from '@/registry/naf/lib/format';
+import { formatDayHeading, formatTime } from '@/registry/naf/lib/format';
 
 const ERRORS: Record<string, string> = {
   not_configured: 'ربطُ بيسكامب غير مُعدّ',
@@ -18,36 +16,20 @@ type TimelineEvent = CaseTimeline['events'][number];
 
 /* أيقونةٌ ولونٌ لكلّ نوع — من توكنات ناف، لا ألوانٌ خام. */
 const KIND: Record<string, { icon: LucideIcon; tone: string }> = {
-  Todo: { icon: ListTodo, tone: 'bg-info/10 text-info' },
-  Comment: { icon: MessageSquare, tone: 'bg-primary/10 text-primary' },
-  Message: { icon: Megaphone, tone: 'bg-warning/10 text-warning' },
+  Todo: { icon: ListTodo, tone: 'bg-info-soft text-info-strong' },
+  Comment: { icon: MessageCircle, tone: 'bg-primary-soft text-primary-strong' },
+  Message: { icon: MessageSquareQuote, tone: 'bg-warning-soft text-warning-strong' },
   Upload: { icon: Paperclip, tone: 'bg-muted text-muted-foreground' },
-  Document: { icon: FileText, tone: 'bg-muted text-muted-foreground' },
+  Document: { icon: File, tone: 'bg-muted text-muted-foreground' },
 };
-const DONE = { icon: CircleCheck, tone: 'bg-success/10 text-success' };
+const DONE = { icon: CircleCheck, tone: 'bg-success-soft text-success-strong' };
 
 const FIRST = 5;
 
-/* «اليوم» و«أمس» ثم التاريخ — بتقويم الجهاز لا بتوقيت الخادم. */
-const dayKey = (at: Date) => `${at.getFullYear()}-${at.getMonth()}-${at.getDate()}`;
-function dayLabel(at: Date): string {
-  const today = new Date();
-  const yesterday = new Date(today);
-  yesterday.setDate(today.getDate() - 1);
-  if (dayKey(at) === dayKey(today)) return 'اليوم';
-  if (dayKey(at) === dayKey(yesterday)) return 'أمس';
-  return formatDate(at);
-}
-
-/* وقتٌ نسبيّ لما قرُب، والساعةُ لما بعُد في اليوم نفسِه. */
-const relative = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' });
-function sinceLabel(at: Date): string {
-  const minutes = Math.round((Date.now() - at.getTime()) / 60000);
-  if (minutes < 1) return 'الآن';
-  if (minutes < 60) return relative.format(-minutes, 'minute');
-  if (minutes < 24 * 60) return relative.format(-Math.round(minutes / 60), 'hour');
-  return formatTime(at);
-}
+/* «اليوم» و«أمس» ثم التاريخ عناوينَ للأيام، والساعةُ داخل الحدث — من
+   `naf-format` بتوقيت الرياض. ولا وقتٌ نسبيّ («منذ ٥ دقائق»): ممنوعٌ في
+   naf-terms.md §٥، يفرض على قارئه حساباً ويتقادم والصفحة مفتوحة. */
+const dayLabel = (at: Date) => formatDayHeading(at);
 
 function EventCard({ event }: { event: TimelineEvent }) {
   const at = new Date(event.at);
@@ -68,7 +50,7 @@ function EventCard({ event }: { event: TimelineEvent }) {
         {event.excerpt && <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{event.excerpt}</p>}
         <p className="mt-1 text-xs text-muted-foreground">
           {event.author && <>{event.author} · </>}
-          <bdi>{sinceLabel(at)}</bdi>
+          <bdi>{formatTime(at)}</bdi>
         </p>
       </div>
       {event.url && <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
@@ -81,7 +63,7 @@ function EventCard({ event }: { event: TimelineEvent }) {
       href={event.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="block rounded-lg border border-border bg-card p-3 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+      className="block rounded-lg border border-border bg-card p-3 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       aria-label={`${event.label}${event.title ? ` — ${event.title}` : ''} — افتح في بيسكامب`}
     >
       {body}

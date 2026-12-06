@@ -40,7 +40,7 @@ export default function SelectionBar({
   if (count === 0) return null;
 
   return (
-    <div className="sticky top-2 z-20 rounded-2xl border border-primary/30 bg-primary-soft p-4 shadow-sm">
+    <div className="sticky top-2 z-20 rounded-lg border border-border bg-primary-soft p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-medium text-primary-strong">
           <bdi>{formatNumber(count)}</bdi> {noun} محدَّد
@@ -55,7 +55,7 @@ export default function SelectionBar({
           {showRestore && (
             <Button type="button" onClick={() => onAction('restore')} variant="outline" size="sm" disabled={busy}>
               <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
-              إرجاع من الأرشيف
+              استعادة
             </Button>
           )}
 
@@ -78,7 +78,7 @@ export default function SelectionBar({
       </div>
 
       {confirming && (
-        <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive-soft p-4 space-y-3">
+        <div className="mt-4 rounded-md border border-border bg-destructive-soft p-4 space-y-3">
           <p className="text-sm text-destructive-strong">
             {`سيُحذف ${isolate(formatNumber(count))} ${noun} حذفاً لا رجعةَ فيه.`}
             {deleteWarning ? ` ${deleteWarning}` : ''}

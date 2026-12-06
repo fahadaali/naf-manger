@@ -40,6 +40,8 @@ interface MeResponse {
     createdAt: number | null;
     lastSeenAt: number | null;
     avatarKey: string | null;
+    picture?: string | null;
+    appearance?: unknown;
     notificationPrefs: NotificationPrefs;
   };
 }
@@ -57,6 +59,8 @@ function toUser(payload: MeResponse['user']): User {
     /* الصورة تُعرض من مسارها لا من عمودها: العمود مفتاحٌ في الحاوية،
        والبايتات لا تمرّ بالصفّ. */
     profilePicture: fileUrl(payload.avatarKey),
+    centerPicture: payload.picture ?? undefined,
+    appearanceSnapshot: payload.appearance ?? undefined,
     notificationPrefs: payload.notificationPrefs,
   };
 }

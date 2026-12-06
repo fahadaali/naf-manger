@@ -16,6 +16,7 @@
 @import "./registry/naf/naf-theme.css";
 @import "./registry/naf/font/naf-font.css";
 @import "./registry/naf/currency/naf-currency.css";
+@import "./registry/naf/pwa/naf-safe-area.css";
 
 /* مسارات المسح لـ Tailwind v4 — الاكتشاف التلقائي ينطلق من مجلّد ملفّ
    الأنماط، وترويسة هذه المنصة خارج ‎src‎ فتُصرَّح صراحةً. */

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChartColumn, FileOutput, Pencil, Table2, TriangleAlert, X } from 'lucide-react';
+import { ChartNoAxesColumn, FileOutput, Pencil, Table2, TriangleAlert, X } from 'lucide-react';
 import { chartPalette } from '../../lib/chart-tokens';
 import { CustomReport, ReportResult } from '../../types';
 import { db } from '../../data/database';
@@ -12,6 +12,7 @@ import { formatDate, formatNumber } from '@/registry/naf/lib/format';
 import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 interface ReportViewerProps {
   report: CustomReport;
@@ -96,7 +97,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
     return (
       <div className="min-h-screen bg-muted flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <Spinner className="size-12 text-primary block mx-auto mb-4" />
           <p className="text-muted-foreground">جارٍ تحميل التقرير</p>
         </div>
       </div>
@@ -109,7 +110,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
       <div className="bg-card border-b border-border px-4 sm:px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-4">
-            <Button onClick={onClose} className="rounded-full" variant="ghost" size="icon-md">
+            <Button onClick={onClose} variant="ghost" size="icon-md">
               <X className="h-6 w-6" />
             </Button>
             <div className="min-w-0">
@@ -140,7 +141,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <ChartColumn className="h-4 w-4" />
+                <ChartNoAxesColumn className="h-4 w-4" />
               </button>
             </div>
             
@@ -254,7 +255,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
                 />
               ) : (
                 <div className="text-center py-12">
-                  <ChartColumn className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <ChartNoAxesColumn className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                   <p className="text-muted-foreground">يظهر الرسم بعد أول مجموعة مكتملة من البيانات.</p>
                 </div>
               )}
@@ -264,7 +265,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
 
         {/* Applied Filters */}
         {report.filters && report.filters.length > 0 && (
-          <div className="mt-6 bg-primary-soft border border-primary/30 rounded-lg p-4">
+          <div className="mt-6 bg-primary-soft border border-border rounded-lg p-4">
             <h3 className="font-medium text-primary-strong mb-2">الفلاتر المطبقة:</h3>
             <div className="space-y-1">
               {report.filters.map((filter, index) => (

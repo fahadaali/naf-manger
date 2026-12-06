@@ -8,6 +8,7 @@ import { authenticate, handleBackchannelLogout, handleCallback, handleLogout } f
 import { platformConfig } from './lib/config.js';
 import { permissionsFor } from './lib/roles.js';
 import { readMember, serveFile, updateMe, uploadFile } from './lib/handlers.js';
+import { readAppearance, readRail, writeTheme } from './lib/center.js';
 import { handleResource } from './lib/crud.js';
 import { createMeeting, listMeetings } from './lib/meetings.js';
 import { readInsights } from './lib/insights.js';
@@ -217,11 +218,23 @@ export default {
     };
 
     if (url.pathname === '/api/me') {
-      if (request.method === 'GET') return readMember(env, user);
+      /* ومعه من الرمز المتحقَّق منه في هذا الطلب (naf-auth 3.5): الصورة
+         الشخصية ولقطةُ المظهر. والصورة لا تُخزَّن هنا: الرمز يتجدّد فتصل
+         الجديدة معه. */
+      if (request.method === 'GET') return readMember(env, user, result.claims);
       /* والكتابة على النفس لا تحتاج تصريحاً: العضو يملك صورتَه وتفضيلاتِ
          إشعاراته. وما لا يملكه — دورَه وحالةَ تفعيله — لا يقبله المعالج
          أصلاً، ومسارُه `‎/api/members/:id‎` وهو محروس. */
       if (request.method === 'PATCH') return updateMe(request, env, user);
+    }
+    /* ═══ الشريط والمظهر من المركز ═══ — العقدان في docs/naf-rail.md
+       وdocs/naf-appearance.md. خادمٌ لخادم، والسرّ لا يبلغ المتصفّح. */
+    if (url.pathname === '/api/rail' && request.method === 'GET') {
+      return readRail(env, config, user);
+    }
+    if (url.pathname === '/api/appearance') {
+      if (request.method === 'GET') return readAppearance(env, config, user);
+      if (request.method === 'PUT') return writeTheme(request, env, config, user);
     }
     if (url.pathname === '/api/files' && request.method === 'POST') {
       return uploadFile(request, env, user);

@@ -6,6 +6,8 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 export default function EmailSettings() {
   const [settings, setSettings] = useState<SystemSettings['emailSettings']>({
@@ -87,8 +89,8 @@ export default function EmailSettings() {
     setSaveMessage('غير مربوط');
   };
 
-  const resetToDefaults = () => {
-    if (window.confirm('هل أنت متأكد من إعادة تعيين إعدادات البريد الإلكتروني إلى القيم الافتراضية؟')) {
+  const resetToDefaults = async () => {
+    if (await confirmDialog({ title: 'إعادة الافتراضي', description: 'تعود إعدادات البريد الإلكتروني إلى قيمها الافتراضية.', confirmLabel: 'إعادة الافتراضي' })) {
       setSettings({
         host: 'smtp.hostinger.com',
         port: 587,
@@ -109,7 +111,7 @@ export default function EmailSettings() {
           <h3 className="text-lg font-semibold text-foreground">إعدادات البريد الإلكتروني</h3>
         </div>
         <Button onClick={resetToDefaults} variant="ghost" size="sm">
-          إعادة تعيين للافتراضي
+          إعادة الافتراضي
         </Button>
       </div>
 
@@ -160,11 +162,9 @@ export default function EmailSettings() {
 
           <div className="md:col-span-2">
             <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={settings?.secure || false}
                 onChange={(e) => handleInputChange('secure', e.target.checked)}
-                className="rounded border-border text-primary focus-visible:ring-ring"
               />
               <span className="text-sm text-foreground">استخدام SSL/TLS (للمنفذ 465)</span>
             </label>
@@ -244,7 +244,7 @@ export default function EmailSettings() {
       </div>
 
       {/* معلومات مساعدة */}
-      <div className="bg-primary-soft border border-primary/30 rounded-lg p-4">
+      <div className="bg-primary-soft border border-border rounded-lg p-4">
         <h4 className="font-medium text-primary-strong mb-2">معلومات مهمة:</h4>
         <ul className="list-disc ps-5 text-sm text-primary-strong space-y-1">
           <li>تأكد من تفعيل SMTP في إعدادات البريد الإلكتروني لدى مزود الخدمة</li>
@@ -293,8 +293,8 @@ export default function EmailSettings() {
       {/* حالة الخادم */}
       <div className={`border rounded-lg p-4 ${
         settings?.host && settings?.user && settings?.password 
-          ? 'bg-success-soft border-success/30' 
-          : 'bg-primary-soft border-primary/30'
+          ? 'bg-success-soft border-border' 
+          : 'bg-primary-soft border-border'
       }`}>
         <h4 className={`font-medium mb-2 ${
           settings?.host && settings?.user && settings?.password 
@@ -336,7 +336,7 @@ export default function EmailSettings() {
       </div>
 
       {/* تعليمات تشغيل الخادم */}
-      <div className="bg-warning-soft border border-warning/30 rounded-lg p-4">
+      <div className="bg-warning-soft border border-border rounded-lg p-4">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0">
             <div className="w-6 h-6 bg-warning-soft rounded-full flex items-center justify-center">
@@ -347,7 +347,7 @@ export default function EmailSettings() {
             <h5 className="font-medium text-warning-strong mb-2">تعليمات تشغيل خادم البريد الإلكتروني:</h5>
             <div className="text-sm text-warning-strong space-y-2">
               <p><strong>1. انتقل إلى مجلد الخادم:</strong></p>
-              <code className="bg-warning-soft px-2 py-1 rounded text-xs">cd server</code>
+              <code className="bg-warning-soft px-2 py-1 rounded-sm text-xs">cd server</code>
               
               <p>الإرسال غير مربوط. وWorkers لا تتكلّم SMTP، فالإرسال يحتاج
               مزوّداً يتكلّم HTTP — وذلك قرارٌ لم يُتَّخذ بعد. والإعدادات هنا
