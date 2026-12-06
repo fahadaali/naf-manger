@@ -691,7 +691,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             </div>
 
             {annual && (
-              <div className="flex items-start gap-2 p-3 bg-card rounded border">
+              <div className="flex items-start gap-2 p-3 bg-card rounded-lg border">
                 <CalendarRange className="h-5 w-5 text-primary mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-muted-foreground">
                   {retainer
@@ -702,7 +702,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             )}
 
             {formData.feeType === 'pro_bono' && (
-              <div className="flex items-start gap-2 p-3 bg-card rounded border">
+              <div className="flex items-start gap-2 p-3 bg-card rounded-lg border">
                 <HandHeart className="h-5 w-5 text-primary mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-muted-foreground">
                   قضيةٌ يقدّمها المكتب مجاناً تطوّعاً — بلا أتعابٍ ولا تحصيلٍ ولا عمولة،
@@ -742,7 +742,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
 
             {/* Advance Fee */}
             {(formData.feeType === 'advance_only' || formData.feeType === 'advance_and_deferred') && (
-              <div className="space-y-3 p-3 bg-card rounded border">
+              <div className="space-y-3 p-3 bg-card rounded-lg border">
                 <h5 className="font-medium text-foreground">الأتعاب المقدمة</h5>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
@@ -783,7 +783,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
 
             {/* Deferred Fee */}
             {(formData.feeType === 'deferred_only' || formData.feeType === 'advance_and_deferred') && (
-              <div className="space-y-3 p-3 bg-card rounded border">
+              <div className="space-y-3 p-3 bg-card rounded-lg border">
                 <h5 className="font-medium text-foreground">الأتعاب المؤخرة</h5>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
@@ -863,7 +863,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
             </div>
 
             {formData.totalAmount && (
-              <div className="p-3 bg-card rounded border">
+              <div className="p-3 bg-card rounded-lg border">
                 <p className="text-sm text-muted-foreground">
                   المبلغ المتبقي: <span className="font-medium text-destructive">
                     <Money value={Math.max((parseFloat(formData.totalAmount) || 0) - (parseFloat(formData.collectedAmount) || 0), 0)} />
@@ -917,7 +917,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
               </div>
               
               {formData.commissionType === 'percentage' && formData.commissionValue && formData.collectedAmount && (
-                <div className="p-3 bg-card rounded border">
+                <div className="p-3 bg-card rounded-lg border">
                   <p className="text-sm text-muted-foreground">
                     العمولة المحسوبة: <span className="font-medium text-info">
                       <Money value={((parseFloat(formData.collectedAmount) * parseFloat(formData.commissionValue)) / 100)} />

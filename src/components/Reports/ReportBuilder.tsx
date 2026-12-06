@@ -163,7 +163,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
       <div className="bg-card border-b border-border px-4 sm:px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-4">
-            <Button onClick={onClose} className="rounded-full" variant="ghost" size="icon-md">
+            <Button onClick={onClose} variant="ghost" size="icon-md">
               <X className="h-6 w-6" />
             </Button>
             <div>
@@ -262,7 +262,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                     type="checkbox"
                     checked={reportData.isTemplate || false}
                     onChange={(e) => setReportData(prev => ({ ...prev, isTemplate: e.target.checked }))}
-                    className="rounded border-border text-primary focus-visible:ring-ring"
+                    className="rounded-sm border-border text-primary focus-visible:ring-ring"
                   />
                   <span className="text-sm text-foreground">حفظ كقالب</span>
                 </label>
@@ -272,7 +272,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                     type="checkbox"
                     checked={reportData.isPublic || false}
                     onChange={(e) => setReportData(prev => ({ ...prev, isPublic: e.target.checked }))}
-                    className="rounded border-border text-primary focus-visible:ring-ring"
+                    className="rounded-sm border-border text-primary focus-visible:ring-ring"
                   />
                   <span className="text-sm text-foreground">تقرير عام (مرئي لجميع المستخدمين)</span>
                 </label>
@@ -303,7 +303,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                           type="checkbox"
                           checked={reportData.fields?.includes(field.id) || false}
                           onChange={() => handleFieldToggle(field.id)}
-                          className="rounded border-border text-primary focus-visible:ring-ring"
+                          className="rounded-sm border-border text-primary focus-visible:ring-ring"
                         />
                         <div>
                           <div className="font-medium text-foreground">{field.name}</div>

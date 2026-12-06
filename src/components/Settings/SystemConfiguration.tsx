@@ -173,7 +173,7 @@ export default function SystemConfiguration() {
             
             <div className="space-y-2">
               {items.map((item, index) => (
-                <div key={index} className="flex justify-between items-center bg-card rounded p-3">
+                <div key={index} className="flex justify-between items-center bg-card rounded-md p-3">
                   <span className="text-sm text-foreground">{getItemLabel(category, item)}</span>
                   <Button onClick={() => removeItem(category, index)} className="text-destructive hover:text-destructive-strong" title="حذف" variant="ghost" size="icon-sm">
                     <Trash2 className="h-4 w-4" />
@@ -182,7 +182,7 @@ export default function SystemConfiguration() {
               ))}
               
               {editingCategory === category && (
-                <div className="bg-card rounded p-3 border-2 border-border">
+                <div className="bg-card rounded-md p-3 border-2 border-border">
                   <div className="flex gap-2">
                     <Input
                       type="text"

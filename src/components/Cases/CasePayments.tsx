@@ -131,7 +131,7 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
       </div>
 
       {adding && (
-        <div className="bg-card rounded border p-3 space-y-3">
+        <div className="bg-card rounded-lg border p-3 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
               <label className="block text-sm font-medium text-foreground mb-1">المبلغ بالريال</label>
@@ -198,7 +198,7 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
       )}
 
       {payments.length > 0 ? (
-        <ul className="divide-y divide-border rounded border bg-card">
+        <ul className="divide-y divide-border rounded-lg border bg-card">
           {payments.map((payment) => (
             <li key={payment.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
               <div className="space-y-0.5">

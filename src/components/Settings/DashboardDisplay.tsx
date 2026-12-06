@@ -162,7 +162,7 @@ export default function DashboardDisplay() {
               </div>
 
               <div className="flex items-center gap-2">
-                <code className="flex-1 min-w-0 truncate text-xs bg-muted rounded px-3 py-2" dir="ltr">
+                <code className="flex-1 min-w-0 truncate text-xs bg-muted rounded-sm px-3 py-2" dir="ltr">
                   {linkFor(token.token)}
                 </code>
                 <Button

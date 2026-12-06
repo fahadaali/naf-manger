@@ -506,7 +506,7 @@ export default function BasecampSync() {
               {/* نصٌّ لا HTML مُصيَّر: محتوى الملفّ يأتي من بيسكامب، وتصييرُه
                   في صفحة المنصة يجعله شيفرةً تعمل. والمقصود قراءتُه لا عرضُه
                   منسَّقاً. */}
-              <pre className="text-xs bg-muted rounded-xl p-4 overflow-x-auto whitespace-pre-wrap max-h-96">
+              <pre className="text-xs bg-muted rounded-md p-4 overflow-x-auto whitespace-pre-wrap max-h-96">
                 {sample?.content}
               </pre>
             </>

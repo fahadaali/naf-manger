@@ -379,7 +379,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div>
             <h5 className="text-sm font-medium text-foreground mb-2">جدول الاستحقاق</h5>
-            <ul className="divide-y rounded border text-sm">
+            <ul className="divide-y rounded-lg border text-sm">
               {summary.installments.map((item) => (
                 <li key={item.dueDate} className="flex items-center justify-between gap-2 px-3 py-2">
                   <bdi>{formatDate(item.dueDate)}</bdi>
@@ -403,7 +403,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               )}
             </div>
             {paying && (
-              <div className="rounded border p-3 mb-2 space-y-2">
+              <div className="rounded-lg border p-3 mb-2 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   <Input type="number" min="0" aria-label="المبلغ" placeholder="المبلغ" value={payment.amount}
                     onChange={(e) => setPayment({ ...payment, amount: e.target.value })} />
@@ -421,7 +421,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               </div>
             )}
             {contract.payments.length ? (
-              <ul className="divide-y rounded border text-sm">
+              <ul className="divide-y rounded-lg border text-sm">
                 {contract.payments.map((entry) => (
                   <li key={entry.id} className="flex items-center justify-between gap-2 px-3 py-2">
                     <span>

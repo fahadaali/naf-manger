@@ -58,7 +58,7 @@ export default function ReportSchedule({
           type="checkbox"
           checked={value.enabled}
           onChange={(e) => onChange({ ...value, enabled: e.target.checked })}
-          className="rounded border-border text-primary focus-visible:ring-ring"
+          className="rounded-sm border-border text-primary focus-visible:ring-ring"
         />
         <Mail className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
         <span className="text-sm text-foreground">إرسالُه دورياً بالبريد</span>

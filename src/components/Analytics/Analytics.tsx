@@ -491,19 +491,19 @@ export default function Analytics() {
             <Card className="p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4">إحصائيات العملاء</h3>
               <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-muted rounded">
+                <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">إجمالي العملاء</span>
                   <span className="font-bold text-foreground"><bdi>{formatNumber(clients.length)}</bdi></span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-muted rounded">
+                <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">العملاء الحاليين</span>
                   <span className="font-bold text-success"><bdi>{formatNumber(clients.filter(c => c.status === 'current').length)}</bdi></span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-muted rounded">
+                <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">متوسط القضايا لكل عميل</span>
                   <span className="font-bold text-primary">{kpis.avgCasesPerClient}</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-muted rounded">
+                <div className="flex justify-between items-center p-3 bg-muted rounded-md">
                   <span className="text-foreground">معدل التحويل</span>
                   <span className="font-bold text-info"><bdi>{formatNumber(kpis.conversionRate)}%</bdi></span>
                 </div>

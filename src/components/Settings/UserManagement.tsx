@@ -356,7 +356,7 @@ export default function UserManagement() {
                             };
                             setEditingUser({ ...editingUser, permissions: newPermissions });
                           }}
-                          className="rounded border-border text-primary focus-visible:ring-ring"
+                          className="rounded-sm border-border text-primary focus-visible:ring-ring"
                         />
                         <span className="text-sm text-foreground">
                           {ACTION_LABEL[action] ?? action}

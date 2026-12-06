@@ -104,7 +104,7 @@ export default function CaseImport() {
   const flagged = (preview?.rows ?? []).filter((row) => row.status === 'rejected' || row.warnings.length);
 
   return (
-    <div className="rounded-2xl p-8 border bg-info-soft border-border max-w-4xl mx-auto">
+    <div className="rounded-lg p-8 border bg-info-soft border-border max-w-4xl mx-auto">
       <div className="text-center mb-6">
         <div className="w-16 h-16 bg-info rounded-full flex items-center justify-center mx-auto mb-4">
           <Briefcase className="h-8 w-8 text-info-foreground" />
@@ -139,7 +139,7 @@ export default function CaseImport() {
               </span>
             </Alert>
             {flagged.length > 0 && (
-              <ul className="rounded border bg-card divide-y divide-border text-sm max-h-64 overflow-y-auto">
+              <ul className="rounded-lg border bg-card divide-y divide-border text-sm max-h-64 overflow-y-auto">
                 {flagged.map((row) => (
                   <li key={row.line} className="p-2">
                     <span className={row.status === 'rejected' ? 'text-destructive font-medium' : 'text-foreground'}>

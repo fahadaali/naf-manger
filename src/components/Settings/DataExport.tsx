@@ -432,7 +432,7 @@ ${tables}
                 type="checkbox"
                 checked={selected}
                 onChange={() => handleDataToggle(key)}
-                className="rounded border-border text-primary focus-visible:ring-ring"
+                className="rounded-sm border-border text-primary focus-visible:ring-ring"
               />
               <div>
                 <span className="font-medium text-foreground">
@@ -523,7 +523,7 @@ ${tables}
                       type="checkbox"
                       checked={selected}
                       onChange={() => handleFieldToggle('clients', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
+                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -547,7 +547,7 @@ ${tables}
                       type="checkbox"
                       checked={selected}
                       onChange={() => handleFieldToggle('prospects', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
+                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -571,7 +571,7 @@ ${tables}
                       type="checkbox"
                       checked={selected}
                       onChange={() => handleFieldToggle('cases', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
+                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -595,7 +595,7 @@ ${tables}
                       type="checkbox"
                       checked={selected}
                       onChange={() => handleFieldToggle('marketers', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
+                      className="rounded-sm border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :

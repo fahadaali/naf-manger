@@ -148,7 +148,7 @@ export default function ProfilePictureUpload({
           type="button"
           onClick={handleClick}
           disabled={isUploading}
-          className="text-xs px-3 py-1 bg-primary text-primary-foreground rounded hover:bg-primary/90 disabled:bg-muted transition-colors"
+          className="text-xs px-3 py-1 bg-primary text-primary-foreground rounded-sm hover:bg-primary/90 disabled:bg-muted transition-colors"
         >
           {currentPicture ? 'تغيير الصورة' : 'إضافة صورة'}
         </button>
@@ -158,7 +158,7 @@ export default function ProfilePictureUpload({
             type="button"
             onClick={handleRemovePicture}
             disabled={isUploading}
-            className="text-xs px-3 py-1 bg-destructive text-destructive-foreground rounded hover:bg-destructive/90 disabled:bg-muted transition-colors"
+            className="text-xs px-3 py-1 bg-destructive text-destructive-foreground rounded-sm hover:bg-destructive/90 disabled:bg-muted transition-colors"
           >
             حذف الصورة
           </button>

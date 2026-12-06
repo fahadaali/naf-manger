@@ -51,7 +51,7 @@ export default function ViewToggle({
 
   return (
     <div
-      className="inline-flex rounded-xl border border-border overflow-hidden"
+      className="inline-flex rounded-sm border border-border overflow-hidden"
       role="group"
       aria-label="طريقة العرض"
     >

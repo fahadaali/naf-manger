@@ -727,7 +727,7 @@ export function ConflictsPanel({ onResolved }: { onResolved: () => void }) {
 
       <div className="space-y-3">
         {conflicts.map((conflict) => (
-          <div key={conflict.id} className="border border-border rounded-xl p-4 space-y-3">
+          <div key={conflict.id} className="border border-border rounded-md p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="font-medium text-foreground">
                 {FIELD_LABEL[conflict.field] ?? conflict.field}

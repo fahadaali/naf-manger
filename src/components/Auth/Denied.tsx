@@ -38,7 +38,7 @@ export default function Denied() {
       dir="rtl"
       className="min-h-screen bg-muted flex items-center justify-center p-4"
     >
-      <div className="w-full max-w-md bg-card rounded-2xl shadow-lg p-6 sm:p-8">
+      <div className="w-full max-w-md bg-card rounded-lg shadow-lg p-6 sm:p-8">
         <div className="flex items-start gap-3">
           {showIcon && (
             <CircleSlash aria-hidden="true" className="h-5 w-5 shrink-0 mt-1 text-muted-foreground" />

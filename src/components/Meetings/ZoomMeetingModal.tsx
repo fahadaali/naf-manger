@@ -417,7 +417,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                   type="checkbox"
                   checked={meetingData.waitingRoom}
                   onChange={(e) => setMeetingData(prev => ({ ...prev, waitingRoom: e.target.checked }))}
-                  className="rounded border-border text-primary focus-visible:ring-ring"
+                  className="rounded-sm border-border text-primary focus-visible:ring-ring"
                 />
                 <span className="text-sm text-foreground">تفعيل غرفة الانتظار</span>
               </label>
@@ -427,7 +427,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                   type="checkbox"
                   checked={meetingData.recordMeeting}
                   onChange={(e) => setMeetingData(prev => ({ ...prev, recordMeeting: e.target.checked }))}
-                  className="rounded border-border text-primary focus-visible:ring-ring"
+                  className="rounded-sm border-border text-primary focus-visible:ring-ring"
                 />
                 <span className="text-sm text-foreground">تسجيل الاجتماع تلقائياً</span>
               </label>
@@ -471,7 +471,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               <p>رقم الاجتماع: <bdi>{meeting.providerId}</bdi></p>
               {meeting.passcode && <p>كلمة المرور: <bdi>{meeting.passcode}</bdi></p>}
             </div>
-            <code className="block truncate text-xs bg-card rounded px-3 py-2" dir="ltr">
+            <code className="block truncate text-xs bg-card rounded-sm px-3 py-2" dir="ltr">
               {meeting.joinUrl}
             </code>
             <div className="flex flex-wrap gap-2">

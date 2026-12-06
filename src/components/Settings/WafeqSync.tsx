@@ -100,7 +100,7 @@ function ProjectLinks({ version, onChanged }: { version: number; onChanged: () =
         <h4 className="font-semibold text-foreground">مشاريعُ وافق المربوطة <bdi>({formatNumber(links.length)})</bdi></h4>
         <p className="text-sm text-muted-foreground">دفعاتُ هذه المشاريع تُربط بقضاياها آلياً. فكُّ الربط لا يمسّ ما رُبط من قبل.</p>
       </div>
-      <ul className="divide-y divide-border rounded border">
+      <ul className="divide-y divide-border rounded-lg border">
         {links.map((link) => (
           <li key={link.projectId} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
             <div className="min-w-0">
@@ -289,7 +289,7 @@ export default function WafeqSync() {
             {/* ═══ الربطُ بالذكاء الاصطناعي ═══
                 على المخزَّن «بلا قضية» دون قراءة وافق من جديد. ونتيجتُه اقتراحٌ
                 تؤكّده — لا ينزل شيءٌ إلى سجلّ الدفعات بترجيح. */}
-            <div className="rounded border p-3 space-y-2 text-sm">
+            <div className="rounded-lg border p-3 space-y-2 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="flex items-center gap-2 text-foreground">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +344,7 @@ export default function WafeqSync() {
             </div>
 
             {probe && (
-              <div className="rounded border bg-muted p-3 text-sm space-y-1">
+              <div className="rounded-lg border bg-muted p-3 text-sm space-y-1">
                 <p className="flex items-center gap-2 text-foreground">
                   <CircleCheck className="h-4 w-4 text-success" aria-hidden="true" />
                   وصلنا إلى وافق — {formatNumber(probe.count)} دفعة{probe.paginated ? '، بصفحات' : ''}
@@ -376,7 +376,7 @@ export default function WafeqSync() {
             )}
 
             {summary && (
-              <div className="rounded border bg-card p-3 text-sm">
+              <div className="rounded-lg border bg-card p-3 text-sm">
                 <p className="font-medium text-foreground mb-1">{summary.title}</p>
                 <p className="text-muted-foreground">
                   قُرئت {formatNumber(summary.data.read)} · رُبطت {formatNumber(summary.data.linked)} ·
@@ -418,7 +418,7 @@ export default function WafeqSync() {
             {payments.length === 0 ? (
               <p className="text-sm text-muted-foreground">لا مدفوعات هنا.</p>
             ) : (
-              <ul className="divide-y divide-border rounded border bg-card">
+              <ul className="divide-y divide-border rounded-lg border bg-card">
                 {payments.map((payment) => {
                   const selected = choice[payment.externalId] ?? payment.suggestedCaseId ?? payment.caseId ?? '';
                   const pending = payment.status === 'suggested' || payment.status === 'unmatched';

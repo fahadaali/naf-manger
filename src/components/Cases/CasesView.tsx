@@ -459,7 +459,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
                         href={case_.basecampUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded text-xs font-medium transition-colors"
+                        className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded-sm text-xs font-medium transition-colors"
                         title="فتح في Basecamp"
                       >
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -595,7 +595,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
                           href={case_.basecampUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-1 sm:px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-1 sm:px-2 py-1 rounded-sm text-xs font-medium transition-colors"
                           title="فتح في Basecamp"
                         >
                           <ExternalLink className="w-2 h-2 sm:w-3 sm:h-3" aria-hidden="true" />
@@ -729,7 +729,7 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
                               href={case_.basecampUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded text-xs font-medium transition-colors"
+                              className="inline-flex items-center gap-1 text-warning-foreground bg-warning hover:bg-warning/90 px-2 py-1 rounded-sm text-xs font-medium transition-colors"
                               title="فتح في Basecamp"
                             >
                               <ExternalLink className="w-3 h-3" aria-hidden="true" />

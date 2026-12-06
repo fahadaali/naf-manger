@@ -164,7 +164,7 @@ export default function EmailSettings() {
                 type="checkbox"
                 checked={settings?.secure || false}
                 onChange={(e) => handleInputChange('secure', e.target.checked)}
-                className="rounded border-border text-primary focus-visible:ring-ring"
+                className="rounded-sm border-border text-primary focus-visible:ring-ring"
               />
               <span className="text-sm text-foreground">استخدام SSL/TLS (للمنفذ 465)</span>
             </label>
@@ -347,7 +347,7 @@ export default function EmailSettings() {
             <h5 className="font-medium text-warning-strong mb-2">تعليمات تشغيل خادم البريد الإلكتروني:</h5>
             <div className="text-sm text-warning-strong space-y-2">
               <p><strong>1. انتقل إلى مجلد الخادم:</strong></p>
-              <code className="bg-warning-soft px-2 py-1 rounded text-xs">cd server</code>
+              <code className="bg-warning-soft px-2 py-1 rounded-sm text-xs">cd server</code>
               
               <p>الإرسال غير مربوط. وWorkers لا تتكلّم SMTP، فالإرسال يحتاج
               مزوّداً يتكلّم HTTP — وذلك قرارٌ لم يُتَّخذ بعد. والإعدادات هنا

@@ -153,7 +153,7 @@ export default function LawyersSettings() {
       {lawyers.length === 0 ? (
         <p className="text-sm text-muted-foreground">لا محامين بعد.</p>
       ) : (
-        <ul className="divide-y divide-border rounded border bg-card">
+        <ul className="divide-y divide-border rounded-lg border bg-card">
           {lawyers.map((lawyer) => (
             <li key={lawyer.id} className={`flex flex-wrap items-center justify-between gap-3 p-3 ${lawyer.isActive ? '' : 'opacity-60'}`}>
               <div className="min-w-0">

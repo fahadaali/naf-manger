@@ -93,7 +93,7 @@ export default function BasecampReviews({ onChanged }: { onChanged: () => void }
 
       <div className="space-y-3">
         {reviews.map((review) => (
-          <div key={review.id} className="border border-border rounded-xl p-4 space-y-3">
+          <div key={review.id} className="border border-border rounded-md p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <Badge variant={KIND_BADGE[review.kind] ?? 'outline'}>{review.kindLabel}</Badge>
               <a

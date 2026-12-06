@@ -254,7 +254,7 @@ export default function ProspectsView() {
         </div>
         <div className="flex items-center gap-2">
           {/* بشكل `Common/ViewToggle` — وذاك للبطاقات والصفوف، وهذا للّوحة والبطاقات. */}
-          <div className="inline-flex rounded-xl border border-border overflow-hidden" role="group" aria-label="طريقة العرض">
+          <div className="inline-flex rounded-sm border border-border overflow-hidden" role="group" aria-label="طريقة العرض">
             {([['board', 'لوحة', SquareKanban], ['cards', 'بطاقات', LayoutGrid]] as const).map(([mode, label, ModeIcon]) => (
               <button
                 key={mode}

@@ -102,7 +102,7 @@ export default function AiInsights() {
           {result.insights.map((insight, index) => {
             const tone = TONE[insight.tone];
             return (
-              <li key={index} className="border border-border rounded-xl p-4 space-y-2">
+              <li key={index} className="border border-border rounded-md p-4 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-semibold text-foreground">{insight.title}</h4>
                   <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${tone.chip}`}>

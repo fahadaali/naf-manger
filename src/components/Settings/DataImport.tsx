@@ -242,7 +242,7 @@ function ImportPanel<T>({
   const strong = tone === 'primary' ? 'text-primary-strong' : 'text-success-strong';
 
   return (
-    <div className={`rounded-2xl p-8 border ${soft}`}>
+    <div className={`rounded-lg p-8 border ${soft}`}>
       <div className="text-center mb-6">
         <div className={`w-16 h-16 ${solid} rounded-full flex items-center justify-center mx-auto mb-4`}>
           <Icon className={`h-8 w-8 ${fg}`} />

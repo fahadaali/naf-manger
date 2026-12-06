@@ -109,7 +109,7 @@ export default function ReportViewer({ report, onClose, onEdit }: ReportViewerPr
       <div className="bg-card border-b border-border px-4 sm:px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-4">
-            <Button onClick={onClose} className="rounded-full" variant="ghost" size="icon-md">
+            <Button onClick={onClose} variant="ghost" size="icon-md">
               <X className="h-6 w-6" />
             </Button>
             <div className="min-w-0">
