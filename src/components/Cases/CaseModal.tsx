@@ -19,6 +19,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import UnitInput from '../Common/UnitInput';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 /** حالةُ التحصيل من الرقمين — مرآةُ `collectionStatusOf` في `worker/lib/payments.js`. */
 function derivedCollectionStatus(total: number, collected: number): PaymentStatus['collectionStatus'] {
@@ -509,7 +510,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                 <p className="text-muted-foreground text-xs mt-1">معرّفُ المشروع في بيسكامب — لا يُعدَّل</p>
               )}
               {errors.caseNumber && (
-                <p className="text-destructive text-sm mt-1">{errors.caseNumber}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.caseNumber}</FieldMessage>
               )}
             </div>
 
@@ -580,7 +581,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
                 ))}
               </Select>
               {errors.clientId && (
-                <p className="text-destructive text-sm mt-1">{errors.clientId}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.clientId}</FieldMessage>
               )}
             </div>
 
@@ -959,7 +960,7 @@ export default function CaseModal({ case: existingCase, onClose, onSave, isEditi
               placeholder="وصف مختصر لموضوع المشروع..."
              aria-invalid={!!errors.summary} />
             {errors.summary && (
-              <p className="text-destructive text-sm mt-1">{errors.summary}</p>
+              <FieldMessage tone="error" className="mt-1">{errors.summary}</FieldMessage>
             )}
           </div>
 

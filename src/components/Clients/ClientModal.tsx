@@ -20,6 +20,7 @@ import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface ClientModalProps {
   client?: Client;
@@ -388,7 +389,7 @@ export default function ClientModal({ client, onClose, onSave, isEditing = false
                 onChange={(e) => handleInputChange('fullName', e.target.value)}
                aria-invalid={!!errors.fullName} />
               {errors.fullName && (
-                <p className="text-destructive text-sm mt-1">{errors.fullName}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.fullName}</FieldMessage>
               )}
             </div>
 
@@ -404,7 +405,7 @@ export default function ClientModal({ client, onClose, onSave, isEditing = false
                 placeholder="اختياري"
                aria-invalid={!!errors.idNumber} />
               {errors.idNumber && (
-                <p className="text-destructive text-sm mt-1">{errors.idNumber}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.idNumber}</FieldMessage>
               )}
             </div>
 
@@ -438,7 +439,7 @@ export default function ClientModal({ client, onClose, onSave, isEditing = false
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                aria-invalid={!!errors.phone} />
               {errors.phone && (
-                <p className="text-destructive text-sm mt-1">{errors.phone}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.phone}</FieldMessage>
               )}
             </div>
 
@@ -456,7 +457,7 @@ export default function ClientModal({ client, onClose, onSave, isEditing = false
                 onChange={(e) => handleInputChange('email', e.target.value)}
                aria-invalid={!!errors.email} />
               {errors.email && (
-                <p className="text-destructive text-sm mt-1">{errors.email}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.email}</FieldMessage>
               )}
             </div>
 
@@ -502,7 +503,7 @@ export default function ClientModal({ client, onClose, onSave, isEditing = false
                   onChange={(e) => handleInputChange('commercialRegister', e.target.value)}
                  aria-invalid={!!errors.commercialRegister} />
                 {errors.commercialRegister && (
-                  <p className="text-destructive text-sm mt-1">{errors.commercialRegister}</p>
+                  <FieldMessage tone="error" className="mt-1">{errors.commercialRegister}</FieldMessage>
                 )}
               </div>
 

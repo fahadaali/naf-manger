@@ -22,6 +22,7 @@ import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import UnitInput from '../Common/UnitInput';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface MarketerModalProps {
   marketer?: Marketer;
@@ -596,7 +597,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('fullName', e.target.value)}
                aria-invalid={!!errors.fullName} />
               {errors.fullName && (
-                <p className="text-destructive text-sm mt-1">{errors.fullName}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.fullName}</FieldMessage>
               )}
             </div>
 
@@ -610,7 +611,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('idNumber', e.target.value)}
                aria-invalid={!!errors.idNumber} />
               {errors.idNumber && (
-                <p className="text-destructive text-sm mt-1">{errors.idNumber}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.idNumber}</FieldMessage>
               )}
             </div>
 
@@ -624,7 +625,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                aria-invalid={!!errors.phone} />
               {errors.phone && (
-                <p className="text-destructive text-sm mt-1">{errors.phone}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.phone}</FieldMessage>
               )}
             </div>
 
@@ -638,7 +639,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('email', e.target.value)}
                aria-invalid={!!errors.email} />
               {errors.email && (
-                <p className="text-destructive text-sm mt-1">{errors.email}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.email}</FieldMessage>
               )}
             </div>
 
@@ -680,7 +681,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
                 onChange={(e) => handleInputChange('startDate', e.target.value)}
                aria-invalid={!!errors.startDate} />
               {errors.startDate && (
-                <p className="text-destructive text-sm mt-1">{errors.startDate}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.startDate}</FieldMessage>
               )}
             </div>
           </div>

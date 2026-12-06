@@ -17,6 +17,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Spinner } from '@/registry/naf/ui/spinner';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface ZoomMeetingModalProps {
   client?: Client | Prospect;
@@ -280,7 +281,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                 placeholder="مثال: مناقشة القضية التجارية"
                aria-invalid={!!errors.title} />
               {errors.title && (
-                <p className="text-destructive text-sm mt-1">{errors.title}</p>
+                <FieldMessage tone="error" className="mt-1">{errors.title}</FieldMessage>
               )}
             </div>
 
@@ -295,7 +296,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                   onChange={(e) => setMeetingData(prev => ({ ...prev, date: e.target.value }))}
                  aria-invalid={!!errors.date} />
                 {errors.date && (
-                  <p className="text-destructive text-sm mt-1">{errors.date}</p>
+                  <FieldMessage tone="error" className="mt-1">{errors.date}</FieldMessage>
                 )}
               </div>
 
@@ -309,7 +310,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
                   onChange={(e) => setMeetingData(prev => ({ ...prev, time: e.target.value }))}
                  aria-invalid={!!errors.time} />
                 {errors.time && (
-                  <p className="text-destructive text-sm mt-1">{errors.time}</p>
+                  <FieldMessage tone="error" className="mt-1">{errors.time}</FieldMessage>
                 )}
               </div>
 
@@ -362,7 +363,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               </Button>
             </div>
             {errors.newEmail && (
-              <p className="text-destructive text-sm">{errors.newEmail}</p>
+              <FieldMessage tone="error">{errors.newEmail}</FieldMessage>
             )}
 
             <div className="space-y-2">
@@ -389,7 +390,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
               ))}
             </div>
             {errors.invitees && (
-              <p className="text-destructive text-sm">{errors.invitees}</p>
+              <FieldMessage tone="error">{errors.invitees}</FieldMessage>
             )}
           </div>
 
