@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircleCheck, Landmark, RefreshCw, Sparkles, TriangleAlert } from 'lucide-react';
+import { CircleCheck, RefreshCw, Server, Sparkles, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -208,7 +208,7 @@ export default function WafeqSync() {
     <div className="space-y-6">
       <div>
         <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-          <Landmark className="h-5 w-5" aria-hidden="true" />
+          <Server className="h-5 w-5" aria-hidden="true" />
           الربط بوافق
         </h3>
         <p className="text-sm text-muted-foreground max-w-2xl">

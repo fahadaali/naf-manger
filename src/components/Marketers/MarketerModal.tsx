@@ -260,8 +260,7 @@ export default function MarketerModal({ marketer, onClose, onSave, isEditing = f
           <div className="p-6 space-y-6">
             {/* Marketer Information */}
             <div className="bg-muted rounded-lg p-4">
-              <h3 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
-                <User className="h-5 w-5" />
+              <h3 className="text-lg font-semibold text-foreground mb-3">
                 المعلومات الأساسية
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

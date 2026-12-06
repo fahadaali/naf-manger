@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircleCheck, RefreshCw, Search, SquareKanban, TriangleAlert } from 'lucide-react';
+import { CircleCheck, Kanban, RefreshCw, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -148,7 +148,7 @@ export default function BasecampProspects() {
   return (
     <Card className="p-6 space-y-4">
       <div className="flex items-start gap-3">
-        <SquareKanban className="h-6 w-6 text-primary flex-none" aria-hidden="true" />
+        <Kanban className="h-6 w-6 text-primary flex-none" aria-hidden="true" />
         <div>
           <h4 className="font-semibold text-foreground">لوحات العملاء في بيسكامب</h4>
           <p className="text-sm text-muted-foreground">
@@ -211,8 +211,8 @@ export default function BasecampProspects() {
           className="sm:max-w-sm"
         />
         <Button onClick={readTables} disabled={busy !== '' || !projectId.trim()} variant="outline">
-          <Search className="h-4 w-4" />
-          اقرأ اللوحات
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
+          سحب الآن
         </Button>
         {anyConfigured && (
           <Button onClick={sync} disabled={busy !== ''} variant="outline">
@@ -248,7 +248,7 @@ export default function BasecampProspects() {
           )}
           <div className="flex justify-end">
             <Button onClick={setup} disabled={busy !== '' || sameChoice || (!choice.prospects && !choice.clients)}>
-              <SquareKanban className="h-4 w-4" />
+              <Kanban className="h-4 w-4" aria-hidden="true" />
               {anyConfigured ? 'أعد الإعداد' : 'إعداد اللوحات'}
             </Button>
           </div>

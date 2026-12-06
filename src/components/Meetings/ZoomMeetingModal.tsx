@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, Copy, ExternalLink, Plus, Trash2, TriangleAlert, User, Users, Video } from 'lucide-react';
+import { Calendar, Copy, ExternalLink, Plus, Trash2, TriangleAlert, User, Video } from 'lucide-react';
 import { Client, Meeting, Prospect } from '../../types';
 import { ApiError, api } from '../../data/api';
 import { db } from '../../data/database';
@@ -101,7 +101,7 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
     }
 
     if (invitees.includes(newInviteeEmail)) {
-      setErrors(prev => ({ ...prev, newEmail: 'هذا البريد الإلكتروني مضاف بالفعل' }));
+      setErrors(prev => ({ ...prev, newEmail: 'هذا البريد مضاف مسبقاً' }));
       return;
     }
 
@@ -344,9 +344,8 @@ export default function ZoomMeetingModal({ client, onClose }: ZoomMeetingModalPr
 
           {/* المدعوين */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Users className="h-5 w-5" />
-              المدعوين
+            <h3 className="text-lg font-semibold text-foreground">
+              المدعوون
             </h3>
 
             <div className="flex gap-2">

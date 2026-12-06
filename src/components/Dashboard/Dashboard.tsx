@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Award, Banknote, CalendarRange, FileText, Gavel, HandHeart, TrendingUp, UserPlus, Users, Wallet } from 'lucide-react';
+import { Award, Banknote, FileText, Gavel, HandHeart, Stamp, TrendingUp, UserPlus, Users, Wallet } from 'lucide-react';
 import { Money } from '@/registry/naf/currency/money';
 import { Card } from '@/registry/naf/ui/card';
 import StatsCard from './StatsCard';
@@ -276,7 +276,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
                 {stats.contracts.upcoming > 0 && ` · ${formatNumber(stats.contracts.upcoming)} لم تبدأ`}
               </span>
             </>}
-            icon={CalendarRange}
+            icon={Stamp}
             color="bg-chart-4"
           />
         )}
@@ -306,7 +306,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
           {(stats.contracts?.expiring ?? []).length > 0 && (
             <Card className="p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-                <CalendarRange className="h-5 w-5" aria-hidden="true" />
+                <Stamp className="h-5 w-5" aria-hidden="true" />
                 عقود سنوية تنتهي خلال 60 يوماً
               </h3>
               <ul className="divide-y">

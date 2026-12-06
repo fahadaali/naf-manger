@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Banknote, ClipboardList, FileText, Link2, Megaphone, User, UserPlus, Users } from 'lucide-react';
+import { Banknote, ClipboardList, FileText, History, Link2, Megaphone, User, UserPlus, Users } from 'lucide-react';
 import { ActivityLog } from '../../types';
 import { db } from '../../data/database';
 import { Button } from '@/registry/naf/ui/button';
@@ -86,7 +86,7 @@ export default function ActivityFeed() {
   return (
     <Card className="p-6">
       <div className="flex items-center gap-2 mb-4">
-        <ClipboardList className="h-6 w-6 text-muted-foreground" />
+        <History className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
         <h3 className="text-lg font-semibold text-foreground">النشاط الأخير</h3>
       </div>
       

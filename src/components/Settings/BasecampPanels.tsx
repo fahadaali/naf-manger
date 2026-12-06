@@ -1,16 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ArrowLeftRight,
-  ChevronDown,
-  CircleCheck,
-  Eye,
-  Lightbulb,
-  Play,
-  RefreshCw,
-  Sparkles,
-  Timer,
-  TriangleAlert,
-} from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, CircleCheck, Eye, Lightbulb, Play, Repeat, Sparkles, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { BasecampConflict, BasecampMap, BasecampPreview, BasecampSummary } from '../../types';
@@ -412,7 +401,7 @@ export function PreviewPanel({
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => run('preview')} disabled={busy !== null} variant="outline">
             <Eye className={`h-4 w-4 ${busy === 'preview' ? 'animate-pulse' : ''}`} />
-            {busy === 'preview' ? 'جارٍ القراءة' : 'عاين'}
+            {busy === 'preview' ? 'جارٍ القراءة' : 'معاينة'}
           </Button>
           <Button onClick={() => run('sync')} disabled={busy !== null || !preview}>
             <Play className="h-4 w-4" />
@@ -665,7 +654,7 @@ export function PreviewPanel({
           أن يرى صاحبُها ما ستكتبه خطأٌ لا يُصلَح بعده. */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
         <div className="flex items-start gap-2">
-          <Timer className="h-5 w-5 text-muted-foreground mt-0.5" aria-hidden="true" />
+          <Repeat className="h-5 w-5 text-muted-foreground mt-0.5" aria-hidden="true" />
           <div>
             <p className="font-medium text-foreground">المزامنة الآلية كلَّ ساعة</p>
             <p className="text-xs text-muted-foreground">
@@ -680,7 +669,7 @@ export function PreviewPanel({
           disabled={busy !== null || !lastSyncAt}
           variant={syncEnabled ? 'outline' : 'default'}
         >
-          <RefreshCw className={`h-4 w-4 ${busy === 'auto' ? 'animate-spin' : ''}`} />
+          <Repeat className="h-4 w-4" aria-hidden="true" />
           {syncEnabled ? 'أوقفها' : 'شغّلها'}
         </Button>
       </div>

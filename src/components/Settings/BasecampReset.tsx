@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, RotateCcw, TriangleAlert } from 'lucide-react';
+import { Download, Eraser, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { BasecampResetImpact } from '../../types';
@@ -79,7 +79,7 @@ export default function BasecampReset({ onDone }: { onDone: () => void }) {
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-          <RotateCcw aria-hidden="true" />
+          <Eraser aria-hidden="true" />
           ابدأ
         </Button>
       </Card>

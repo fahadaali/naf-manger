@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarRange, ChevronDown, Pencil, Plus, RefreshCw, Trash2, TriangleAlert } from 'lucide-react';
+import { CalendarPlus, ChevronDown, Pencil, Plus, Stamp, Trash2, TriangleAlert } from 'lucide-react';
 import { ClientContract, ContractFrequency, ContractRateChange, ContractSummary } from '../../types';
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -195,7 +195,7 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
     <div className="bg-info-soft rounded-lg p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <CalendarRange className="h-5 w-5" aria-hidden="true" />
+          <Stamp className="h-5 w-5" aria-hidden="true" />
           العقد السنوي
         </h3>
         {canEdit && editing === null && (
@@ -357,7 +357,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               تعديل
             </Button>
             <Button type="button" variant="ghost" size="sm" onClick={onRenew} disabled={busy}>
-              <RefreshCw aria-hidden="true" />
+              <CalendarPlus aria-hidden="true" />
               تجديد
             </Button>
             <Button type="button" variant="ghost" size="icon-sm" aria-label="حذف العقد" onClick={onDelete} disabled={busy}>

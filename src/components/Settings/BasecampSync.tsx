@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Building2, CircleCheck, ExternalLink, Eye, Link2, RefreshCw, TriangleAlert, Unlink } from 'lucide-react';
+import { CircleCheck, ExternalLink, Eye, Link2, RefreshCw, TriangleAlert, Unlink } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -14,6 +14,7 @@ import BasecampReviews from './BasecampReviews';
 import BasecampReset from './BasecampReset';
 import BasecampProspects from './BasecampProspects';
 import { Spinner } from '@/registry/naf/ui/spinner';
+import { BasecampMark } from '@/registry/naf/brand/brand-marks';
 
 /* ═══ ربط بيسكامب ═══
  *
@@ -235,7 +236,7 @@ export default function BasecampSync() {
       <Card className="p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Building2 className="h-6 w-6 text-primary" aria-hidden="true" />
+            <BasecampMark className="h-6 w-6" aria-hidden="true" />
             <div>
               <h4 className="font-semibold text-foreground">حساب بيسكامب</h4>
               <p className="text-sm text-muted-foreground">
