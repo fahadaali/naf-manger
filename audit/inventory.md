@@ -1,7 +1,7 @@
 # الجرد — naf-manger («إدارة العملاء»)
 
 المرحلة ١ من `link-platform`. قراءة فقط، ولم يُعدَّل كود.
-المرجع: `fahadaali/naf-ui` على `main` عند `300b0fe` (CHANGELOG 2.31.0)، ومعه قرارات المالك في PR #112 (لم يُدمج بعد).
+المرجع: `fahadaali/naf-ui` على `main` عند `a1e3ddb` (v2.32.0)، ومعه قرارات المالك في PR #112 (مدموج في v2.32.0).
 نطاق الفحص: `src/` و`worker/` و`index.html`، دون `src/registry/naf/` (نسخ من السجلّ تُقارن به حرفياً في القسم ٤).
 
 ## ١. الإطار والبناء
@@ -31,14 +31,15 @@
 - `.dark` على الجذر، ومُبدِّل بثلاث حالات (`theme-toggle` نسخة قديمة) في **القائمة الجانبية**.
 - الاختيار في `localStorage('naf-theme')`، و`index.html` يحمل سكربت إقلاع محلياً بدل `APPEARANCE_BOOT_SCRIPT`.
 - لا `naf-appearance-lib`، ولا قراءة للحساب في `naf-id`، ولا `data-glass` ولا `data-backdrop`.
-- وسما `theme-color` موجودان بتعليق (الاستثناء ٤). لم أتحقّق من أن قيمتيهما تطابقان `--background` في 2.31.0 بعد التحديث.
+- وسما `theme-color` موجودان بتعليق (الاستثناء ٤). لم أتحقّق من أن قيمتيهما تطابقان `--background` في 2.32.0 بعد التحديث.
 
-## ٤. ما نُسخ من السجلّ (`src/registry/naf/`) مقابل 2.31.0
+## ٤. ما نُسخ من السجلّ (`src/registry/naf/`) مقابل 2.32.0
 
 | الملف | الحالة |
 |---|---|
-| `ui/badge` و`ui/alert` و`ui/table` و`brand/naf-logo` و`currency/money` و`currency/naf-currency.css` و`font/naf-font.css` و`currency/OFL.txt` | مطابق حرفياً |
+| `ui/badge` و`ui/alert` و`ui/table` و`brand/naf-logo` و`currency/naf-currency.css` و`font/naf-font.css` و`currency/OFL.txt` | مطابق حرفياً |
 | `naf-theme.css` | متأخر: 668 سطراً مختلفاً، و0 رمز `glass` مقابل 46 في السجلّ (ثيم ما قبل 2.0) |
+| `currency/money.tsx` | متأخر: ينقصه `RiyalSymbol` (جديد في 2.32.0) |
 | `lib/format.ts` | متأخر: 10 تصديرات مقابل 23 |
 | `lib/utils.ts` | متأخر: 43 سطراً مختلفاً |
 | `ui/dialog` و`ui/card` و`ui/theme-toggle` | متأخرة (55 و36 و136 سطراً) |

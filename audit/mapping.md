@@ -3,13 +3,13 @@
 المرحلة ٣. لا يُطبَّق شيء منه قبل موافقة المالك، وقبل دمج naf-ui #112.
 الثقة: **عالية** المطابقة بديهية؛ **متوسطة** اجتهاد بين خيارين؛ **منخفضة** لا مقابل واضح.
 
-## ٠. الأساس — تحديث نسخ السجلّ إلى 2.31.0
+## ٠. الأساس — تحديث نسخ السجلّ إلى 2.32.0
 
 | القيمة القديمة | التكرار | الرمز الجديد | الثقة |
 |---|---|---|---|
-| `src/registry/naf/naf-theme.css` (ما قبل 2.0) | 1 | `naf-theme.css` من 2.31.0 كما هو | عالية |
-| `lib/format.ts` و`lib/utils.ts` و`ui/dialog` و`ui/card` و`ui/button` و`ui/input` و`ui/select` و`ui/textarea` و`ui/theme-toggle` | 9 | نسخها من 2.31.0 كما هي | عالية |
-| غياب `.naf-version` | — | `.naf-version` = `2.31.0` | عالية |
+| `src/registry/naf/naf-theme.css` (ما قبل 2.0) | 1 | `naf-theme.css` من 2.32.0 كما هو | عالية |
+| `lib/format.ts` و`lib/utils.ts` و`ui/dialog` و`ui/card` و`ui/button` و`ui/input` و`ui/select` و`ui/textarea` و`ui/theme-toggle` | 9 | نسخها من 2.32.0 كما هي | عالية |
+| غياب `.naf-version` | — | `.naf-version` = `2.32.0` | عالية |
 
 تُنسخ الملفات فوق النسخ الموجودة لأنها نسخ من السجلّ لا أصول للمنصة. وبعد التحديث يُعاد فحص كل الشاشات: الثيم الجديد يغيّر قيم الرموز.
 
@@ -20,13 +20,13 @@
 | `bg-info/10 text-info` و`bg-primary/10 text-primary` و`bg-warning/10 text-warning` و`bg-success/10 text-success` (`BasecampTimeline.tsx:21-27`) | 4 | `bg-*-soft text-*-strong` | عالية |
 | `bg-card/75` على الصورة أثناء الرفع (`ProfilePictureUpload.tsx:127`) | 1 | `bg-overlay`؟ أو `bg-card` مصمت | منخفضة |
 | `bg-card/20` حول أيقونة (`MarketersView.tsx:149`) | 1 | يُرى في سياقه أولاً | منخفضة |
-| `bg-muted/40` لعمود اللوحة (`ProspectsBoard.tsx:52`) | 1 | `bg-muted` أو `bg-surface-inset` إن وُجد في 2.31.0 | متوسطة |
+| `bg-muted/40` لعمود اللوحة (`ProspectsBoard.tsx:52`) | 1 | `bg-muted` أو `bg-surface-inset` إن وُجد في 2.32.0 | متوسطة |
 | `border-*/30` و`border-*/40` و`border-border/50` | 23 | لا رمز حدود ناعمة في السجلّ — **يحتاج قراراً** قبل أي استبدال | منخفضة |
 | `bg-accent text-accent-foreground` بعنوان «تمييز» في عيّنة «لوحة الهوية» (`GeneralSettings.tsx:263`) | 1 | `bg-emphasis text-emphasis-foreground` واسم العيّنة من naf-terms (السياق في `icons-mapping.md` §٣) | متوسطة |
-| قالب البريد `#888` و`#ddd` (`mail.js:46,53`) | 2 | القيم الفاتحة لـ`--muted-foreground` و`--border` في 2.31.0 محوّلة إلى sRGB، بتعليق | متوسطة |
+| قالب البريد `#888` و`#ddd` (`mail.js:46,53`) | 2 | القيم الفاتحة لـ`--muted-foreground` و`--border` في 2.32.0 محوّلة إلى sRGB، بتعليق | متوسطة |
 | الطباعة `#111` و`#555` و`#bbb` (`DataExport.tsx:349-354`) | 3 | القيم الفاتحة لـ`--foreground` و`--muted-foreground` و`--border`، بتعليق | متوسطة |
 | رأس جدول الطباعة `#eee` (`DataExport.tsx:355`) | 1 | مرآة `--primary` الفاتحة، والنص مرآة `--primary-foreground` (مسجّل §1) | عالية |
-| `theme-color` (`index.html:15-16`) | 2 | يُعاد حسابهما من `--background` في 2.31.0 | عالية |
+| `theme-color` (`index.html:15-16`) | 2 | يُعاد حسابهما من `--background` في 2.32.0 | عالية |
 
 ## ٢. الخطوط
 
@@ -89,7 +89,7 @@
 |---|---|---|---|
 | `window.confirm` و`window.prompt` و`alert` | 21 | `Dialog` من السجلّ بعنوان وزرّ باسم الفعل (naf-terms §٤، «السؤال يُطرح في نافذة المنصة») | عالية في القاعدة؛ كل موضع يمسّ السلوك فيُطبَّق في دفعة مستقلّة |
 
-## ٨. قرارات المالك وما حسمه السجلّ بعد المراجعة الأولى (naf-ui PR #112 عند `c3aa4d7`، غير مدموج)
+## ٨. قرارات المالك وما حسمه السجلّ بعد المراجعة الأولى (naf-ui PR #112 عند `c3aa4d7`، مدموج في v2.32.0)
 
 | القيمة القديمة | التكرار | الرمز الجديد | الثقة |
 |---|---|---|---|
@@ -105,7 +105,7 @@
 `RiyalSymbol` جديد في `money.tsx` (#112)، فنسخ `naf-currency` يكون بعد الدمج لا قبله.
 لا manifest في المنصة اليوم (`public/` فيه `brand/` وحده)، فـ«الاسم في manifest» لا موضع له إلا إن أُضيف `naf-pwa` — **يحتاج قراراً**.
 
-## ٩. قرارات المالك — الدفعة الثانية (naf-ui PR #112 عند `47aca20`، غير مدموج)
+## ٩. قرارات المالك — الدفعة الثانية (naf-ui PR #112 عند `47aca20`، مدموج في v2.32.0)
 
 | القيمة القديمة | الرمز الجديد | الثقة |
 |---|---|---|
