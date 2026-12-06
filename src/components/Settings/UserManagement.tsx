@@ -13,6 +13,7 @@ import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
+import { confirmDialog } from '../../lib/dialogs';
 
 /* الموردُ والفعلُ بأسمائهما — مرآةُ `NONE` في `worker/lib/roles.js`. وكان
    `marketers` ساقطاً من القائمة، فيظهر مفتاحُه الإنجليزي في شاشةٍ عربيةٍ
@@ -138,9 +139,11 @@ export default function UserManagement() {
    * على صلاحيات «إداري» المحفوظة، فيُقرأ الدورُ شيئاً والصلاحيةُ غيرَه. */
   const handleChangeRole = async (user: User, role: string) => {
     if (role === user.role) return;
-    if (!window.confirm(
-      `تغيير دور «${user.name}» إلى «${roleLabel(role)}»؟ تعود صلاحياتُه إلى افتراض الدور الجديد.`
-    )) return;
+    if (!(await confirmDialog({
+      title: 'تغيير الدور',
+      description: `يصير «${user.name}» «${roleLabel(role)}»، وتعود صلاحياتُه إلى افتراض الدور الجديد.`,
+      confirmLabel: 'تغيير',
+    }))) return;
 
     setIsSaving(true);
     setSaveMessage('');
@@ -172,10 +175,15 @@ export default function UserManagement() {
    * في الطلب التالي. فالاسمُ يُصحَّح والحالةُ تُعرض ويُفتح الطريقُ عودةً. */
   const handleToggleActive = async (user: User) => {
     const next = !(user.isActive ?? true);
-    const question = next
-      ? `إعادة تفعيل وصول «${user.name}»؟`
-      : `إيقاف وصول «${user.name}»؟ يسري في طلبه التالي، وبياناتُه وسجلُّه يبقيان.`;
-    if (!window.confirm(question)) return;
+    const confirmed = next
+      ? await confirmDialog({ title: 'إعادة التفعيل', description: `يعود وصول «${user.name}» إلى المنصة.`, confirmLabel: 'إعادة التفعيل' })
+      : await confirmDialog({
+          title: 'إيقاف الوصول',
+          description: `يسري إيقاف «${user.name}» في طلبه التالي، وبياناتُه وسجلُّه يبقيان.`,
+          confirmLabel: 'إيقاف',
+          destructive: true,
+        });
+    if (!confirmed) return;
 
     setIsSaving(true);
     setSaveMessage('');

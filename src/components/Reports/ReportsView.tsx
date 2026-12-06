@@ -11,6 +11,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import ProBonoReport from './ProBonoReport';
 import { Card } from '@/registry/naf/ui/card';
+import { alertDialog, confirmDialog } from '../../lib/dialogs';
 
 export default function ReportsView() {
   const [reports, setReports] = useState<CustomReport[]>([]);
@@ -67,18 +68,18 @@ export default function ReportsView() {
       setEditingReport(null);
     } catch (error) {
       console.error('Error saving report:', error);
-      alert('تعذّر حفظ التقرير');
+      alertDialog({ title: 'تعذّر حفظ التقرير' });
     }
   };
 
   const handleDeleteReport = async (reportId: string) => {
-    if (!window.confirm('هل أنت متأكد من حذف هذا التقرير؟')) return;
+    if (!(await confirmDialog({ title: 'حذف التقرير', description: 'لا يمكن التراجع عن هذا.', confirmLabel: 'حذف', destructive: true }))) return;
     try {
       await db.deleteCustomReport(reportId);
       await loadReports();
     } catch (error) {
       console.error('Error deleting report:', error);
-      alert('تعذّر حذف التقرير');
+      alertDialog({ title: 'تعذّر حذف التقرير' });
     }
   };
 

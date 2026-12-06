@@ -11,6 +11,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
+import { confirmDialog } from '../../lib/dialogs';
 
 /* طرقُ الدفع كما يقولها المكتب — نصٌّ يُحفظ كما هو، لا رمزٌ تقرؤه إحصاءات. */
 const METHODS = ['تحويل بنكي', 'نقد', 'شيك', 'بطاقة'];
@@ -95,7 +96,7 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
   };
 
   const remove = async (payment: ClientPayment) => {
-    if (!window.confirm(`حذف دفعة بمبلغ ${payment.amount} ريال؟ يُعاد حسابُ المحصَّل.`)) return;
+    if (!(await confirmDialog({ title: 'حذف الدفعة', description: 'يُعاد حسابُ المحصَّل.', confirmLabel: 'حذف', destructive: true }))) return;
     setError('');
     setBusy(true);
     try {

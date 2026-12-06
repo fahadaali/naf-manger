@@ -11,6 +11,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
+import { confirmDialog, promptDialog } from '../../lib/dialogs';
 
 const FREQUENCIES: ContractFrequency[] = ['monthly', 'quarterly', 'semiannual', 'annual'];
 
@@ -149,19 +150,28 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
     onChanged?.();
   });
 
-  const remove = (contract: ClientContract) => {
-    if (!window.confirm('حذف العقد ودفعاته المسجّلة؟ قضايا العميل تبقى «عملاً قانونياً».')) return;
+  const remove = async (contract: ClientContract) => {
+    if (!(await confirmDialog({
+      title: 'حذف العقد',
+      description: 'تُحذف معه دفعاته المسجّلة، وقضايا العميل تبقى «عملاً قانونياً». لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    }))) return;
     run(async () => {
       await db.deleteContract(contract.id);
       setContracts((list) => list.filter((entry) => entry.id !== contract.id));
     });
   };
 
-  const renew = (contract: ClientContract) => {
-    const answer = window.prompt(
-      `تجديد العقد لسنةٍ تبدأ ${formatDate(contract.endDate)} + يوم.\nمبلغ الدفعة الجديد بالريال:`,
-      String(contract.summary.installments[contract.summary.installments.length - 1]?.amount ?? contract.amount),
-    );
+  const renew = async (contract: ClientContract) => {
+    const answer = await promptDialog({
+      title: 'تجديد العقد',
+      description: <>لسنةٍ تبدأ في اليوم التالي لـ <bdi>{formatDate(contract.endDate)}</bdi>.</>,
+      fieldLabel: 'مبلغ الدفعة',
+      amount: true,
+      confirmLabel: 'تجديد',
+      defaultValue: String(contract.summary.installments[contract.summary.installments.length - 1]?.amount ?? contract.amount),
+    });
     if (answer === null) return;
     run(async () => {
       put(await db.renewContract(contract.id, { amount: Number(answer) }));
@@ -434,7 +444,9 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
                       <Money value={entry.amount} />
                       {canEdit && (
                         <Button type="button" variant="ghost" size="icon-sm" aria-label="حذف الدفعة"
-                          onClick={() => { if (window.confirm('حذف هذه الدفعة؟')) onUnpay(entry.id); }} disabled={busy}>
+                          onClick={async () => {
+                            if (await confirmDialog({ title: 'حذف الدفعة', confirmLabel: 'حذف', destructive: true })) onUnpay(entry.id);
+                          }} disabled={busy}>
                           <Trash2 aria-hidden="true" />
                         </Button>
                       )}

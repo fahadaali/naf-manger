@@ -14,6 +14,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
+import { confirmDialog } from '../../lib/dialogs';
 
 export default function MarketersView() {
   const [marketers, setMarketers] = useState<Marketer[]>([]);
@@ -112,9 +113,12 @@ export default function MarketersView() {
      وقضيةٌ تشير إليه تمنعه: القيدُ الأجنبيّ يردّ `invalid_reference`،
      والرسالةُ تقول ذلك بدل «حدث خطأ» — والعلاجُ فكُّ الربط أو «سابق». */
   const handleDeleteMarketer = async (marketer: Marketer) => {
-    if (!window.confirm(
-      `حذف «${marketer.fullName}» نهائياً؟ وتُحذف معه دفعاتُ عمولته المسجَّلة.`
-    )) return;
+    if (!(await confirmDialog({
+      title: 'حذف المسوّق',
+      description: `يُحذف «${marketer.fullName}» وتُحذف معه دفعاتُ عمولته المسجَّلة. لا يمكن التراجع عن هذا.`,
+      confirmLabel: 'حذف',
+      destructive: true,
+    }))) return;
 
     setNotice('');
     try {

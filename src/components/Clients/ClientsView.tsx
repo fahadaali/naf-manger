@@ -22,6 +22,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Card } from '@/registry/naf/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
+import { alertDialog } from '../../lib/dialogs';
 
 export default function ClientsView({ initialFilter }: { initialFilter?: ViewFilter | null } = {}) {
   const [clients, setClients] = useState<Client[]>([]);
@@ -168,7 +169,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving client:', error);
-        alert('حدث خطأ أثناء حفظ بيانات العميل');
+        alertDialog({ title: 'حدث خطأ أثناء حفظ بيانات العميل' });
       }
     };
     

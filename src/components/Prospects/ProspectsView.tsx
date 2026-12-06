@@ -18,6 +18,7 @@ import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
+import { alertDialog, confirmDialog } from '../../lib/dialogs';
 
 /* ═══ العرض ═══
    لوحةٌ بالحالات أو بطاقات — والاختيارُ يُحفظ في المتصفّح وحده. والقراءةُ
@@ -153,15 +154,19 @@ export default function ProspectsView() {
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving prospect:', error);
-        alert('حدث خطأ أثناء حفظ بيانات العميل المحتمل');
+        alertDialog({ title: 'حدث خطأ أثناء حفظ بيانات العميل المحتمل' });
       }
     };
     
     saveProspectAsync();
   };
 
-  const handleConvertToClient = (prospect: Prospect) => {
-    if (window.confirm(`هل أنت متأكد من تحويل "${prospect.fullName}" إلى عميل فعلي؟`)) {
+  const handleConvertToClient = async (prospect: Prospect) => {
+    if (await confirmDialog({
+      title: 'تحويل إلى عميل',
+      description: `ينتقل «${prospect.fullName}» إلى العملاء الفعليين.`,
+      confirmLabel: 'تحويل إلى عميل',
+    })) {
       const convertProspectAsync = async () => {
         try {
           /* التحويل فعلٌ واحد على الخادم: النسخُ ثم الحذف من المتصفّح
@@ -172,10 +177,10 @@ export default function ProspectsView() {
           await db.convertProspectToClient(prospect.id);
 
             loadProspects(); // إعادة تحميل القائمة
-            alert(`تم تحويل "${prospect.fullName}" إلى عميل`);
+            alertDialog({ title: `تم تحويل «${prospect.fullName}» إلى عميل` });
         } catch (error) {
           console.error('Error converting prospect:', error);
-          alert('حدث خطأ أثناء تحويل العميل المحتمل');
+          alertDialog({ title: 'حدث خطأ أثناء تحويل العميل المحتمل' });
         }
       };
       

@@ -7,6 +7,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
+import { confirmDialog } from '../../lib/dialogs';
 
 /* الحدّان مرآةُ `LOGO` في `worker/lib/files.js` — والخادم هو الحاكم.
    وSVG مستثنًى هناك قصداً: يحمل نصّاً يُنفَّذ حين يُفتح على أصلنا. */
@@ -132,8 +133,8 @@ export default function GeneralSettings() {
   /* والمحوُ يُرسَل `null` لا `undefined`: الثاني يُسقطه `JSON.stringify`
      من الجسم، فلا يبلغ الخادمَ مفتاحٌ يمحوه ويبقى الشعارُ القديم بعد أن
      فُرّغت معاينتُه — فيُقرأ الحفظُ ناجحاً ويعود الشعار مع إعادة التحميل. */
-  const resetToDefaults = () => {
-    if (window.confirm('هل أنت متأكد من إعادة تعيين الإعدادات إلى القيم الافتراضية؟')) {
+  const resetToDefaults = async () => {
+    if (await confirmDialog({ title: 'إعادة الافتراضي', description: 'تعود الإعدادات إلى قيمها الافتراضية.', confirmLabel: 'إعادة الافتراضي' })) {
       setSettings({
         companyName: 'شركة ناف',
         companyDescription: 'نظام إدارة العملاء',
@@ -155,7 +156,7 @@ export default function GeneralSettings() {
       <div className="flex justify-between items-center">
         <h3 className="text-lg font-semibold text-foreground">الإعدادات العامة</h3>
         <Button onClick={resetToDefaults} variant="ghost" size="sm">
-          إعادة تعيين للافتراضي
+          إعادة الافتراضي
         </Button>
       </div>
 

@@ -6,6 +6,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
+import { confirmDialog } from '../../lib/dialogs';
 
 export default function EmailSettings() {
   const [settings, setSettings] = useState<SystemSettings['emailSettings']>({
@@ -87,8 +88,8 @@ export default function EmailSettings() {
     setSaveMessage('غير مربوط');
   };
 
-  const resetToDefaults = () => {
-    if (window.confirm('هل أنت متأكد من إعادة تعيين إعدادات البريد الإلكتروني إلى القيم الافتراضية؟')) {
+  const resetToDefaults = async () => {
+    if (await confirmDialog({ title: 'إعادة الافتراضي', description: 'تعود إعدادات البريد الإلكتروني إلى قيمها الافتراضية.', confirmLabel: 'إعادة الافتراضي' })) {
       setSettings({
         host: 'smtp.hostinger.com',
         port: 587,
@@ -109,7 +110,7 @@ export default function EmailSettings() {
           <h3 className="text-lg font-semibold text-foreground">إعدادات البريد الإلكتروني</h3>
         </div>
         <Button onClick={resetToDefaults} variant="ghost" size="sm">
-          إعادة تعيين للافتراضي
+          إعادة الافتراضي
         </Button>
       </div>
 

@@ -12,6 +12,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Alert } from '@/registry/naf/ui/alert';
+import { alertDialog } from '../../lib/dialogs';
 
 interface ReportBuilderProps {
   report?: CustomReport | null;
@@ -113,12 +114,12 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
 
   const handleSave = () => {
     if (!reportData.name?.trim()) {
-      alert('يرجى إدخال اسم التقرير');
+      alertDialog({ title: 'يرجى إدخال اسم التقرير' });
       return;
     }
     
     if (!reportData.fields?.length) {
-      alert('يرجى اختيار حقل واحد على الأقل');
+      alertDialog({ title: 'يرجى اختيار حقل واحد على الأقل' });
       return;
     }
 

@@ -8,6 +8,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Alert } from '@/registry/naf/ui/alert';
 import { formatDateTime } from '@/registry/naf/lib/format';
 import { messageTone } from '../../lib/status-message';
+import { confirmDialog } from '../../lib/dialogs';
 
 /* ═══ ما كان هنا ═══
  *
@@ -54,7 +55,12 @@ export default function DashboardDisplay() {
 
   const revoke = async (token: DisplayToken) => {
     const name = token.label || 'بلا اسم';
-    if (!window.confirm(`إبطال رابط «${name}»؟ ستتوقّف الشاشة التي تستعمله في الحال.`)) return;
+    if (!(await confirmDialog({
+      title: 'إبطال الرابط',
+      description: `ستتوقّف الشاشة التي تستعمل «${name}» في الحال.`,
+      confirmLabel: 'إبطال',
+      destructive: true,
+    }))) return;
 
     try {
       await db.deleteDisplayToken(token.token);
