@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeftRight, ChevronDown, CircleCheck, Eye, Lightbulb, Play, Repeat, Sparkles, TriangleAlert } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  ChevronDown,
+  CircleCheck,
+  Eye,
+  Lightbulb,
+  RefreshCw,
+  Repeat,
+  Sparkles,
+  TriangleAlert,
+} from 'lucide-react';
 
 import { db } from '../../data/database';
 import { BasecampConflict, BasecampMap, BasecampPreview, BasecampSummary } from '../../types';
@@ -8,7 +18,7 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
-import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { caseOutcomeLabel, caseStatusLabel, clientTypeLabel } from '../../lib/labels';
 import { Input } from '@/registry/naf/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
@@ -118,9 +128,9 @@ export function FieldMapPanel({ onSaved }: { onSaved?: () => void }) {
       const added = result.suggestions.filter((entry) => !have.has(entry.label));
       setDraft([...draft, ...added.map((entry) => [entry.label, entry.target] as [string, string])]);
       setNote(
-        `أُضيف ${isolate(formatNumber(added.length))} اقتراحاً — راجِعها ثم احفظ` +
+        `أُضيف ${formatCount(added.length, COUNT_FORMS.suggestion)} — راجِعها ثم احفظ` +
           (result.labels.length > result.suggestions.length
-            ? `. ولم يترجّح حقلٌ لـ${isolate(formatNumber(result.labels.length - result.suggestions.length))} عنواناً`
+            ? `. ولم يترجّح حقلٌ لـ${formatCount(result.labels.length - result.suggestions.length, COUNT_FORMS.title)}`
             : ''),
       );
     } catch (suggestError) {
@@ -406,8 +416,8 @@ export function PreviewPanel({
             {busy === 'preview' ? 'جارٍ القراءة' : 'معاينة'}
           </Button>
           <Button onClick={() => run('sync')} disabled={busy !== null || !preview}>
-            <Play className="h-4 w-4" />
-            {busy === 'sync' ? 'جارٍ التنفيذ' : 'تنفيذ المعاينة'}
+            <RefreshCw className={`h-4 w-4 ${busy === 'sync' ? 'animate-spin' : ''}`} aria-hidden="true" />
+            {busy === 'sync' ? 'جارٍ المزامنة' : 'مزامنة'}
           </Button>
         </div>
       </div>
@@ -423,13 +433,13 @@ export function PreviewPanel({
         <Alert variant="success">
           <CircleCheck aria-hidden="true" />
           <span>
-            {`أُنشئ ${isolate(formatNumber(applied.clientsCreated ?? 0))} عميلاً و${isolate(formatNumber(applied.casesCreated ?? 0))} قضية، ` +
-              `وحُدّثت ${isolate(formatNumber(applied.casesUpdated ?? 0))} قضيةً و${isolate(formatNumber(applied.clientsUpdated ?? 0))} عميلاً` +
-              (applied.conflicts ? `، و${isolate(formatNumber(applied.conflicts))} اختلافاً ينتظر قرارك` : '') +
+            {`أُنشئ ${formatCount(applied.clientsCreated ?? 0, COUNT_FORMS.client)} و${formatCount(applied.casesCreated ?? 0, COUNT_FORMS.case)}، ` +
+              `وحُدّثت ${formatCount(applied.casesUpdated ?? 0, COUNT_FORMS.case)} و${formatCount(applied.clientsUpdated ?? 0, COUNT_FORMS.client)}` +
+              (applied.conflicts ? `، و${formatCount(applied.conflicts, COUNT_FORMS.difference)} ينتظر قرارك` : '') +
               /* والمؤجَّلُ يُقال: سقفُ الدورة بلغ، والباقي في التي تليها —
                  لا ميزةٌ عطلت. */
               (applied.ai?.enabled
-                ? `. ولُخِّص ${isolate(formatNumber(applied.ai.cases ?? 0))} قضيةً و${isolate(formatNumber(applied.ai.clients ?? 0))} عميلاً` +
+                ? `. ولُخِّص ${formatCount(applied.ai.cases ?? 0, COUNT_FORMS.case)} و${formatCount(applied.ai.clients ?? 0, COUNT_FORMS.client)}` +
                   (applied.ai.deferred
                     ? `، وأُجِّل ${isolate(formatNumber(applied.ai.deferred))} إلى الدورة التالية`
                     : '')

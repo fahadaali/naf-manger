@@ -7,7 +7,7 @@ import { downloadText, parseCsv, toCsv } from '../../lib/csv';
 import { Button } from '@/registry/naf/ui/button';
 import { Input } from '@/registry/naf/ui/input';
 import { Alert } from '@/registry/naf/ui/alert';
-import { formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* ═══ الاستيراد يقع فعلاً ═══
  *
@@ -289,7 +289,7 @@ function ImportPanel<T>({
             {outcome.failed.length ? <TriangleAlert aria-hidden="true" /> : <CircleCheck aria-hidden="true" />}
             <div className="space-y-1">
               <p>
-                استُورد <bdi>{formatNumber(outcome.imported)}</bdi> صفّاً
+                استُورد {formatCount(outcome.imported, COUNT_FORMS.row)}
                 {outcome.failed.length > 0 && (
                   <> وسقط <bdi>{formatNumber(outcome.failed.length)}</bdi></>
                 )}

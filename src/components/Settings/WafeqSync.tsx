@@ -13,7 +13,7 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Select } from '@/registry/naf/ui/select';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* ═══ الربط بوافق ═══
@@ -56,7 +56,7 @@ function AiLine({ ai }: { ai: WafeqAiSummary }) {
   return (
     <p className="text-muted-foreground flex flex-wrap items-center gap-1">
       <Sparkles className="h-3 w-3" aria-hidden="true" />
-      {ai.enabled ? <>سُئل الذكاءُ الاصطناعي <bdi>{formatNumber(ai.used)}</bdi> مرّة</> : <>الذكاءُ الاصطناعي مطفأ</>}
+      {ai.enabled ? <>سُئل الذكاءُ الاصطناعي {formatCount(ai.used, COUNT_FORMS.time)}</> : <>الذكاءُ الاصطناعي مطفأ</>}
       {ai.deferred > 0 && <> · بقي <bdi>{formatNumber(ai.deferred)}</bdi> لضغطةٍ تالية</>}
       {ai.failed > 0 && <> · تعذّر <bdi>{formatNumber(ai.failed)}</bdi></>}
       {skipped.disabled > 0 && <> · <bdi>{formatNumber(skipped.disabled)}</bdi> لم تُعرض عليه لأنّه مطفأ</>}
@@ -112,7 +112,7 @@ function ProjectLinks({ version, onChanged }: { version: number; onChanged: () =
                 {link.basecampName && <span className="text-muted-foreground"> · <bdi>{link.basecampName}</bdi></span>}
               </p>
               <p className="text-xs text-muted-foreground">
-                {LINK_SOURCE[link.source] ?? link.source} · <bdi>{formatNumber(link.payments)}</bdi> دفعةً مربوطة
+                {LINK_SOURCE[link.source] ?? link.source} · {formatCount(link.payments, COUNT_FORMS.payment)} مربوطة
               </p>
             </div>
             <Button variant="ghost" size="sm" disabled={busy === link.projectId} onClick={() => unlink(link.projectId)}>
@@ -326,7 +326,7 @@ export default function WafeqSync() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                المفتاحُ نفسُه مفتاحُ «التلخيص الآليّ» في الربط ببيسكامب. وفي كلّ ضغطةٍ يُسأل عن <bdi>{formatNumber(60)}</bdi> دفعةً
+                المفتاحُ نفسُه مفتاحُ «التلخيص الآليّ» في الربط ببيسكامب. وفي كلّ ضغطةٍ يُسأل عن {formatCount(60, COUNT_FORMS.payment)}
                 على الأكثر — اضغط ثانيةً حتى لا يبقى شيء.
               </p>
               {rematch && (
@@ -337,7 +337,7 @@ export default function WafeqSync() {
                   </p>
                   <AiLine ai={rematch.ai} />
                   {(rematch.invoiceErrors ?? 0) > 0 && (
-                    <p className="text-destructive">تعذّرت قراءة <bdi>{formatNumber(rematch.invoiceErrors ?? 0)}</bdi> فاتورة</p>
+                    <p className="text-destructive">تعذّرت قراءة {formatCount(rematch.invoiceErrors ?? 0, COUNT_FORMS.invoice)}</p>
                   )}
                 </div>
               )}
@@ -347,7 +347,7 @@ export default function WafeqSync() {
               <div className="rounded-lg border bg-muted p-3 text-sm space-y-1">
                 <p className="flex items-center gap-2 text-foreground">
                   <Check className="h-4 w-4 text-success-strong" aria-hidden="true" />
-                  وصلنا إلى وافق — <bdi>{formatNumber(probe.count)}</bdi> دفعة{probe.paginated ? '، بصفحات' : ''}
+                  وصلنا إلى وافق — {formatCount(probe.count, COUNT_FORMS.payment)}{probe.paginated ? '، بصفحات' : ''}
                 </p>
                 <p className="text-muted-foreground">
                   الحقول: <bdi dir="ltr">{probe.fields.join(', ') || '—'}</bdi>
@@ -386,7 +386,7 @@ export default function WafeqSync() {
                 </p>
                 <AiLine ai={summary.data.ai} />
                 {(summary.data.invoiceErrors ?? 0) > 0 && (
-                  <p className="text-destructive">تعذّرت قراءة <bdi>{formatNumber(summary.data.invoiceErrors ?? 0)}</bdi> فاتورة — يعيدها «اربط بالذكاء الاصطناعي الآن»</p>
+                  <p className="text-destructive">تعذّرت قراءة {formatCount(summary.data.invoiceErrors ?? 0, COUNT_FORMS.invoice)} — يعيدها «ربط بالذكاء الاصطناعي الآن»</p>
                 )}
                 {summary.data.truncated && <p className="text-muted-foreground">بلغت الدورةُ سقفَ الصفحات — الباقي في التي تليها.</p>}
               </div>

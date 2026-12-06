@@ -9,7 +9,7 @@ import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
-import { formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDateTime, formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* ═══ لوحاتُ العملاء في بيسكامب ═══
  *
@@ -129,7 +129,7 @@ export default function BasecampProspects() {
         const r = result[kind];
         if (!r) return [];
         return [`${KIND_TITLE[kind]}: ${isolate(formatNumber(r.cards))} بطاقة، و${isolate(formatNumber(r.created))} جديداً من بيسكامب، و${isolate(formatNumber(r.pushed))} بطاقة جديدة من المنصة`
-          + (r.conflicts ? `، و${isolate(formatNumber(r.conflicts))} اختلافاً` : '')
+          + (r.conflicts ? `، و${formatCount(r.conflicts, COUNT_FORMS.difference)}` : '')
           + (r.errors ? `، وتعذّر ${isolate(formatNumber(r.errors))}` : '')];
       });
       const errors = KINDS.some((kind) => (result[kind]?.errors ?? 0) > 0);

@@ -7,7 +7,7 @@ import { downloadText, parseCsv, toCsv } from '../../lib/csv';
 import { Button } from '@/registry/naf/ui/button';
 import { Input } from '@/registry/naf/ui/input';
 import { Alert } from '@/registry/naf/ui/alert';
-import { formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* أعمدةُ القالب: عنوانُها العربي، ومفتاحُها عند الخادم، ومثالُها. */
 const COLUMNS: { header: string; key: keyof CaseImportRow; sample: string; required?: boolean }[] = [
@@ -132,7 +132,7 @@ export default function CaseImport() {
                 المعاينة — لم يُكتب شيء: تُنشأ <bdi>{formatNumber(preview.summary.cases)}</bdi> قضية، ويُنشأ{' '}
                 <bdi>{formatNumber(preview.summary.clientsCreated)}</bdi> عميل، ويُربط{' '}
                 <bdi>{formatNumber(preview.summary.clientsLinked)}</bdi> بعميلٍ قائم
-                {preview.summary.rejected > 0 && <>، ويُرفض <bdi>{formatNumber(preview.summary.rejected)}</bdi> صفّ</>}.
+                {preview.summary.rejected > 0 && <>، ويُرفض {formatCount(preview.summary.rejected, COUNT_FORMS.row)}</>}.
               </span>
             </Alert>
             {flagged.length > 0 && (
@@ -159,7 +159,7 @@ export default function CaseImport() {
           <Alert variant={done.failed ? 'warning' : 'success'}>
             <CircleCheck aria-hidden="true" />
             <span>
-              استُوردت <bdi>{formatNumber(done.written ?? 0)}</bdi> قضية، وأُنشئ <bdi>{formatNumber(done.clientsCreated)}</bdi> عميل
+              استُورد {formatCount(done.written ?? 0, COUNT_FORMS.case)}، وأُنشئ {formatCount(done.clientsCreated, COUNT_FORMS.client)}
               {done.failed ? <>، وتعذّر <bdi>{formatNumber(done.failed)}</bdi></> : null}.
             </span>
           </Alert>

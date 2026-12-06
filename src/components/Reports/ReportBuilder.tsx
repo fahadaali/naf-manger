@@ -5,7 +5,7 @@ import { CustomReport, ReportField, ReportFilter, ReportResult, ReportVisualizat
 import { useAuth } from '../../contexts/AuthContext';
 import { db } from '../../data/database';
 import { REPORT_FIELDS, SOURCE_LABEL, VISUALIZATION_LABEL, columnLabel, formatCell } from '../../lib/report-fields';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber } from '@/registry/naf/lib/format';
 import { Textarea } from '@/registry/naf/ui/textarea';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
@@ -502,7 +502,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                       </TableBody>
                     </Table>
                     <p className="text-xs text-muted-foreground mt-3">
-                      المعاينة أوّلُ <bdi>{formatNumber(preview.rows.length)}</bdi> صفّاً — والتقرير الكامل عند تشغيله.
+                      المعاينة أوّلُ {formatCount(preview.rows.length, COUNT_FORMS.row)} — والتقرير الكامل عند تشغيله.
                     </p>
                   </div>
                 ) : preview ? (

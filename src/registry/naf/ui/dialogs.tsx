@@ -54,6 +54,10 @@ interface PromptRequest extends BaseRequest {
   defaultValue?: string
   /** حقل مبلغ: رمز الريال داخل الحقل على طرفه، والاسم بلا «بالريال» (naf-terms §٥). */
   amount?: boolean
+  /** حقلٌ لا يُترك فارغاً: زرّ الفعل معطّل ما دام الحقل بلا نصّ — «السبب» في سحب الوصول. */
+  required?: boolean
+  /** فعلٌ هدّام: زرّ الفعل بلون `destructive` كما في التأكيد. */
+  destructive?: boolean
   resolve: (value: string | null) => void
 }
 type DialogRequest = ConfirmRequest | AlertRequest | PromptRequest
@@ -104,8 +108,11 @@ function DialogHost() {
     }
   }, [])
 
+  const blocked = current?.kind === "prompt" && !!current.required && !value.trim()
+
   const finish = (answer: boolean) => {
     if (!current) return
+    if (answer && blocked) return
     if (current.kind === "confirm") current.resolve(answer)
     else if (current.kind === "alert") current.resolve()
     else current.resolve(answer ? value : null)
@@ -134,6 +141,7 @@ function DialogHost() {
                 <span className="relative block">
                   <Input
                     autoFocus
+                    required={current.required}
                     inputMode={current.amount ? "decimal" : undefined}
                     value={value}
                     onChange={(event) => setValue(event.target.value)}
@@ -156,7 +164,8 @@ function DialogHost() {
                   </Button>
                   <Button
                     type="submit"
-                    variant={current.kind === "confirm" && current.destructive ? "destructive" : "default"}
+                    disabled={blocked}
+                    variant={current.destructive ? "destructive" : "default"}
                   >
                     {current.confirmLabel}
                   </Button>
