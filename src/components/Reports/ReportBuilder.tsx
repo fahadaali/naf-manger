@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react';
 import ReportSchedule from './ReportSchedule';
-import { ChartColumn, Eye, Plus, Settings, Table2, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ChartColumn, Check, CircleAlert, Plus, Table2, Trash2, TriangleAlert, X } from 'lucide-react';
 import { CustomReport, ReportField, ReportFilter, ReportResult, ReportVisualization } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import { db } from '../../data/database';
 import { REPORT_FIELDS, SOURCE_LABEL, VISUALIZATION_LABEL, columnLabel, formatCell } from '../../lib/report-fields';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber } from '@/registry/naf/lib/format';
 import { Textarea } from '@/registry/naf/ui/textarea';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Alert } from '@/registry/naf/ui/alert';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { FieldMessage } from '@/registry/naf/ui/field';
 
 interface ReportBuilderProps {
   report?: CustomReport | null;
@@ -22,6 +24,8 @@ interface ReportBuilderProps {
 export default function ReportBuilder({ report, onSave, onClose }: ReportBuilderProps) {
   const { user } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
+  /* الحقل الناقص رسالةٌ تحته لا نافذة (naf-terms §٤)، وخطوتُه تحمل `CircleAlert`. */
+  const [errors, setErrors] = useState<{ name?: string; fields?: string }>({});
   const [reportData, setReportData] = useState<Partial<CustomReport>>({
     name: report?.name || '',
     description: report?.description || '',
@@ -113,15 +117,18 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
 
   const handleSave = () => {
     if (!reportData.name?.trim()) {
-      alert('يرجى إدخال اسم التقرير');
-      return;
-    }
-    
-    if (!reportData.fields?.length) {
-      alert('يرجى اختيار حقل واحد على الأقل');
+      setErrors({ name: 'هذا الحقل مطلوب' });
+      setCurrentStep(1);
       return;
     }
 
+    if (!reportData.fields?.length) {
+      setErrors({ fields: 'اختر حقلاً واحداً على الأقل' });
+      setCurrentStep(2);
+      return;
+    }
+
+    setErrors({});
     onSave(reportData);
   };
 
@@ -149,12 +156,14 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
     }
   };
 
+  /* الخطوة تُعرَّف برقمها واسمها لا بأيقونة موضوع (naf-icons.md، «الخطوات»):
+     السابقةُ على الحالية مكتملة بـ`Check`، والحاليّة والمنتظِرة برقمها. */
   const steps = [
-    { id: 1, name: 'المعلومات الأساسية', icon: Settings },
-    { id: 2, name: 'اختيار البيانات', icon: Table2 },
-    { id: 3, name: 'التصفية والتجميع', icon: Plus },
-    { id: 4, name: 'العرض والتصور', icon: ChartColumn },
-    { id: 5, name: 'المعاينة والحفظ', icon: Eye }
+    { id: 1, name: 'المعلومات الأساسية' },
+    { id: 2, name: 'اختيار البيانات' },
+    { id: 3, name: 'التصفية والتجميع' },
+    { id: 4, name: 'العرض والتصور' },
+    { id: 5, name: 'المعاينة والحفظ' }
   ];
 
   return (
@@ -163,7 +172,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
       <div className="bg-card border-b border-border px-4 sm:px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-4">
-            <Button onClick={onClose} className="rounded-full" variant="ghost" size="icon-md">
+            <Button onClick={onClose} variant="ghost" size="icon-md">
               <X className="h-6 w-6" />
             </Button>
             <div>
@@ -193,14 +202,25 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
             {steps.map((step) => (
               <button
                 key={step.id}
+                type="button"
+                aria-current={currentStep === step.id ? 'step' : undefined}
                 onClick={() => setCurrentStep(step.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-start transition-colors ${
                   currentStep === step.id
-                    ? 'bg-primary-soft text-primary-strong border border-primary/30'
+                    ? 'bg-primary-soft text-primary-strong border border-border'
                     : 'text-muted-foreground hover:bg-muted'
                 }`}
               >
-                <step.icon className="h-5 w-5" />
+                <span
+                  aria-hidden="true"
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums ${
+                    step.id < currentStep ? 'border-primary bg-primary text-primary-foreground' : 'border-border'
+                  }`}
+                >
+                  {(step.id === 1 && errors.name) || (step.id === 2 && errors.fields)
+                    ? <CircleAlert className="size-4 text-destructive-strong" />
+                    : step.id < currentStep ? <Check className="size-4" /> : formatNumber(step.id)}
+                </span>
                 <span className="text-sm font-medium">{step.name}</span>
               </button>
             ))}
@@ -220,9 +240,16 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                 <Input
                   type="text"
                   value={reportData.name || ''}
-                  onChange={(e) => setReportData(prev => ({ ...prev, name: e.target.value }))}
+                  onChange={(e) => {
+                    setReportData(prev => ({ ...prev, name: e.target.value }));
+                    if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                  }}
                   placeholder="مثال: تقرير الأداء الشهري"
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={errors.name ? 'report-name-error' : undefined}
+                  autoFocus={!!errors.name}
                 />
+                {errors.name && <FieldMessage tone="error" id="report-name-error" className="mt-2">{errors.name}</FieldMessage>}
               </div>
 
               <div>
@@ -258,21 +285,17 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
 
               <div className="flex items-center gap-6">
                 <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={reportData.isTemplate || false}
                     onChange={(e) => setReportData(prev => ({ ...prev, isTemplate: e.target.checked }))}
-                    className="rounded border-border text-primary focus-visible:ring-ring"
                   />
                   <span className="text-sm text-foreground">حفظ كقالب</span>
                 </label>
                 
                 <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={reportData.isPublic || false}
                     onChange={(e) => setReportData(prev => ({ ...prev, isPublic: e.target.checked }))}
-                    className="rounded border-border text-primary focus-visible:ring-ring"
                   />
                   <span className="text-sm text-foreground">تقرير عام (مرئي لجميع المستخدمين)</span>
                 </label>
@@ -289,6 +312,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
           {currentStep === 2 && (
             <div className="max-w-4xl space-y-6">
               <h2 className="text-lg font-semibold text-foreground">اختيار الحقول</h2>
+              {errors.fields && <FieldMessage tone="error">{errors.fields}</FieldMessage>}
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -299,11 +323,9 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                         key={field.id}
                         className="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-muted cursor-pointer"
                       >
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={reportData.fields?.includes(field.id) || false}
                           onChange={() => handleFieldToggle(field.id)}
-                          className="rounded border-border text-primary focus-visible:ring-ring"
                         />
                         <div>
                           <div className="font-medium text-foreground">{field.name}</div>
@@ -324,7 +346,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                       return field ? (
                         <div
                           key={fieldId}
-                          className="flex items-center justify-between p-3 bg-primary-soft border border-primary/30 rounded-lg"
+                          className="flex items-center justify-between p-3 bg-primary-soft border border-border rounded-lg"
                         >
                           <span className="font-medium text-primary-strong">{field.name}</span>
                           <Button onClick={() => handleFieldToggle(fieldId)} variant="link">
@@ -480,7 +502,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                       </TableBody>
                     </Table>
                     <p className="text-xs text-muted-foreground mt-3">
-                      المعاينة أوّلُ <bdi>{formatNumber(preview.rows.length)}</bdi> صفّاً — والتقرير الكامل عند تشغيله.
+                      المعاينة أوّلُ {formatCount(preview.rows.length, COUNT_FORMS.row)} — والتقرير الكامل عند تشغيله.
                     </p>
                   </div>
                 ) : preview ? (
@@ -494,7 +516,7 @@ export default function ReportBuilder({ report, onSave, onClose }: ReportBuilder
                 )}
               </div>
               
-              <div className="bg-primary-soft border border-primary/30 rounded-lg p-4">
+              <div className="bg-primary-soft border border-border rounded-lg p-4">
                 <h4 className="font-medium text-primary-strong mb-2">ملخص التقرير</h4>
                 <ul className="list-disc ps-5 text-sm text-primary-strong space-y-1">
                   <li>الاسم: {reportData.name}</li>

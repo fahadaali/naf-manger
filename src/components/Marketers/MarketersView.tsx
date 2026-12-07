@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { CircleCheck, Plus, Search, TriangleAlert, Users } from 'lucide-react';
+import { CircleCheck, HandCoins, Plus, Search, TriangleAlert } from 'lucide-react';
 import { Marketer } from '../../types';
 import MarketerCard from './MarketerCard';
 import MarketerModal from './MarketerModal';
@@ -14,6 +14,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
 
 export default function MarketersView() {
   const [marketers, setMarketers] = useState<Marketer[]>([]);
@@ -112,14 +113,17 @@ export default function MarketersView() {
      وقضيةٌ تشير إليه تمنعه: القيدُ الأجنبيّ يردّ `invalid_reference`،
      والرسالةُ تقول ذلك بدل «حدث خطأ» — والعلاجُ فكُّ الربط أو «سابق». */
   const handleDeleteMarketer = async (marketer: Marketer) => {
-    if (!window.confirm(
-      `حذف «${marketer.fullName}» نهائياً؟ وتُحذف معه دفعاتُ عمولته المسجَّلة.`
-    )) return;
+    if (!(await confirmDialog({
+      title: 'حذف المسوّق',
+      description: `يُحذف «${marketer.fullName}» وتُحذف معه دفعاتُ عمولته المسجَّلة. لا يمكن التراجع عن هذا.`,
+      confirmLabel: 'حذف',
+      destructive: true,
+    }))) return;
 
     setNotice('');
     try {
       await db.deleteMarketer(marketer.id);
-      setNotice('تمّ الحذف');
+      setNotice('تم الحذف');
       loadMarketers();
       setTimeout(() => setNotice(''), 3000);
     } catch (error) {
@@ -146,8 +150,8 @@ export default function MarketersView() {
       <div className="bg-surface-deep text-surface-deep-foreground rounded-lg p-6">
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-card/20 rounded-full">
-              <Users className="h-8 w-8" />
+            <div className="p-3 bg-surface-inset rounded-full">
+              <HandCoins className="h-8 w-8" />
             </div>
             <div>
               <h1 className="text-2xl font-bold mb-2">إدارة المسوّقين</h1>
@@ -251,7 +255,7 @@ export default function MarketersView() {
 
       {filteredMarketers.length === 0 && (
         <div className="text-center py-12">
-          <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <HandCoins className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <p className="text-muted-foreground">لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</p>
         </div>
       )}

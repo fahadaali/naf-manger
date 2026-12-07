@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { CalendarRange, ChevronDown, Pencil, Plus, RefreshCw, Trash2, TriangleAlert } from 'lucide-react';
+import { CalendarPlus, ChevronDown, Pencil, Plus, Stamp, Trash2, TriangleAlert } from 'lucide-react';
 import { ClientContract, ContractFrequency, ContractRateChange, ContractSummary } from '../../types';
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDate } from '@/registry/naf/lib/format';
 import { contractFrequencyLabel, contractStatusLabel } from '../../lib/labels';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
+import { confirmDialog, promptDialog } from '@/registry/naf/ui/dialogs';
+import UnitInput from '../Common/UnitInput';
 
 const FREQUENCIES: ContractFrequency[] = ['monthly', 'quarterly', 'semiannual', 'annual'];
 
@@ -149,19 +151,28 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
     onChanged?.();
   });
 
-  const remove = (contract: ClientContract) => {
-    if (!window.confirm('حذف العقد ودفعاته المسجّلة؟ قضايا العميل تبقى «عملاً قانونياً».')) return;
+  const remove = async (contract: ClientContract) => {
+    if (!(await confirmDialog({
+      title: 'حذف العقد',
+      description: 'تُحذف معه دفعاته المسجّلة، وقضايا العميل تبقى «عملاً قانونياً». لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    }))) return;
     run(async () => {
       await db.deleteContract(contract.id);
       setContracts((list) => list.filter((entry) => entry.id !== contract.id));
     });
   };
 
-  const renew = (contract: ClientContract) => {
-    const answer = window.prompt(
-      `تجديد العقد لسنةٍ تبدأ ${formatDate(contract.endDate)} + يوم.\nمبلغ الدفعة الجديد بالريال:`,
-      String(contract.summary.installments[contract.summary.installments.length - 1]?.amount ?? contract.amount),
-    );
+  const renew = async (contract: ClientContract) => {
+    const answer = await promptDialog({
+      title: 'تجديد العقد',
+      description: <>لسنةٍ تبدأ في اليوم التالي لـ <bdi>{formatDate(contract.endDate)}</bdi>.</>,
+      fieldLabel: 'مبلغ الدفعة',
+      amount: true,
+      confirmLabel: 'تجديد',
+      defaultValue: String(contract.summary.installments[contract.summary.installments.length - 1]?.amount ?? contract.amount),
+    });
     if (answer === null) return;
     run(async () => {
       put(await db.renewContract(contract.id, { amount: Number(answer) }));
@@ -184,7 +195,7 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
     <div className="bg-info-soft rounded-lg p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <CalendarRange className="h-5 w-5" aria-hidden="true" />
+          <Stamp className="h-5 w-5" aria-hidden="true" />
           العقد السنوي
         </h3>
         {canEdit && editing === null && (
@@ -229,8 +240,8 @@ export default function ClientContracts({ clientId, onChanged }: ClientContracts
               </Select>
             </label>
             <label className="block text-sm">
-              <span className="block font-medium text-foreground mb-1">مبلغ الدفعة بالريال</span>
-              <Input type="number" min="0" value={draft.amount} onChange={(e) => setField('amount', e.target.value)} placeholder="5000" />
+              <span className="block font-medium text-foreground mb-1">مبلغ الدفعة</span>
+              <UnitInput unit="riyal" type="number" min="0" value={draft.amount} onChange={(e) => setField('amount', e.target.value)} placeholder="5000" />
             </label>
           </div>
 
@@ -335,7 +346,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
           </div>
           <p className="text-sm text-muted-foreground">
             دفعة {contractFrequencyLabel(contract.frequency)}: <Money value={summary.currentAmount} />
-            {summary.status !== 'expired' && summary.daysLeft >= 0 && ` · يتبقّى ${formatNumber(summary.daysLeft)} يوماً`}
+            {summary.status !== 'expired' && summary.daysLeft >= 0 && ` · يتبقّى ${formatCount(summary.daysLeft, COUNT_FORMS.day)}`}
           </p>
           {contract.notes && <p className="text-sm text-muted-foreground">{contract.notes}</p>}
         </div>
@@ -346,7 +357,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               تعديل
             </Button>
             <Button type="button" variant="ghost" size="sm" onClick={onRenew} disabled={busy}>
-              <RefreshCw aria-hidden="true" />
+              <CalendarPlus aria-hidden="true" />
               تجديد
             </Button>
             <Button type="button" variant="ghost" size="icon-sm" aria-label="حذف العقد" onClick={onDelete} disabled={busy}>
@@ -379,7 +390,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div>
             <h5 className="text-sm font-medium text-foreground mb-2">جدول الاستحقاق</h5>
-            <ul className="divide-y rounded border text-sm">
+            <ul className="divide-y rounded-lg border text-sm">
               {summary.installments.map((item) => (
                 <li key={item.dueDate} className="flex items-center justify-between gap-2 px-3 py-2">
                   <bdi>{formatDate(item.dueDate)}</bdi>
@@ -403,7 +414,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               )}
             </div>
             {paying && (
-              <div className="rounded border p-3 mb-2 space-y-2">
+              <div className="rounded-lg border p-3 mb-2 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   <Input type="number" min="0" aria-label="المبلغ" placeholder="المبلغ" value={payment.amount}
                     onChange={(e) => setPayment({ ...payment, amount: e.target.value })} />
@@ -421,7 +432,7 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
               </div>
             )}
             {contract.payments.length ? (
-              <ul className="divide-y rounded border text-sm">
+              <ul className="divide-y rounded-lg border text-sm">
                 {contract.payments.map((entry) => (
                   <li key={entry.id} className="flex items-center justify-between gap-2 px-3 py-2">
                     <span>
@@ -434,7 +445,9 @@ function ContractCard({ contract, canEdit, busy, onEdit, onRenew, onDelete, onPa
                       <Money value={entry.amount} />
                       {canEdit && (
                         <Button type="button" variant="ghost" size="icon-sm" aria-label="حذف الدفعة"
-                          onClick={() => { if (window.confirm('حذف هذه الدفعة؟')) onUnpay(entry.id); }} disabled={busy}>
+                          onClick={async () => {
+                            if (await confirmDialog({ title: 'حذف الدفعة', confirmLabel: 'حذف', destructive: true })) onUnpay(entry.id);
+                          }} disabled={busy}>
                           <Trash2 aria-hidden="true" />
                         </Button>
                       )}

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Banknote, ClipboardList, FileText, Link2, Megaphone, User, UserPlus, Users } from 'lucide-react';
+import { Banknote, ClipboardList, FileText, History, Link2, Megaphone, User, UserPlus, Users } from 'lucide-react';
 import { ActivityLog } from '../../types';
 import { db } from '../../data/database';
 import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
-import { formatNumber, isolate } from '@/registry/naf/lib/format';
+import { formatRelativeTime } from '@/registry/naf/lib/format';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 export default function ActivityFeed() {
   const [activities, setActivities] = useState<ActivityLog[]>([]);
@@ -71,28 +72,22 @@ export default function ActivityFeed() {
   const getActivityColor = (type: string) =>
     ACTION_TONE[partsOf(type).action] ?? 'bg-muted text-muted-foreground';
 
-  /* الأرقامُ من `formatNumber` ومعزولةٌ بـ`isolate`: القاعدة توجب عزل كل
-     رقمٍ في نصّ عربي، و`<bdi>` لا يبلغ سلسلةً تُبنى هنا. ولحظةٌ في
-     المستقبل — ساعةُ جهازٍ متأخّرة — تُقرأ «الآن» لا «منذ ‎-٥‎ دقيقة». */
-  const getTimeAgo = (timestamp: Date) => {
-    const minutes = Math.floor((Date.now() - timestamp.getTime()) / 60000);
-    if (minutes < 1) return 'الآن';
-    if (minutes < 60) return `منذ ${isolate(formatNumber(minutes))} دقيقة`;
-    if (minutes < 1440) return `منذ ${isolate(formatNumber(Math.floor(minutes / 60)))} ساعة`;
-    return `منذ ${isolate(formatNumber(Math.floor(minutes / 1440)))} يوم`;
-  };
+  /* الوقت النسبي من `formatRelativeTime` (CLAUDE.md §8، naf-ui v2.41.0):
+     «الآن»، «قبل دقيقتين»، «قبل 3 ساعات»، وما مضى عليه أسبوع تاريخٌ ووقت.
+     والعدد فيه معزولٌ بصيغة معدوده من `formatCount`. */
+  const getTimeAgo = (timestamp: Date) => formatRelativeTime(timestamp);
 
   return (
     <Card className="p-6">
       <div className="flex items-center gap-2 mb-4">
-        <ClipboardList className="h-6 w-6 text-muted-foreground" />
+        <History className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
         <h3 className="text-lg font-semibold text-foreground">النشاط الأخير</h3>
       </div>
       
       <div className="space-y-4">
         {loading ? (
           <div className="flex items-center justify-center py-4">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+            <Spinner className="size-6 text-primary" />
           </div>
         ) : activities.length > 0 ? activities.map((activity) => {
           const Icon = getActivityIcon(activity.type);

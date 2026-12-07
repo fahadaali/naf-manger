@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircleCheck, Mail, TriangleAlert } from 'lucide-react';
+import { Check, CircleAlert, Link2, Mail, TriangleAlert } from 'lucide-react';
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
 import { MailStatus } from '../../types';
@@ -50,7 +50,7 @@ export default function MailSettings() {
     }
   };
 
-  if (!status) return <p className="text-muted-foreground">جارٍ التحميل…</p>;
+  if (!status) return <p className="text-muted-foreground">جارٍ التحميل</p>;
 
   return (
     <div className="space-y-6">
@@ -67,7 +67,7 @@ export default function MailSettings() {
 
       {status.configured ? (
         <Alert>
-          <CircleCheck aria-hidden="true" />
+          <Link2 aria-hidden="true" />
           <span>مربوط — المُرسِل: <bdi>{status.from}</bdi></span>
         </Alert>
       ) : (
@@ -98,7 +98,7 @@ export default function MailSettings() {
         </div>
         {result && (
           <Alert variant={result.ok ? 'default' : 'destructive'}>
-            {result.ok ? <CircleCheck aria-hidden="true" /> : <TriangleAlert aria-hidden="true" />}
+            {result.ok ? <Check aria-hidden="true" /> : <CircleAlert aria-hidden="true" />}
             <span>{result.text}</span>
           </Alert>
         )}

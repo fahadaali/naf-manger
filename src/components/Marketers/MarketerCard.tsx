@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Archive, ChartColumn, CircleCheck, CircleSlash, Mail, Pencil, Phone, Trash2 } from 'lucide-react';
+import { Archive, CircleCheck, CircleSlash, Mail, Pencil, Phone, Trash2, TrendingUp } from 'lucide-react';
 import { Marketer, MarketerStats } from '../../types';
 import ProfileAvatar from '../Common/ProfileAvatar';
 import { db } from '../../data/database';
 import { Money } from '@/registry/naf/currency/money';
-import { formatDate, formatNumber, formatPhone } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPercent, formatPhone } from '@/registry/naf/lib/format';
 import { relationshipTypeLabel } from '../../lib/labels';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
@@ -139,7 +139,7 @@ export default function MarketerCard({ marketer, onViewDetails, onEdit, onDelete
       {/* Performance Stats */}
       <div className="bg-muted rounded-lg p-3 mb-4">
         <div className="flex items-center gap-2 mb-2">
-          <ChartColumn className="h-4 w-4 text-muted-foreground" />
+          <TrendingUp className="h-4 w-4 text-muted-foreground" />
           <span className="text-sm font-medium text-foreground">الأداء</span>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs">
@@ -174,7 +174,7 @@ export default function MarketerCard({ marketer, onViewDetails, onEdit, onDelete
           عرض التفاصيل
         </button>
         <div className="text-xs text-muted-foreground">
-          معدل النجاح: <bdi>{formatNumber(stats.conversionRate)}%</bdi>
+          معدل النجاح: <bdi>{formatPercent(stats.conversionRate)}</bdi>
         </div>
       </div>
     </Card>

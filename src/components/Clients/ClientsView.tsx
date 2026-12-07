@@ -13,7 +13,7 @@ import { useSelection } from '../../lib/use-selection';
 import { db } from '../../data/database';
 import { useSettingList } from '../../lib/use-settings';
 import { clientStatusLabel, clientTypeLabel } from '../../lib/labels';
-import { formatDate, formatNumber, formatPhone } from '@/registry/naf/lib/format';
+import { formatDate, formatNumber, formatPhone, isolate } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
@@ -22,9 +22,11 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
 import { Card } from '@/registry/naf/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
+import { useNotice } from '@/registry/naf/ui/notice';
 
 export default function ClientsView({ initialFilter }: { initialFilter?: ViewFilter | null } = {}) {
   const [clients, setClients] = useState<Client[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
   const [showClientModal, setShowClientModal] = useState(false);
   const [showMeetingModal, setShowMeetingModal] = useState(false);
@@ -61,6 +63,11 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
   const [pendingOpen, setPendingOpen] = useState<string | null>(null);
   useEffect(() => {
     if (initialFilter?.clientId) setPendingOpen(initialFilter.clientId);
+  }, [initialFilter?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* «إضافة عميل» في لوحة الأقسام: يصل القسم ومعه طلبُ النموذج نفسه الذي
+     يفتحه زرّ الشاشة، بشرط التصريح نفسه. */
+  useEffect(() => {
+    if (initialFilter?.create && hasPermission('clients', 'create')) handleCreateClient();
   }, [initialFilter?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!pendingOpen) return;
@@ -115,7 +122,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
       /* والصيغةُ «تم…» لأنّ `messageTone` تقرأ بها النجاح — §٤ تنصّ على
          «تم + المصدر»، ورسالةٌ تبدأ بـ«حُذف» تُقرأ خطأً فتُعرض حمراء. */
       const noun = action === 'delete' ? 'حذف' : action === 'archive' ? 'أرشفة' : 'إرجاع';
-      setNotice(`تمّ ${noun} ${formatNumber(outcome.affected)} من ${formatNumber(outcome.requested)}`);
+      setNotice(`تم ${noun} ${isolate(formatNumber(outcome.affected))} من ${isolate(formatNumber(outcome.requested))}`);
       selection.clear();
       loadClients();
     } catch (error) {
@@ -163,7 +170,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving client:', error);
-        alert('حدث خطأ أثناء حفظ بيانات العميل');
+        showNotice('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة', 'error');
       }
     };
     
@@ -189,6 +196,7 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>

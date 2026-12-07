@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Briefcase, CircleCheck, TriangleAlert } from 'lucide-react';
+import { CircleCheck, TriangleAlert } from 'lucide-react';
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
 import { CaseImportPreview, CaseImportRow } from '../../types';
@@ -7,7 +7,7 @@ import { downloadText, parseCsv, toCsv } from '../../lib/csv';
 import { Button } from '@/registry/naf/ui/button';
 import { Input } from '@/registry/naf/ui/input';
 import { Alert } from '@/registry/naf/ui/alert';
-import { formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* أعمدةُ القالب: عنوانُها العربي، ومفتاحُها عند الخادم، ومثالُها. */
 const COLUMNS: { header: string; key: keyof CaseImportRow; sample: string; required?: boolean }[] = [
@@ -104,11 +104,8 @@ export default function CaseImport() {
   const flagged = (preview?.rows ?? []).filter((row) => row.status === 'rejected' || row.warnings.length);
 
   return (
-    <div className="rounded-2xl p-8 border bg-info-soft border-info/30 max-w-4xl mx-auto">
+    <div className="rounded-lg p-8 border bg-info-soft border-border max-w-4xl mx-auto">
       <div className="text-center mb-6">
-        <div className="w-16 h-16 bg-info rounded-full flex items-center justify-center mx-auto mb-4">
-          <Briefcase className="h-8 w-8 text-info-foreground" />
-        </div>
         <h4 className="text-xl font-bold mb-2 text-info-strong">استيراد القضايا</h4>
         <p className="text-muted-foreground">
           رقمُ القضية واسمُ العميل لازمان. والعميلُ يُطابَق بهويته ثم باسمه، وإن لم يوجد يُنشأ — وتُعرض
@@ -135,11 +132,11 @@ export default function CaseImport() {
                 المعاينة — لم يُكتب شيء: تُنشأ <bdi>{formatNumber(preview.summary.cases)}</bdi> قضية، ويُنشأ{' '}
                 <bdi>{formatNumber(preview.summary.clientsCreated)}</bdi> عميل، ويُربط{' '}
                 <bdi>{formatNumber(preview.summary.clientsLinked)}</bdi> بعميلٍ قائم
-                {preview.summary.rejected > 0 && <>، ويُرفض <bdi>{formatNumber(preview.summary.rejected)}</bdi> صفّ</>}.
+                {preview.summary.rejected > 0 && <>، ويُرفض {formatCount(preview.summary.rejected, COUNT_FORMS.row)}</>}.
               </span>
             </Alert>
             {flagged.length > 0 && (
-              <ul className="rounded border bg-card divide-y divide-border text-sm max-h-64 overflow-y-auto">
+              <ul className="rounded-lg border bg-card divide-y divide-border text-sm max-h-64 overflow-y-auto">
                 {flagged.map((row) => (
                   <li key={row.line} className="p-2">
                     <span className={row.status === 'rejected' ? 'text-destructive font-medium' : 'text-foreground'}>
@@ -162,7 +159,7 @@ export default function CaseImport() {
           <Alert variant={done.failed ? 'warning' : 'success'}>
             <CircleCheck aria-hidden="true" />
             <span>
-              استُوردت <bdi>{formatNumber(done.written ?? 0)}</bdi> قضية، وأُنشئ <bdi>{formatNumber(done.clientsCreated)}</bdi> عميل
+              استُورد {formatCount(done.written ?? 0, COUNT_FORMS.case)}، وأُنشئ {formatCount(done.clientsCreated, COUNT_FORMS.client)}
               {done.failed ? <>، وتعذّر <bdi>{formatNumber(done.failed)}</bdi></> : null}.
             </span>
           </Alert>

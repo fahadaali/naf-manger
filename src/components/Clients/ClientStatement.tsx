@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, ReceiptText } from 'lucide-react';
+import { FileOutput, ReceiptText } from 'lucide-react';
 import { Case, Client, ClientPayment, GeneralPayment } from '../../types';
 import { db } from '../../data/database';
 import { downloadXlsx } from '../../lib/xlsx';
@@ -120,7 +120,7 @@ export default function ClientStatement({ client, cases }: ClientStatementProps)
           كشف الحساب
         </h3>
         <Button type="button" variant="outline" size="sm" onClick={exportStatement}>
-          <Download aria-hidden="true" />
+          <FileOutput aria-hidden="true" />
           تصدير Excel
         </Button>
       </div>
@@ -143,7 +143,7 @@ export default function ClientStatement({ client, cases }: ClientStatementProps)
         </div>
       </div>
 
-      <ul className="divide-y divide-border rounded border bg-card">
+      <ul className="divide-y divide-border rounded-lg border bg-card">
         {rows.map(({ case_, proBono, retainer, total, collected, remaining }) => (
           <li key={case_.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
             <span className="font-medium text-foreground">

@@ -2,42 +2,38 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/brand/naf-mark.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>شركة ناف — نظام إدارة العملاء</title>
+    <!-- أيقونة التبويب العلامةُ على مربّع الخلفية لا الشفافة (docs/naf-pwa.md). -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ناف — إدارة العملاء</title>
 
     <!--
       استثناء منصوص عليه في القاعدة: الوسم يقبل لوناً حرفياً ولا متصفّح
       يحلّ ‎var()‎ بداخله. القيمتان مرآةٌ لـ‎--background‎ في الوضعين من
-      ‎naf-theme.css‎ — الفاتح ‎oklch(0.9383 0.0042 236.4993)‎ والداكن
-      ‎oklch(0.2598 0.0306 262.6666)‎ محوّلتين إلى sRGB.
+      ‎naf-theme.css‎ (v2.32.0) — الفاتح ‎oklch(0.9250 0.0040 250)‎ والداكن
+      ‎oklch(0.1750 0.0080 260)‎ محوّلتين إلى sRGB.
       أي تغيير في الثيم يُلزم تحديث هذين السطرين معاً.
     -->
-    <meta name="theme-color" content="#E8EBED" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1C2433" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#E4E6E9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1114" media="(prefers-color-scheme: dark)" />
+
+    <!-- تطبيق الشاشة الرئيسية — docs/naf-pwa.md. الأسماء من naf-terms.md §١٢،
+         والأيقونات تُولَّد بـ‎npm run icons‎ ولا تُصدَّر يدوياً. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- آيفون لا يقرأ أيقونات المانيفست — هذا الوسم وحده ما يقرؤه. -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="إدارة العملاء" />
 
     <!--
-      يُطبَّق المظهر قبل أوّل رسم. بدونه ترسم الصفحة فاتحةً ثم تنقلب
-      داكنةً بعد تركيب React — ومضةٌ بيضاء في وجه من اختار الداكن.
-
-      المنطق نسخةٌ مصغّرة من ‎naf-theme-toggle‎ ويقرأ مفتاح التخزين نفسه
-      (‎naf-theme‎)، فلا حالة ثانية. والغياب يعني «يتبع النظام» كما في
-      المكوّن حرفاً بحرف — لا افتراض محلّي هنا.
+      ‎APPEARANCE_BOOT_SCRIPT‎ من ‎naf-appearance-lib‎ في السجلّ — منسوخٌ حرفاً
+      بحرف من naf-ui v2.32.0، لأن منصة Vite لا تستورده في ‎index.html‎
+      (docs/naf-appearance.md). يطبّق آخر مظهرٍ في المتصفّح قبل أوّل رسم فلا
+      وميض، والحساب في المركز يغلبه بعد ذلك. كلما تغيّر في إصدارٍ جديد يُنسخ
+      ثانيةً في الالتزام نفسه الذي يرفع التثبيت.
     -->
-    <script>
-      (function () {
-        try {
-          var choice = window.localStorage.getItem('naf-theme');
-          var dark =
-            choice === 'dark' ||
-            (choice !== 'light' &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.classList.toggle('dark', dark);
-        } catch (e) {
-          /* التخزين غير متاح — يبقى الوضع الفاتح حتى يتولّى المكوّن */
-        }
-      })();
-    </script>
+    <script>try{var t=localStorage.getItem("naf-theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}try{var a=JSON.parse(localStorage.getItem("naf-appearance")||"null");if(a){var r=document.documentElement;if(a.glass)r.dataset.glass=a.glass;if(a.backdrop)r.dataset.backdrop=a.backdrop;if(a.motion===false)r.dataset.backdropMotion="off"}}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

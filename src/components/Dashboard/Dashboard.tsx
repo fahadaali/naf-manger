@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Award, Banknote, CalendarRange, FileText, Gavel, HandHeart, TrendingUp, UserPlus, Users, Wallet } from 'lucide-react';
+import { Award, Banknote, FileText, Gavel, HandHeart, Stamp, TrendingUp, UserPlus, Users, Wallet } from 'lucide-react';
 import { Money } from '@/registry/naf/currency/money';
 import { Card } from '@/registry/naf/ui/card';
 import StatsCard from './StatsCard';
@@ -12,7 +12,7 @@ import { Period, periodRange } from '../../lib/periods';
 
 const PERIOD_KEY = 'dashboard-period';
 import { useChartPalette } from '../../lib/chart-tokens';
-import { formatDate, formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatDate, formatNumber, formatPercent, isolate } from '@/registry/naf/lib/format';
 import { useSettingList } from '../../lib/use-settings';
 import { caseStatusLabel, clientTypeLabel, contractFrequencyLabel } from '../../lib/labels';
 
@@ -150,7 +150,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
           onClick={go('clients')}
         />
         <StatsCard
-          title={ranged ? 'محتملون جدد في الفترة' : 'العملاء المحتملين'}
+          title={ranged ? 'محتملون جدد في الفترة' : 'إجمالي العملاء المحتملين'}
           value={stats.totalProspects}
           icon={UserPlus}
           color="bg-chart-2"
@@ -187,18 +187,18 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
         <StatsCard
           title="نسبة كسب القضايا"
           value={<>
-            {`${formatNumber(stats.winRate)}%`}
+            {`${isolate(formatPercent(stats.winRate))}`}
             {stats.outcomes && (
               <span className="block text-xs font-normal text-muted-foreground">
                 {/* والتسويةُ والصلحُ كسبٌ للموكّل. */}
                 {stats.outcomes.decided > 0
-                  ? `${formatNumber(stats.outcomes.wins ?? stats.outcomes.won + stats.outcomes.settled)} كسب من ${formatNumber(stats.outcomes.decided)} محسومة`
-                    + (stats.outcomes.settled ? ` (منها ${formatNumber(stats.outcomes.settled)} تسوية)` : '')
-                    + (stats.outcomes.lost ? ` · ${formatNumber(stats.outcomes.lost)} خاسرة` : '')
+                  ? `${isolate(formatNumber(stats.outcomes.wins ?? stats.outcomes.won + stats.outcomes.settled))} كسب من ${isolate(formatNumber(stats.outcomes.decided))} محسومة`
+                    + (stats.outcomes.settled ? ` (منها ${isolate(formatNumber(stats.outcomes.settled))} تسوية)` : '')
+                    + (stats.outcomes.lost ? ` · ${isolate(formatNumber(stats.outcomes.lost))} خاسرة` : '')
                   : ranged ? 'لا قضايا حُسمت في الفترة' : 'لا قضايا محسومة بعد'}
                 {stats.outcomes.undecided > 0 && (
                   <span className="block text-warning-strong">
-                    {`${formatNumber(stats.outcomes.undecided)} منتهية بلا نتيجة — سجّلها`}
+                    {`${isolate(formatNumber(stats.outcomes.undecided))} منتهية بلا نتيجة — سجّلها`}
                   </span>
                 )}
               </span>
@@ -214,7 +214,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
         <StatsCard
           title={ranged ? 'قضايا تطوّعية في الفترة' : 'قضايا تطوّعية'}
           value={(stats.proBonoValue ?? 0) > 0
-            ? <>{formatNumber(stats.proBonoCases ?? 0)} <span className="text-base font-medium text-muted-foreground">· <Money value={stats.proBonoValue ?? 0} /></span></>
+            ? <><bdi>{formatNumber(stats.proBonoCases ?? 0)}</bdi> <span className="text-base font-medium text-muted-foreground">· <Money value={stats.proBonoValue ?? 0} /></span></>
             : stats.proBonoCases ?? 0}
           icon={HandHeart}
           color="bg-chart-1"
@@ -268,15 +268,15 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
           <StatsCard
             title={ranged ? 'العقود السنوية السارية (الآن)' : 'العقود السنوية السارية'}
             value={<>
-              {formatNumber(stats.contracts.active)}
+              <bdi>{formatNumber(stats.contracts.active)}</bdi>
               <span className="block text-xs font-normal text-muted-foreground">
                 {stats.contracts.expiring.length > 0
-                  ? <span className="text-warning-strong">{`${formatNumber(stats.contracts.expiring.length)} تنتهي خلال 60 يوماً`}</span>
-                  : 'لا عقود تنتهي خلال 60 يوماً'}
-                {stats.contracts.upcoming > 0 && ` · ${formatNumber(stats.contracts.upcoming)} لم تبدأ`}
+                  ? <span className="text-warning-strong">{`${isolate(formatNumber(stats.contracts.expiring.length))} تنتهي خلال ${formatCount(60, COUNT_FORMS.day)}`}</span>
+                  : `لا عقود تنتهي خلال ${formatCount(60, COUNT_FORMS.day)}`}
+                {stats.contracts.upcoming > 0 && ` · ${isolate(formatNumber(stats.contracts.upcoming))} لم تبدأ`}
               </span>
             </>}
-            icon={CalendarRange}
+            icon={Stamp}
             color="bg-chart-4"
           />
         )}
@@ -306,8 +306,8 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
           {(stats.contracts?.expiring ?? []).length > 0 && (
             <Card className="p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-                <CalendarRange className="h-5 w-5" aria-hidden="true" />
-                عقود سنوية تنتهي خلال 60 يوماً
+                <Stamp className="h-5 w-5" aria-hidden="true" />
+                عقود سنوية تنتهي خلال {formatCount(60, COUNT_FORMS.day)}
               </h3>
               <ul className="divide-y">
                 {(stats.contracts?.expiring ?? []).map((row) => (
@@ -315,7 +315,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
                     <button
                       type="button"
                       onClick={go('clients', { clientId: row.clientId })}
-                      className="flex w-full flex-wrap items-center justify-between gap-2 rounded-md p-2 text-start text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                      className="flex w-full flex-wrap items-center justify-between gap-2 rounded-md p-2 text-start text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <span className="font-medium text-foreground">{row.clientName || 'عميل'}</span>
                       <span className="text-muted-foreground">
@@ -325,8 +325,8 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
                         {' · '}
                         <span className={row.daysLeft < 0 ? 'text-destructive-strong font-medium' : row.daysLeft <= 30 ? 'text-warning-strong font-medium' : ''}>
                           {row.daysLeft < 0
-                            ? `انتهى منذ ${formatNumber(-row.daysLeft)} يوماً — بلا تجديد`
-                            : row.daysLeft === 0 ? 'ينتهي اليوم' : `بعد ${formatNumber(row.daysLeft)} يوماً`}
+                            ? `انتهى منذ ${formatCount(-row.daysLeft, COUNT_FORMS.day)} — بلا تجديد`
+                            : row.daysLeft === 0 ? 'ينتهي اليوم' : `بعد ${formatCount(row.daysLeft, COUNT_FORMS.day)}`}
                         </span>
                       </span>
                     </button>
@@ -350,13 +350,13 @@ export default function Dashboard({ onNavigate }: { onNavigate?: Navigate } = {}
                       <button
                         type="button"
                         onClick={go('cases', { lawyer: row.lawyerId ?? 'none' })}
-                        className="block w-full space-y-1 rounded-md p-1 text-start hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                        className="block w-full space-y-1 rounded-md p-1 text-start hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <span className="flex justify-between text-sm">
                           <span className={row.lawyerId ? 'text-foreground' : 'text-warning-strong font-medium'}>
                             {row.lawyerId ? row.name || 'محامٍ' : 'بلا محامٍ'}
                           </span>
-                          <bdi className="text-muted-foreground">{formatNumber(row.open)}</bdi>
+                          <bdi className="text-muted-foreground"><bdi>{formatNumber(row.open)}</bdi></bdi>
                         </span>
                         <span className="block h-2 rounded-full bg-muted overflow-hidden">
                           <span

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
    الملفّ نداءً للشاشة لا رسماً لأيقونة — تستدعي نفسَها بلا قرار توقّف،
    فتنمو شجرةُ التصيير حتى يعلق المتصفّح والجهاز معه.
    فالأيقونة تُستعار باسمٍ صريح، ويبقى الاسم الأصلي للشاشة وحدها. */
-import { Bell, Check, CircleCheck, ExternalLink, FileOutput, Globe, Import, Info, Landmark, Link2, Mail, Scale, Settings as SettingsIcon, ShieldCheck, TriangleAlert, Tv, User, Users } from 'lucide-react';
+import { Bell, Check, CircleCheck, CircleUser, ExternalLink, FileOutput, Gavel, Import, Info, Link2, Mail, Server, Settings as SettingsIcon, TriangleAlert, Tv, Users } from 'lucide-react';
 import UserManagement from './UserManagement';
 import SystemConfiguration from './SystemConfiguration';
 import DataExport from './DataExport';
@@ -22,6 +22,8 @@ import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { NotificationPrefs } from '../../types';
+import { Spinner } from '@/registry/naf/ui/spinner';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 const ROLE_LABEL: Record<string, string> = {
   admin: 'مسؤول النظام',
@@ -36,7 +38,7 @@ const EMAIL_NOTICES: { key: keyof NotificationPrefs; label: string; desc: string
   { key: 'newClients', label: 'العملاء الجدد', desc: 'إشعار عند إضافة عميل جديد' },
   { key: 'newCases', label: 'القضايا الجديدة', desc: 'إشعار عند إضافة قضية جديدة' },
   { key: 'caseUpdates', label: 'تحديث حالة القضايا', desc: 'إشعار عند تغيير حالة القضية' },
-  { key: 'newProspects', label: 'العملاء المحتملين', desc: 'إشعار عند إضافة عميل محتمل جديد' },
+  { key: 'newProspects', label: 'العملاء المحتملون', desc: 'إشعار عند إضافة عميل محتمل جديد' },
   { key: 'followUps', label: 'مواعيد المتابعة', desc: 'تذكير بمواعيد متابعة العملاء المحتملين' },
   { key: 'payments', label: 'المدفوعات', desc: 'إشعار عند استلام مدفوعات جديدة' }
 ];
@@ -74,11 +76,10 @@ export default function Settings() {
     {
       id: 'personal',
       name: 'الإعدادات الشخصية',
-      icon: User,
+      icon: CircleUser,
       color: 'blue',
       tabs: [
-        { id: 'profile', label: 'الملف الشخصي', icon: User, description: 'تحديث معلوماتك الشخصية والصورة', permission: null },
-        { id: 'security', label: 'الأمان', icon: ShieldCheck, description: 'تغيير كلمة المرور والمصادقة الثنائية', permission: null },
+        { id: 'profile', label: 'الملف الشخصي', icon: CircleUser, description: 'تحديث معلوماتك الشخصية والصورة', permission: null },
         { id: 'notifications', label: 'الإشعارات', icon: Bell, description: 'إدارة تفضيلات الإشعارات والتنبيهات', permission: null }
       ]
     },
@@ -88,7 +89,7 @@ export default function Settings() {
       icon: SettingsIcon,
       color: 'purple',
       tabs: [
-        { id: 'general', label: 'الإعدادات العامة', icon: Globe, description: 'اسم المكتب ووصفه وشعاره', permission: 'settings.update' },
+        { id: 'general', label: 'الإعدادات العامة', icon: SettingsIcon, description: 'اسم المكتب ووصفه وشعاره', permission: 'settings.update' },
         { id: 'system', label: 'تكوين النظام', icon: SettingsIcon, description: 'إدارة أنواع العملاء والقضايا والحالات', permission: 'settings.update' },
         { id: 'email', label: 'البريد الإلكتروني', icon: Mail, description: 'حالة ربط البريد (Resend) ورسالة تجريبية', permission: 'admin.only' }
       ]
@@ -100,11 +101,11 @@ export default function Settings() {
       color: 'green',
       tabs: [
         { id: 'users', label: 'إدارة المستخدمين', icon: Users, description: 'إضافة وتعديل المستخدمين والصلاحيات', permission: 'users.read' },
-        { id: 'lawyers', label: 'المحامون', icon: Scale, description: 'المحامون الذين تُسند إليهم القضايا — ولو بلا دخولٍ على المنصة', permission: 'settings.update' },
+        { id: 'lawyers', label: 'المحامون', icon: Gavel, description: 'المحامون الذين تُسند إليهم القضايا — ولو بلا دخولٍ على المنصة', permission: 'settings.update' },
         { id: 'export', label: 'تصدير البيانات', icon: FileOutput, description: 'تصدير بيانات العملاء والقضايا', permission: 'settings.read' },
         { id: 'import', label: 'استيراد البيانات', icon: Import, description: 'استيراد البيانات من ملفات Excel', permission: 'settings.update' },
         { id: 'basecamp', label: 'الربط ببيسكامب', icon: Link2, description: 'استيراد بيانات العملاء من بيسكامب ومزامنتها', permission: 'admin.only' },
-        { id: 'wafeq', label: 'الربط بوافق', icon: Landmark, description: 'قراءة مدفوعات الموكّلين من وافق وربطها بالقضايا', permission: 'admin.only' }
+        { id: 'wafeq', label: 'الربط بوافق', icon: Server, description: 'قراءة مدفوعات الموكّلين من وافق وربطها بالقضايا', permission: 'admin.only' }
       ]
     },
     {
@@ -146,10 +147,10 @@ export default function Settings() {
    */
   const getColorClasses = (color: string, variant: 'soft' | 'text' | 'border') => {
     const colors = {
-      blue: { soft: 'bg-primary-soft', text: 'text-primary', border: 'border-primary/30' },
-      purple: { soft: 'bg-info-soft', text: 'text-info', border: 'border-info/30' },
-      green: { soft: 'bg-success-soft', text: 'text-success', border: 'border-success/30' },
-      amber: { soft: 'bg-warning-soft', text: 'text-warning', border: 'border-warning/30' }
+      blue: { soft: 'bg-primary-soft', text: 'text-primary', border: 'border-border' },
+      purple: { soft: 'bg-info-soft', text: 'text-info', border: 'border-border' },
+      green: { soft: 'bg-success-soft', text: 'text-success', border: 'border-border' },
+      amber: { soft: 'bg-warning-soft', text: 'text-warning', border: 'border-border' }
     };
     return colors[color as keyof typeof colors]?.[variant] || colors.blue[variant];
   };
@@ -183,11 +184,11 @@ export default function Settings() {
   };
 
   const handleProfileSave = () =>
-    save({ avatarKey: avatarKey ?? null }, 'حدث خطأ أثناء حفظ التغييرات');
+    save({ avatarKey: avatarKey ?? null }, 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
 
   const handleNotificationsSave = () => {
     if (!prefs) return;
-    return save({ notificationPrefs: prefs }, 'حدث خطأ أثناء حفظ الإشعارات');
+    return save({ notificationPrefs: prefs }, 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
   };
 
   const togglePref = (key: keyof NotificationPrefs) =>
@@ -208,7 +209,7 @@ export default function Settings() {
         href={accountUrl}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-2 text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+        className="inline-flex items-center gap-2 text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring rounded-sm"
       >
         {children}
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -289,7 +290,7 @@ export default function Settings() {
                 <Button onClick={handleProfileSave} disabled={isSaving || avatarKey === user?.avatarKey} size="lg">
                   {isSaving ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-card"></div>
+                      <Spinner className="size-4 text-primary-foreground" />
                       جارٍ الحفظ
                     </>
                   ) : (
@@ -331,46 +332,8 @@ export default function Settings() {
       case 'lawyers':
         return <LawyersSettings />;
 
-      case 'security':
-        return (
-          <div className="space-y-8">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-foreground mb-2">إعدادات الأمان</h3>
-              <p className="text-muted-foreground">إدارة كلمة المرور والمصادقة الثنائية</p>
-            </div>
-            
-            {/* كانت هنا ثلاثةُ حقولِ كلمةِ مرور وزرٌّ ينتظر ثانيةً ثم يقول
-                «تم تغيير كلمة المرور» بلا نداءٍ لأي مسار، وزرُّ «تفعيل»
-                للمصادقة الثنائية بلا مُعالِج أصلاً.
-
-                والاثنان يخصّان الهوية، والهويةُ في المركز `naf-id` لا في هذه
-                المنصة: لا كلمةَ مرورٍ في مخطَّطها ولا مسارَ لها، و`naf-auth`
-                لا تُصدِّر لهما شيئاً. فلا سبيل لربطهما من هنا، والشاشة تقود
-                إلى موضعهما. */}
-            <div className="max-w-2xl mx-auto space-y-6">
-              <div className="bg-muted rounded-2xl p-8 border border-border space-y-4">
-                <h4 className="text-lg font-bold text-foreground flex items-center gap-3">
-                  <ShieldCheck className="h-6 w-6 text-primary" />
-                  كلمة المرور والمصادقة الثنائية
-                </h4>
-                <p className="text-muted-foreground">
-                  دخولك إلى ناف مركزيّ: كلمةُ مرورك والمصادقةُ الثنائية تخصّان حسابك في
-                  المركز، لا هذه المنصة وحدها. وتغييرُهما هناك يسري على منصات ناف جميعاً.
-                </p>
-                <CenterLink>إدارة الأمان في المركز</CenterLink>
-              </div>
-
-              <div className="bg-info-soft rounded-2xl p-8 border border-info/30">
-                <h4 className="text-lg font-bold text-foreground mb-2">جلستك في هذه المنصة</h4>
-                <p className="text-muted-foreground">
-                  تُغلَق بالخروج من الشريط الجانبي. وإن خرجتَ من المركز أُنهيت جلساتُك في
-                  منصات ناف كلِّها.
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-      
+      /* لا تبويبَ «الأمان»: كلمة المرور والمصادقة الثنائية في حساب المركز
+         `naf-id` وحده (naf-terms، v2.35.0). وكانت هنا شاشةٌ تقود إليه. */
       case 'notifications':
         return (
           <div className="space-y-8">
@@ -395,7 +358,7 @@ export default function Settings() {
                 { title: 'إشعارات البريد الإلكتروني', Icon: Mail, tone: 'text-primary', items: EMAIL_NOTICES },
                 { title: 'إشعارات النظام', Icon: SettingsIcon, tone: 'text-info', items: SYSTEM_NOTICES }
               ] as const).map(({ title, Icon, tone, items }) => (
-                <div key={title} className="bg-card rounded-2xl p-8 border border-border shadow-sm">
+                <div key={title} className="bg-card rounded-lg p-8 border border-border shadow-sm">
                   <h4 className="text-lg font-bold text-foreground mb-6 flex items-center gap-3">
                     <Icon className={`h-6 w-6 ${tone}`} />
                     {title}
@@ -404,18 +367,16 @@ export default function Settings() {
                     {items.map((item) => (
                       <label
                         key={item.key}
-                        className="flex items-center justify-between gap-4 p-4 bg-muted rounded-xl cursor-pointer"
+                        className="flex items-center justify-between gap-4 p-4 bg-muted rounded-md cursor-pointer"
                       >
                         <span>
                           <span className="block text-sm font-semibold text-foreground">{item.label}</span>
                           <span className="block text-xs text-muted-foreground">{item.desc}</span>
                         </span>
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={prefs?.[item.key] ?? false}
                           onChange={() => togglePref(item.key)}
                           disabled={!prefs}
-                          className="w-5 h-5 flex-none rounded border-border text-primary focus-visible:ring-ring"
                         />
                       </label>
                     ))}
@@ -461,7 +422,7 @@ export default function Settings() {
       <div className="bg-card border-b border-border sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 bg-primary rounded-md flex items-center justify-center">
               <SettingsIcon className="h-6 w-6 text-primary-foreground" />
             </div>
             <div>
@@ -490,7 +451,7 @@ export default function Settings() {
               نفسِه لا سطرٌ هنا. */}
           <nav
             aria-label="أقسام الإعدادات"
-            className="w-full lg:w-72 lg:flex-none bg-card rounded-2xl border border-border shadow-sm p-3 space-y-5"
+            className="w-full lg:w-72 lg:flex-none bg-card rounded-lg border border-border shadow-sm p-3 space-y-5"
           >
             {visibleCategories.map((category) => (
               <div key={category.id} className="space-y-2">
@@ -503,7 +464,7 @@ export default function Settings() {
                     الأربعةَ عشرَ للخيار)، والخطُّ تحته يفصله عمّا يليه،
                     والأيقونةُ بلا مربّعٍ يملؤه لونٌ — فلا يبقى فيه ما يشبه
                     الاختيار. */}
-                <div className="flex items-center gap-2 px-1 pb-1.5 border-b border-border">
+                <div className="flex items-center gap-2 px-1 pb-2 border-b border-border">
                   <category.icon
                     className={`h-3.5 w-3.5 flex-none ${getColorClasses(category.color, 'text')}`}
                     aria-hidden="true"
@@ -515,7 +476,7 @@ export default function Settings() {
 
                 {/* عمودٌ على الشاشة الواسعة، وشبكةٌ على الضيّقة — فلا يطول
                     العمودُ على الجوّال حتى يُدفَع المحتوى خارج الشاشة. */}
-                <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
                   {category.tabs.map((tab) => {
                     const current = activeTab === tab.id;
                     return (
@@ -527,7 +488,7 @@ export default function Settings() {
                           /* `min-h-11` أي ٤٤ بكسل — أدنى ما يُلمس بإصبع.
                              وبالحشو وحدَه كان الصفُّ ٤١، وفرقُ ثلاثة بكسلات
                              يُخطئه الإبهام على شاشةٍ تهتزّ في يد. */
-                          className={`w-full min-h-11 flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-start text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                          className={`w-full min-h-11 flex items-center gap-3 rounded-md border px-3 py-3 text-start text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             current
                               ? `${getColorClasses(category.color, 'soft')} ${getColorClasses(
                                   category.color,
@@ -542,7 +503,7 @@ export default function Settings() {
                             }`}
                             aria-hidden="true"
                           />
-                          <span className="min-w-0 leading-snug">{tab.label}</span>
+                          <span className="min-w-0">{tab.label}</span>
                         </button>
                       </li>
                     );
@@ -553,7 +514,7 @@ export default function Settings() {
           </nav>
 
           {/* `min-w-0` كما في `App.tsx`: لوحةٌ فيها جدولٌ عريض لا تدفع العمود. */}
-          <div className="flex-1 min-w-0 bg-card rounded-2xl border border-border shadow-sm p-4 sm:p-6 lg:p-8">
+          <div className="flex-1 min-w-0 bg-card rounded-lg border border-border shadow-sm p-4 sm:p-6 lg:p-8">
             {renderTabContent()}
           </div>
         </div>

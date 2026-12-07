@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Image, User } from 'lucide-react';
 import { Input } from '@/registry/naf/ui/input';
 import { pictureUrl, uploadFile } from '../../data/api';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* الحدّان مرآةُ `AVATAR` في `worker/lib/files.js` — والخادم هو الحاكم.
    وSVG مستثنًى هناك قصداً: يحمل نصّاً يُنفَّذ حين يُفتح على أصلنا. */
@@ -124,8 +125,8 @@ export default function ProfilePictureUpload({
 
         {/* Loading indicator */}
         {isUploading && (
-          <div className="absolute inset-0 bg-card/75 rounded-full flex items-center justify-center">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+          <div className="absolute inset-0 bg-overlay rounded-full flex items-center justify-center">
+            <Spinner className="size-6 text-primary" />
           </div>
         )}
       </div>
@@ -148,7 +149,7 @@ export default function ProfilePictureUpload({
           type="button"
           onClick={handleClick}
           disabled={isUploading}
-          className="text-xs px-3 py-1 bg-primary text-primary-foreground rounded hover:bg-primary/90 disabled:bg-muted transition-colors"
+          className="text-xs px-3 py-1 bg-primary text-primary-foreground rounded-sm hover:bg-primary/90 disabled:bg-muted transition-colors"
         >
           {currentPicture ? 'تغيير الصورة' : 'إضافة صورة'}
         </button>
@@ -158,7 +159,7 @@ export default function ProfilePictureUpload({
             type="button"
             onClick={handleRemovePicture}
             disabled={isUploading}
-            className="text-xs px-3 py-1 bg-destructive text-destructive-foreground rounded hover:bg-destructive/90 disabled:bg-muted transition-colors"
+            className="text-xs px-3 py-1 bg-destructive text-destructive-foreground rounded-sm hover:bg-destructive/90 disabled:bg-muted transition-colors"
           >
             حذف الصورة
           </button>

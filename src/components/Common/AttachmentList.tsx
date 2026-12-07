@@ -5,7 +5,7 @@ import { Attachment } from '../../types';
 import { fileUrl, uploadFile } from '../../data/api';
 import { Button } from '@/registry/naf/ui/button';
 import { Alert } from '@/registry/naf/ui/alert';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* ═══ المرفقات ═══
  *
@@ -32,9 +32,9 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 /** حجمٌ يقرؤه إنسان. والأرقام غربية كما في `naf-format`. */
 function humanSize(bytes: number): string {
-  if (bytes < 1024) return `${formatNumber(bytes)} بايت`;
-  if (bytes < 1024 * 1024) return `${formatNumber(Math.round(bytes / 1024))} كيلوبايت`;
-  return `${formatNumber(Math.round((bytes / (1024 * 1024)) * 10) / 10)} ميجابايت`;
+  if (bytes < 1024) return `${isolate(formatNumber(bytes))} بايت`;
+  if (bytes < 1024 * 1024) return `${isolate(formatNumber(Math.round(bytes / 1024)))} كيلوبايت`;
+  return `${isolate(formatNumber(Math.round((bytes / (1024 * 1024)) * 10) / 10))} ميجابايت`;
 }
 
 interface AttachmentListProps {
@@ -120,7 +120,7 @@ export default function AttachmentList({ value, onChange, readOnly = false }: At
                   target="_blank"
                   rel="noreferrer"
                   title="فتح المرفق"
-                  className="p-2 rounded-sm text-primary hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="p-2 rounded-sm text-primary hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                 </a>

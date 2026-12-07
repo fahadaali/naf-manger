@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pencil, Plus, Scale, Trash2, TriangleAlert } from 'lucide-react';
+import { Gavel, Pencil, Plus, Trash2, TriangleAlert } from 'lucide-react';
 
 import { db } from '../../data/database';
 import { ApiError } from '../../data/api';
@@ -10,7 +10,8 @@ import { Alert } from '@/registry/naf/ui/alert';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Input } from '@/registry/naf/ui/input';
 import { Select } from '@/registry/naf/ui/select';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount } from '@/registry/naf/lib/format';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* ═══ المحامون ═══
  *
@@ -81,7 +82,7 @@ export default function LawyersSettings() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <Scale className="h-5 w-5" aria-hidden="true" />
+            <Gavel className="h-5 w-5" aria-hidden="true" />
             المحامون
           </h3>
           <p className="text-sm text-muted-foreground max-w-2xl">
@@ -135,8 +136,7 @@ export default function LawyersSettings() {
               </Select>
             </label>
             <label className="flex items-center gap-2 text-sm self-end">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={draft.isActive !== false}
                 onChange={(event) => setDraft({ ...draft, isActive: event.target.checked })}
               />
@@ -153,7 +153,7 @@ export default function LawyersSettings() {
       {lawyers.length === 0 ? (
         <p className="text-sm text-muted-foreground">لا محامين بعد.</p>
       ) : (
-        <ul className="divide-y divide-border rounded border bg-card">
+        <ul className="divide-y divide-border rounded-lg border bg-card">
           {lawyers.map((lawyer) => (
             <li key={lawyer.id} className={`flex flex-wrap items-center justify-between gap-3 p-3 ${lawyer.isActive ? '' : 'opacity-60'}`}>
               <div className="min-w-0">
@@ -162,7 +162,7 @@ export default function LawyersSettings() {
                   {lawyer.title && <span className="text-sm text-muted-foreground"> · {lawyer.title}</span>}
                 </p>
                 <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-2">
-                  <span>{formatNumber(lawyer.openCases)} قضيةً جارية</span>
+                  <span>{formatCount(lawyer.openCases, COUNT_FORMS.case)} جارية</span>
                   {lawyer.memberId
                     ? <Badge variant="outline">له حساب: {members.find((member) => member.id === lawyer.memberId)?.name ?? '—'}</Badge>
                     : <Badge variant="outline">بلا حساب</Badge>}

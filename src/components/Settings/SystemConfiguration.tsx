@@ -16,6 +16,7 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
+import { Spinner } from '@/registry/naf/ui/spinner';
 
 /* الشاشة تحرّر قوائمَ النصوص من الإعدادات وحدها — لا اسمَ الشركة ولا
    إعداداتِ البريد. والمفاتيح تُستخرج بالنوع لا بالنصّ، فما ليس قائمةَ نصوصٍ
@@ -135,7 +136,7 @@ export default function SystemConfiguration() {
       }, 3000);
     } catch (error) {
       console.error('Error saving settings:', error);
-      setSaveMessage('حدث خطأ أثناء حفظ الإعدادات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
     } finally {
       setIsSaving(false);
     }
@@ -173,7 +174,7 @@ export default function SystemConfiguration() {
             
             <div className="space-y-2">
               {items.map((item, index) => (
-                <div key={index} className="flex justify-between items-center bg-card rounded p-3">
+                <div key={index} className="flex justify-between items-center bg-card rounded-md p-3">
                   <span className="text-sm text-foreground">{getItemLabel(category, item)}</span>
                   <Button onClick={() => removeItem(category, index)} className="text-destructive hover:text-destructive-strong" title="حذف" variant="ghost" size="icon-sm">
                     <Trash2 className="h-4 w-4" />
@@ -182,7 +183,7 @@ export default function SystemConfiguration() {
               ))}
               
               {editingCategory === category && (
-                <div className="bg-card rounded p-3 border-2 border-primary/30">
+                <div className="bg-card rounded-md p-3 border-2 border-border">
                   <div className="flex gap-2">
                     <Input
                       type="text"
@@ -218,7 +219,7 @@ export default function SystemConfiguration() {
         <Button onClick={handleSaveSettings} disabled={isSaving}>
           {isSaving ? (
             <>
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-card"></div>
+              <Spinner className="size-4 text-primary-foreground" />
               جارٍ الحفظ
             </>
           ) : (

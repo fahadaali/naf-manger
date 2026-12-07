@@ -79,11 +79,16 @@ group('المجدول');
 db.prepare(
   `INSERT INTO prospects (id, full_name, follow_up_date, created_at, updated_at) VALUES ('p1', 'محتملٌ اليوم', '2026-11-03', ?, ?)`,
 ).run(now, now);
+/* «القديم» قديمٌ بالنسبة إلى ساعة التشغيل المجدول لا إلى ساعة الجهاز: كان
+   يُكتب قبل `Date.now()` بمئة يوم والتشغيلُ بتاريخٍ ثابت، فلمّا تجاوز اليومُ
+   الحقيقي ذلك التاريخ بأكثر من عشرة أيام صار «القديم» أحدثَ من حدّ الحذف
+   وسقط الاختبار — والشيفرة سليمة. */
+const RUN_AT = new Date('2026-11-03T05:15:00Z');
 db.prepare(
   `INSERT INTO notifications (id, user_id, kind, title, created_at) VALUES ('old', 'lawyer', 'x', 'قديم', ?)`,
-).run(now - 100 * 86400);
+).run(Math.floor(RUN_AT.getTime() / 1000) - 100 * 86400);
 
-await scheduledNotifications(env, new Date('2026-11-03T05:15:00Z'));
+await scheduledNotifications(env, RUN_AT);
 const follow = db.prepare(`SELECT * FROM notifications WHERE kind = 'followUps' AND user_id = 'staff'`).get();
 check('متابعاتُ اليوم تبلغ الجرس بلا بريد', follow?.body.includes('محتملٌ اليوم') && follow.link === 'prospects', follow);
 check('والقديمُ يُحذف', !db.prepare(`SELECT 1 FROM notifications WHERE id = 'old'`).get());

@@ -19,6 +19,7 @@
 import { normalizeArabic } from '../discover.js';
 import { CLOSED_CODES, coerceTarget, htmlToText, readLabelledLines } from '../parse.js';
 import { normalizeIdNumber, normalizePhone, toLatinDigits } from '../numbers.js';
+import { formatSar } from '../../../../src/registry/naf/lib/format.ts';
 
 /** حقولُ الوصف بترتيبها، ووجهُها العربي. والاسمُ عنوانُ البطاقة لا سطرٌ فيها. */
 export const CARD_FIELDS = [
@@ -76,11 +77,12 @@ const escapeHtml = (text) => String(text)
 
 /* ═══ القيم ═══ */
 
-/** هللاتٌ ← «١٥٠٠٠» بالريال، وكسرُه إن وُجد. */
+/** هللاتٌ ← «15,000.00 ر.س» من `formatSar`: البطاقة سطحُ رسائل خارجي، فالمبلغ
+ *  بالاختصار لا بالرمز (CLAUDE.md §٨)، و`riyalsToHalalas` تقرؤه عائداً. */
 function halalasToRiyals(value) {
   const n = Number(value);
   if (!Number.isFinite(n) || n <= 0) return '';
-  return n % 100 === 0 ? String(n / 100) : (n / 100).toFixed(2);
+  return formatSar(n / 100);
 }
 
 /** «١٥٬٠٠٠ ريال» ← هللات، أو `null`. */

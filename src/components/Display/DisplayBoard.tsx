@@ -4,7 +4,7 @@ import { Doughnut, Bar } from 'react-chartjs-2';
 
 import { DashboardStats } from '../../types';
 import { useChartPalette } from '../../lib/chart-tokens';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, formatPercent, isolate } from '@/registry/naf/lib/format';
 import { NafLogo } from '@/registry/naf/brand/naf-logo';
 import { caseStatusLabel, clientTypeLabel } from '../../lib/labels';
 
@@ -66,11 +66,11 @@ export default function DisplayBoard({ token }: { token: string }) {
 
   const tiles = [
     { label: 'العملاء', value: stats.totalClients, tone: 'text-chart-1' },
-    { label: 'العملاء المحتملين', value: stats.totalProspects, tone: 'text-chart-2' },
+    { label: 'إجمالي العملاء المحتملين', value: stats.totalProspects, tone: 'text-chart-2' },
     { label: 'القضايا', value: stats.totalCases, tone: 'text-chart-3' },
     { label: 'القضايا المنظورة', value: stats.pendingCases, tone: 'text-chart-4' },
-    { label: 'نسبة كسب القضايا', value: `${formatNumber(stats.winRate)}%`, tone: 'text-chart-5' },
-    { label: 'معدّل التحويل', value: `${formatNumber(stats.conversionRate)}%`, tone: 'text-primary' }
+    { label: 'نسبة كسب القضايا', value: `${isolate(formatPercent(stats.winRate))}`, tone: 'text-chart-5' },
+    { label: 'معدّل التحويل', value: `${isolate(formatPercent(stats.conversionRate))}`, tone: 'text-primary' }
   ];
 
   /* والفئاتُ من الأرقام نفسها لا مكتوبةً هنا: هذه الشاشة عامّةٌ بلا جلسة،
@@ -126,8 +126,8 @@ export default function DisplayBoard({ token }: { token: string }) {
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
         {tiles.map((tile) => (
-          <div key={tile.label} className="bg-card border border-border rounded-2xl p-8 text-center">
-            <p className={`text-6xl font-bold ${tile.tone}`}>
+          <div key={tile.label} className="bg-card border border-border rounded-lg p-8 text-center">
+            <p className={`text-5xl font-bold ${tile.tone}`}>
               <bdi>{typeof tile.value === 'number' ? formatNumber(tile.value) : tile.value}</bdi>
             </p>
             <p className="text-xl text-muted-foreground mt-3">{tile.label}</p>
@@ -136,13 +136,13 @@ export default function DisplayBoard({ token }: { token: string }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1 min-h-80">
-        <div className="bg-card border border-border rounded-2xl p-6 flex flex-col">
+        <div className="bg-card border border-border rounded-lg p-6 flex flex-col">
           <h2 className="text-xl font-semibold text-foreground mb-4">توزيع العملاء</h2>
           <div className="flex-1 min-h-64">
             <Doughnut data={clientTypeData} options={chartOptions} />
           </div>
         </div>
-        <div className="bg-card border border-border rounded-2xl p-6 flex flex-col">
+        <div className="bg-card border border-border rounded-lg p-6 flex flex-col">
           <h2 className="text-xl font-semibold text-foreground mb-4">حالة القضايا</h2>
           <div className="flex-1 min-h-64">
             <Bar data={caseStatusData} options={chartOptions} />

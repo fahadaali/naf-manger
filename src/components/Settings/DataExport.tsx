@@ -9,6 +9,8 @@ import { downloadText, toCsv } from '../../lib/csv';
 import { Sheet, downloadXlsx } from '../../lib/xlsx';
 import { useSettings } from '../../lib/use-settings';
 import { ContactNumber } from '../../types';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
+import { Radio, RadioGroup } from '@/registry/naf/ui/radio-group';
 
 /** يحمي النصّ داخل HTML نافذة الطباعة — بياناتُ العملاء نصٌّ لا وسوم. */
 const escapeHtml = (value: unknown): string =>
@@ -270,7 +272,7 @@ export default function DataExport() {
 
   const SHEET_TITLE: Record<string, string> = {
     clients: 'العملاء',
-    prospects: 'العملاء المحتملين',
+    prospects: 'العملاء المحتملون',
     cases: 'القضايا',
     users: 'المستخدمين',
     marketers: 'المسوّقين',
@@ -342,17 +344,24 @@ export default function DataExport() {
     }
 
     /* نافذةٌ مستقلّة بأنماطها: أنماطُ المنصة مبنيّةٌ للشاشة، وجدولٌ عريض
-       يُقصّ في الورقة. وهذه أنماطُ طباعةٍ وحدها. */
+       يُقصّ في الورقة. وهذه أنماطُ طباعةٍ وحدها.
+
+       استثناء الطباعة في CLAUDE.md §1: المستند في نافذته لا يقرأ ‎var(--…)‎
+       ويبقى فاتحاً في كل وضع، فالقيم مكتوبة هنا وحدها ولا تتسرّب إلى الواجهة.
+       وهي مرآة القيم الفاتحة في naf-theme.css (v2.32.0) محوّلةً إلى sRGB:
+       النصّ ‎--foreground‎ ‎#1B1E24‎، والثانوي ‎--muted-foreground‎ ‎#5F636A‎،
+       والحدود ‎--border‎ ‎#D2D4D7‎، ورأس الجدول ‎--primary‎ ‎#222F3F‎ بنصّ
+       ‎--primary-foreground‎ ‎#FFFFFF‎. تتغيّر معها إن تغيّرت. */
     win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>تقرير بيانات ${escapeHtml(settingsName)}</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 24px; color: #111; }
+  body { font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif; margin: 24px; color: #1B1E24; }
   h1 { font-size: 20px; margin: 0 0 4px; }
-  .meta { color: #555; font-size: 12px; margin-bottom: 24px; }
+  .meta { color: #5F636A; font-size: 12px; margin-bottom: 24px; }
   h2 { font-size: 15px; margin: 24px 0 8px; page-break-after: avoid; }
   table { width: 100%; border-collapse: collapse; font-size: 11px; }
-  th, td { border: 1px solid #bbb; padding: 5px 7px; text-align: start; }
-  thead th { background: #eee; }
+  th, td { border: 1px solid #D2D4D7; padding: 5px 7px; text-align: start; }
+  thead th { background: #222F3F; color: #FFFFFF; }
   tr { page-break-inside: avoid; }
   @page { size: A4 landscape; margin: 12mm; }
 </style></head><body>
@@ -394,7 +403,7 @@ ${tables}
       }
     } catch (error) {
       console.error('Export error:', error);
-      setExportMessage('حدث خطأ أثناء تصدير البيانات');
+      setExportMessage('تعذّر التصدير. أعد المحاولة.');
     } finally {
       setIsExporting(false);
     }
@@ -421,11 +430,9 @@ ${tables}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Object.entries(selectedData).map(([key, selected]) => (
             <label key={key} className="flex items-center gap-3 p-3 bg-card rounded-lg cursor-pointer hover:bg-muted">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={selected}
                 onChange={() => handleDataToggle(key)}
-                className="rounded border-border text-primary focus-visible:ring-ring"
               />
               <div>
                 <span className="font-medium text-foreground">
@@ -452,53 +459,45 @@ ${tables}
 
       {/* Format Selection */}
       <div className="bg-muted rounded-lg p-6">
-        <h4 className="font-medium text-foreground mb-4">تنسيق الملف</h4>
-        <div className="flex flex-wrap gap-4">
+        <h4 id="export-format" className="font-medium text-foreground mb-4">تنسيق الملف</h4>
+        <RadioGroup aria-labelledby="export-format" className="flex flex-wrap gap-4">
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="json"
               checked={selectedFormat === 'json'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">JSON (.json) - نسخة احتياطية كاملة</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="xlsx"
               checked={selectedFormat === 'xlsx'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">Excel (.xlsx) — دفتر بأوراق</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="csv"
               checked={selectedFormat === 'csv'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">CSV (.csv) — ملفّ لكل جدول</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="radio"
+            <Radio
               name="format"
               value="print"
               checked={selectedFormat === 'print'}
               onChange={(e) => setSelectedFormat(e.target.value)}
-              className="text-primary focus-visible:ring-ring"
             />
             <span className="text-foreground">طباعة — ومنها «حفظ كـPDF»</span>
           </label>
-        </div>
+        </RadioGroup>
       </div>
 
       {/* Field Selection */}
@@ -512,11 +511,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.clients).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('clients', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -536,11 +533,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.prospects).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('prospects', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -560,11 +555,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.cases).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('cases', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -584,11 +577,9 @@ ${tables}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(selectedFields.marketers).map(([field, selected]) => (
                   <label key={field} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={selected}
                       onChange={() => handleFieldToggle('marketers', field)}
-                      className="rounded border-border text-primary focus-visible:ring-ring"
                     />
                     <span className="text-sm text-foreground">
                       {field === 'basicInfo' ? 'المعلومات الأساسية' :
@@ -638,7 +629,7 @@ ${tables}
       </div>
 
       {/* Migration Notice */}
-      <div className="bg-warning-soft border border-warning/30 rounded-lg p-4">
+      <div className="bg-warning-soft border border-border rounded-lg p-4">
         <h4 className="font-medium text-warning-strong mb-2">ملاحظة مهمة حول قاعدة البيانات:</h4>
         <ul className="list-disc ps-5 text-sm text-warning-strong space-y-2">
           <li>بيانات المنصة كلُّها في قاعدة D1 المركزية — مشتركة بين جميع المستخدمين</li>

@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { CircleCheck, CircleHelp, CircleSlash, Gavel, ShieldCheck, TriangleAlert, UserCheck, UserCog, UserX } from 'lucide-react';
+import { CircleCheck, CircleQuestionMark, CircleSlash, Gavel, Info, ShieldCheck, TriangleAlert, UserCheck, UserCog, UserX } from 'lucide-react';
 import { User, UserPermissions } from '../../types';
 import { db } from '../../data/database';
 import { useAuth } from '../../contexts/AuthContext';
 import { roleLabel } from '../../lib/labels';
-import { formatDate } from '@/registry/naf/lib/format';
+import { formatDate, formatRelativeTime } from '@/registry/naf/lib/format';
 import { Dialog, DialogContent, DialogTitle } from '@/registry/naf/ui/dialog';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
@@ -13,13 +13,15 @@ import { messageTone } from '../../lib/status-message';
 import { Alert } from '@/registry/naf/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/naf/ui/table';
 import { Card } from '@/registry/naf/ui/card';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import { Checkbox } from '@/registry/naf/ui/checkbox';
 
 /* الموردُ والفعلُ بأسمائهما — مرآةُ `NONE` في `worker/lib/roles.js`. وكان
    `marketers` ساقطاً من القائمة، فيظهر مفتاحُه الإنجليزي في شاشةٍ عربيةٍ
    كلِّها. */
 const RESOURCE_LABEL: Record<string, string> = {
   clients: 'العملاء',
-  prospects: 'العملاء المحتملين',
+  prospects: 'العملاء المحتملون',
   cases: 'القضايا',
   marketers: 'المسوّقين',
   analytics: 'التحليلات',
@@ -72,24 +74,11 @@ export default function UserManagement() {
 
   const roleOf = (role: string) =>
     ROLE[role as keyof typeof ROLE] ??
-    { variant: 'default' as const, Icon: CircleHelp };
+    { variant: 'default' as const, Icon: CircleQuestionMark };
 
-  const formatLastLogin = (date?: Date) => {
-    if (!date) return 'لم يدخل بعد';
-    
-    const now = new Date();
-    const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
-    
-    if (diffInMinutes < 60) {
-      return `منذ ${diffInMinutes} دقيقة`;
-    } else if (diffInMinutes < 1440) {
-      const hours = Math.floor(diffInMinutes / 60);
-      return `منذ ${hours} ساعة`;
-    } else {
-      const days = Math.floor(diffInMinutes / 1440);
-      return `منذ ${days} يوم`;
-    }
-  };
+  /* آخر دخول بالوقت النسبي من `formatRelativeTime` (CLAUDE.md §8). */
+  const formatLastLogin = (date?: Date) =>
+    date ? formatRelativeTime(date) : 'لم يدخل بعد';
 
   /* ═══ العضوية تبدأ من المركز لا من هنا ═══
    *
@@ -120,7 +109,7 @@ export default function UserManagement() {
       setTimeout(() => setSaveMessage(''), 3000);
     } catch (error) {
       console.error('Error updating permissions:', error);
-      setSaveMessage('حدث خطأ أثناء تحديث الصلاحيات');
+      setSaveMessage('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة');
     } finally {
       setIsSaving(false);
     }
@@ -138,9 +127,11 @@ export default function UserManagement() {
    * على صلاحيات «إداري» المحفوظة، فيُقرأ الدورُ شيئاً والصلاحيةُ غيرَه. */
   const handleChangeRole = async (user: User, role: string) => {
     if (role === user.role) return;
-    if (!window.confirm(
-      `تغيير دور «${user.name}» إلى «${roleLabel(role)}»؟ تعود صلاحياتُه إلى افتراض الدور الجديد.`
-    )) return;
+    if (!(await confirmDialog({
+      title: 'تغيير الدور',
+      description: `يصير «${user.name}» «${roleLabel(role)}»، وتعود صلاحياتُه إلى افتراض الدور الجديد.`,
+      confirmLabel: 'تغيير',
+    }))) return;
 
     setIsSaving(true);
     setSaveMessage('');
@@ -153,7 +144,7 @@ export default function UserManagement() {
       console.error('Error changing role:', error);
       const code = (error as { code?: string })?.code;
       setSaveMessage(
-        code === 'cannot_change_self' ? 'لا تغيّر دورك بنفسك' : 'حدث خطأ أثناء تغيير الدور'
+        code === 'cannot_change_self' ? 'لا تغيّر دورك بنفسك' : 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة'
       );
     } finally {
       setIsSaving(false);
@@ -172,23 +163,28 @@ export default function UserManagement() {
    * في الطلب التالي. فالاسمُ يُصحَّح والحالةُ تُعرض ويُفتح الطريقُ عودةً. */
   const handleToggleActive = async (user: User) => {
     const next = !(user.isActive ?? true);
-    const question = next
-      ? `إعادة تفعيل وصول «${user.name}»؟`
-      : `إيقاف وصول «${user.name}»؟ يسري في طلبه التالي، وبياناتُه وسجلُّه يبقيان.`;
-    if (!window.confirm(question)) return;
+    const confirmed = next
+      ? await confirmDialog({ title: 'تفعيل المستخدم', description: `يعود وصول «${user.name}» إلى المنصة.`, confirmLabel: 'تفعيل' })
+      : await confirmDialog({
+          title: 'تعطيل المستخدم',
+          description: `يسري تعطيل «${user.name}» في طلبه التالي، وبياناتُه وسجلُّه يبقيان.`,
+          confirmLabel: 'تعطيل',
+          destructive: true,
+        });
+    if (!confirmed) return;
 
     setIsSaving(true);
     setSaveMessage('');
     try {
       await db.setUserActive(user.id, next);
       await loadUsers();
-      setSaveMessage(next ? 'تم تفعيل الوصول' : 'تم إيقاف الوصول');
+      setSaveMessage(next ? 'تم تفعيل المستخدم' : 'تم تعطيل المستخدم');
       setTimeout(() => setSaveMessage(''), 3000);
     } catch (error) {
       console.error('Error toggling access:', error);
       const code = (error as { code?: string })?.code;
       setSaveMessage(
-        code === 'cannot_change_self' ? 'لا توقف وصولك بنفسك' : 'حدث خطأ أثناء تغيير الوصول'
+        code === 'cannot_change_self' ? 'لا توقف وصولك بنفسك' : 'تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة'
       );
     } finally {
       setIsSaving(false);
@@ -202,7 +198,7 @@ export default function UserManagement() {
       {/* كان هنا زرُّ «إضافة مستخدم جديد» ونموذجُه — ومسارُه ينتهي دائماً
           بخطأ. والعضوية تبدأ من المركز، وهذه الشاشة ترقّي وتوقف. */}
       <Alert variant="info">
-        <CircleHelp aria-hidden="true" />
+        <Info aria-hidden="true" />
         <span>
           يُضاف العضو من المركز، ويظهر هنا بعد أول دخولٍ له بدور «إداري». ومن هذه
           الشاشة تُغيَّر صلاحياتُه أو يُوقف وصولُه.
@@ -289,7 +285,7 @@ export default function UserManagement() {
                       أحد، فيُوقَف عضوٌ ولا يتغيّر في الجدول شيء. */}
                   <Badge variant={active ? 'success' : 'default'}>
                     {active ? <CircleCheck aria-hidden="true" /> : <CircleSlash aria-hidden="true" />}
-                    {active ? 'مفعَّل' : 'موقوف'}
+                    {active ? 'نشط' : 'معطّل'}
                   </Badge>
                 </TableCell>
                 <TableCell>
@@ -310,7 +306,8 @@ export default function UserManagement() {
                         onClick={() => handleToggleActive(user)}
                         disabled={isSaving}
                         className={active ? 'text-destructive hover:text-destructive-strong' : 'text-success hover:text-success-strong'}
-                        title={active ? 'إيقاف الوصول' : 'إعادة التفعيل'}
+                        title={active ? 'تعطيل المستخدم' : 'تفعيل المستخدم'}
+                        aria-label={active ? 'تعطيل المستخدم' : 'تفعيل المستخدم'}
                         variant="ghost"
                         size="icon-sm"
                       >
@@ -343,8 +340,7 @@ export default function UserManagement() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {Object.entries(permissions as any).map(([action, allowed]) => (
                       <label key={action} className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
+                        <Checkbox
                           checked={allowed as boolean}
                           onChange={(e) => {
                             const newPermissions = {
@@ -356,7 +352,6 @@ export default function UserManagement() {
                             };
                             setEditingUser({ ...editingUser, permissions: newPermissions });
                           }}
-                          className="rounded border-border text-primary focus-visible:ring-ring"
                         />
                         <span className="text-sm text-foreground">
                           {ACTION_LABEL[action] ?? action}

@@ -11,6 +11,8 @@ import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Badge } from '@/registry/naf/ui/badge';
 import { Alert } from '@/registry/naf/ui/alert';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import UnitInput from '../Common/UnitInput';
 
 /* طرقُ الدفع كما يقولها المكتب — نصٌّ يُحفظ كما هو، لا رمزٌ تقرؤه إحصاءات. */
 const METHODS = ['تحويل بنكي', 'نقد', 'شيك', 'بطاقة'];
@@ -95,7 +97,7 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
   };
 
   const remove = async (payment: ClientPayment) => {
-    if (!window.confirm(`حذف دفعة بمبلغ ${payment.amount} ريال؟ يُعاد حسابُ المحصَّل.`)) return;
+    if (!(await confirmDialog({ title: 'حذف الدفعة', description: 'يُعاد حسابُ المحصَّل.', confirmLabel: 'حذف', destructive: true }))) return;
     setError('');
     setBusy(true);
     try {
@@ -131,11 +133,12 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
       </div>
 
       {adding && (
-        <div className="bg-card rounded border p-3 space-y-3">
+        <div className="bg-card rounded-lg border p-3 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1">المبلغ بالريال</label>
-              <Input
+              <label className="block text-sm font-medium text-foreground mb-1">المبلغ</label>
+              <UnitInput
+                unit="riyal"
                 type="number"
                 min="0"
                 step="0.01"
@@ -198,7 +201,7 @@ export default function CasePayments({ caseId, onCollectedChange }: CasePayments
       )}
 
       {payments.length > 0 ? (
-        <ul className="divide-y divide-border rounded border bg-card">
+        <ul className="divide-y divide-border rounded-lg border bg-card">
           {payments.map((payment) => (
             <li key={payment.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
               <div className="space-y-0.5">

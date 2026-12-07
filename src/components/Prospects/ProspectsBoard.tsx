@@ -48,8 +48,8 @@ export default function ProspectsBoard({ prospects, statuses, canMove, onOpen, o
           <section
             key={status}
             aria-label={status}
-            className={`flex-none w-72 rounded-xl border p-3 space-y-3 transition-colors ${
-              isOver ? 'border-primary bg-primary-soft' : 'border-border bg-muted/40'
+            className={`flex-none w-72 rounded-lg border p-3 space-y-3 transition-colors ${
+              isOver ? 'border-primary bg-primary-soft' : 'border-border bg-muted'
             }`}
             onDragOver={(event) => {
               if (!canMove || !dragging) return;
@@ -84,7 +84,7 @@ export default function ProspectsBoard({ prospects, statuses, canMove, onOpen, o
                     setDragging(null);
                     setOver(null);
                   }}
-                  className={`p-3 space-y-1.5 ${canMove ? 'cursor-grab active:cursor-grabbing' : ''} ${
+                  className={`p-3 space-y-2 ${canMove ? 'cursor-grab active:cursor-grabbing' : ''} ${
                     dragging === prospect.id ? 'opacity-50' : ''
                   }`}
                 >
@@ -111,13 +111,13 @@ export default function ProspectsBoard({ prospects, statuses, canMove, onOpen, o
                   </div>
                   <p className="text-xs text-muted-foreground">{clientTypeLabel(prospect.clientType)}</p>
                   {prospect.phone && (
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <p className="flex items-center gap-2 text-xs text-muted-foreground">
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       <bdi>{formatPhone(prospect.phone)}</bdi>
                     </p>
                   )}
                   {prospect.followUpDate && (
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <p className="flex items-center gap-2 text-xs text-muted-foreground">
                       <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                       <bdi>{formatDate(prospect.followUpDate)}</bdi>
                     </p>

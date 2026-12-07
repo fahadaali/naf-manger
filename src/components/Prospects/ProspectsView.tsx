@@ -11,13 +11,15 @@ import SelectionBar from '../Common/SelectionBar';
 import { useSelection } from '../../lib/use-selection';
 import { useSettingList } from '../../lib/use-settings';
 import { clientTypeLabel } from '../../lib/labels';
-import { formatNumber } from '@/registry/naf/lib/format';
+import { formatNumber, formatPercent, isolate } from '@/registry/naf/lib/format';
 import { Select } from '@/registry/naf/ui/select';
 import { Input } from '@/registry/naf/ui/input';
 import { Button } from '@/registry/naf/ui/button';
 import { Card } from '@/registry/naf/ui/card';
 import { Alert } from '@/registry/naf/ui/alert';
 import { messageTone } from '../../lib/status-message';
+import { confirmDialog } from '@/registry/naf/ui/dialogs';
+import { useNotice } from '@/registry/naf/ui/notice';
 
 /* ═══ العرض ═══
    لوحةٌ بالحالات أو بطاقات — والاختيارُ يُحفظ في المتصفّح وحده. والقراءةُ
@@ -36,6 +38,7 @@ function readView(): View {
 export default function ProspectsView() {
   const [view, setView] = useState<View>(readView);
   const [prospects, setProspects] = useState<Prospect[]>([]);
+  const { show: showNotice, view: noticeView } = useNotice();
   const [selectedProspect, setSelectedProspect] = useState<Prospect | null>(null);
   const [showProspectModal, setShowProspectModal] = useState(false);
   const [showMeetingModal, setShowMeetingModal] = useState(false);
@@ -105,7 +108,7 @@ export default function ProspectsView() {
       /* والصيغةُ «تم…» لأنّ `messageTone` تقرأ بها النجاح — §٤ تنصّ على
          «تم + المصدر»، ورسالةٌ تبدأ بـ«حُذف» تُقرأ خطأً فتُعرض حمراء. */
       const noun = action === 'delete' ? 'حذف' : action === 'archive' ? 'أرشفة' : 'إرجاع';
-      setNotice(`تمّ ${noun} ${formatNumber(outcome.affected)} من ${formatNumber(outcome.requested)}`);
+      setNotice(`تم ${noun} ${isolate(formatNumber(outcome.affected))} من ${isolate(formatNumber(outcome.requested))}`);
       selection.clear();
       loadProspects();
     } catch (error) {
@@ -153,15 +156,19 @@ export default function ProspectsView() {
         setIsEditing(false);
       } catch (error) {
         console.error('Error saving prospect:', error);
-        alert('حدث خطأ أثناء حفظ بيانات العميل المحتمل');
+        showNotice('تعذّر الحفظ. تحقّق من الاتصال وأعد المحاولة', 'error');
       }
     };
     
     saveProspectAsync();
   };
 
-  const handleConvertToClient = (prospect: Prospect) => {
-    if (window.confirm(`هل أنت متأكد من تحويل "${prospect.fullName}" إلى عميل فعلي؟`)) {
+  const handleConvertToClient = async (prospect: Prospect) => {
+    if (await confirmDialog({
+      title: 'تحويل إلى عميل',
+      description: `ينتقل «${prospect.fullName}» إلى العملاء الفعليين.`,
+      confirmLabel: 'تحويل إلى عميل',
+    })) {
       const convertProspectAsync = async () => {
         try {
           /* التحويل فعلٌ واحد على الخادم: النسخُ ثم الحذف من المتصفّح
@@ -172,10 +179,10 @@ export default function ProspectsView() {
           await db.convertProspectToClient(prospect.id);
 
             loadProspects(); // إعادة تحميل القائمة
-            alert(`تم تحويل "${prospect.fullName}" إلى عميل`);
+            showNotice('تم التحويل إلى عميل', 'success');
         } catch (error) {
           console.error('Error converting prospect:', error);
-          alert('حدث خطأ أثناء تحويل العميل المحتمل');
+          showNotice('تعذّر التحويل. تحقّق من الاتصال وأعد المحاولة', 'error');
         }
       };
       
@@ -246,6 +253,7 @@ export default function ProspectsView() {
 
   return (
     <div className="space-y-6">
+      {noticeView}
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
@@ -254,14 +262,14 @@ export default function ProspectsView() {
         </div>
         <div className="flex items-center gap-2">
           {/* بشكل `Common/ViewToggle` — وذاك للبطاقات والصفوف، وهذا للّوحة والبطاقات. */}
-          <div className="inline-flex rounded-xl border border-border overflow-hidden" role="group" aria-label="طريقة العرض">
+          <div className="inline-flex rounded-sm border border-border overflow-hidden" role="group" aria-label="طريقة العرض">
             {([['board', 'لوحة', SquareKanban], ['cards', 'بطاقات', LayoutGrid]] as const).map(([mode, label, ModeIcon]) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => changeView(mode)}
                 aria-pressed={view === mode}
-                className={`inline-flex items-center gap-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                className={`inline-flex items-center gap-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                   view === mode ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground hover:bg-muted'
                 }`}
               >
@@ -365,7 +373,7 @@ export default function ProspectsView() {
         ))}
         <Card className="p-4">
           <p className="text-xs sm:text-sm text-muted-foreground">معدل التحويل</p>
-          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatNumber(conversionRate)}%</bdi></p>
+          <p className="text-xl sm:text-2xl font-bold text-foreground"><bdi>{formatPercent(conversionRate)}</bdi></p>
         </Card>
       </div>
 

@@ -3,7 +3,7 @@
 // وما يختلف بين منصة وأخرى يبقى في `wrangler.toml` وحده: لا معرّف منصة
 // هنا ولا نطاق ولا سرّ. وما في هذا الملف سلوكٌ يخصّ هذه المنصة لا قيمة.
 
-import { createConfig } from 'naf-auth';
+import { createConfig, DEFAULT_PUBLIC_PATHS, DEFAULT_PUBLIC_PREFIXES } from 'naf-auth';
 
 /**
  * الآدمن الأول.
@@ -51,5 +51,12 @@ async function bootstrapAdmin(claims, env, config) {
 
 /** إعداد المنصة. يُبنى في كل طلب — لا حالة فيه تُشارَك بين طلبين. */
 export function platformConfig(env) {
-  return createConfig(env, { onClaims: bootstrapAdmin });
+  return createConfig(env, {
+    onClaims: bootstrapAdmin,
+    /* تطبيق الشاشة الرئيسية (docs/naf-pwa.md): المتصفّح يجلب المانيفست بلا
+       كوكيز، فلو حرسه الوسيط لعاد تحويلةً إلى المركز وسقطت الإضافة صامتة.
+       وهي ملفّات ساكنة لا بيانات فيها: اسم المنصة وأيقوناتها. */
+    publicPaths: [...DEFAULT_PUBLIC_PATHS, '/manifest.webmanifest'],
+    publicPrefixes: [...DEFAULT_PUBLIC_PREFIXES, '/icons/'],
+  });
 }

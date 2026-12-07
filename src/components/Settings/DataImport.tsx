@@ -7,7 +7,7 @@ import { downloadText, parseCsv, toCsv } from '../../lib/csv';
 import { Button } from '@/registry/naf/ui/button';
 import { Input } from '@/registry/naf/ui/input';
 import { Alert } from '@/registry/naf/ui/alert';
-import { formatNumber, isolate } from '@/registry/naf/lib/format';
+import { COUNT_FORMS, formatCount, formatNumber, isolate } from '@/registry/naf/lib/format';
 
 /* ═══ الاستيراد يقع فعلاً ═══
  *
@@ -236,13 +236,13 @@ function ImportPanel<T>({
     }
   };
 
-  const soft = tone === 'primary' ? 'bg-primary-soft border-primary/30' : 'bg-success-soft border-success/30';
+  const soft = tone === 'primary' ? 'bg-primary-soft border-border' : 'bg-success-soft border-border';
   const solid = tone === 'primary' ? 'bg-primary' : 'bg-success';
   const fg = tone === 'primary' ? 'text-primary-foreground' : 'text-success-foreground';
   const strong = tone === 'primary' ? 'text-primary-strong' : 'text-success-strong';
 
   return (
-    <div className={`rounded-2xl p-8 border ${soft}`}>
+    <div className={`rounded-lg p-8 border ${soft}`}>
       <div className="text-center mb-6">
         <div className={`w-16 h-16 ${solid} rounded-full flex items-center justify-center mx-auto mb-4`}>
           <Icon className={`h-8 w-8 ${fg}`} />
@@ -289,7 +289,7 @@ function ImportPanel<T>({
             {outcome.failed.length ? <TriangleAlert aria-hidden="true" /> : <CircleCheck aria-hidden="true" />}
             <div className="space-y-1">
               <p>
-                استُورد <bdi>{formatNumber(outcome.imported)}</bdi> صفّاً
+                استُورد {formatCount(outcome.imported, COUNT_FORMS.row)}
                 {outcome.failed.length > 0 && (
                   <> وسقط <bdi>{formatNumber(outcome.failed.length)}</bdi></>
                 )}
