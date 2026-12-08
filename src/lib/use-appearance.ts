@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  applyAppearance,
-  parseAppearance,
+  applySnapshotAppearance,
+  commitTheme,
+  flushPendingTheme,
   readCachedAppearance,
+  syncAccountAppearance,
   type AppearancePrefs,
   type ThemeChoice,
 } from '@/registry/naf/lib/appearance';
@@ -11,39 +13,57 @@ import {
  *
  * العقد في docs/naf-appearance.md من السجلّ. والمنصة تطبّق ولا تقرّر:
  *
- * - عند الدخول: لقطةُ المظهر في الرمز (`/api/me`) تُطبَّق قبل أن تصل القراءة
- *   الحيّة. و`APPEARANCE_BOOT_SCRIPT` في `index.html` يطبّق آخر نسخةٍ في
- *   المتصفّح قبل ذلك كلّه، فلا وميض.
- * - عند العودة إلى الصفحة (`visibilitychange`): تُقرأ من الحساب ثانيةً، فقارئٌ
- *   غيّر الوضع في منصةٍ أخرى يجد هذه على اختياره.
- * - عند تغيير الوضع من قائمة الحساب: يُطبَّق فوراً ثم يُكتب. وإن فشلت الكتابة
- *   يبقى مطبّقاً في هذه الصفحة، والقراءة التالية تعيد ما في الحساب. لا نسخة
- *   خاصّة بالمنصة تعوّض.
+ * - لقطةُ المظهر في الرمز (`/api/me`) قيمةٌ وقت الدخول لا مصدر: تُطبَّق لمتصفّحٍ
+ *   لا نسخة فيه فقط (`applySnapshotAppearance`). وإلا أعادت اختياراً قديماً عند
+ *   كل مرّةٍ يصل فيها `/api/me` من جديد.
+ * - الحساب يُقرأ عند التركيب وعند العودة إلى الصفحة، ويمرّ على
+ *   `syncAccountAppearance`: ردٌّ ناقص يُهمل، واختيارٌ لم يقرّه الحساب بعد يبقى.
+ * - تغيير الوضع من قائمة الحساب: `commitTheme` يطبّقه فوراً ويعلّقه ثم يكتبه.
+ *   و`fetch` لا يرفض عند ردّ 502، فنجاح الكتابة يُفحص بـ`response.ok`.
  *
  * والزجاج والخلفية وحركتها يكتبها المركز وحده؛ هنا تُطبَّق كما جاءت.
  */
+
+/** يكتب الوضع إلى الحساب عبر الخادم؛ true فقط إن أقرّ المركز. */
+const writeTheme = async (theme: ThemeChoice): Promise<boolean> => {
+  try {
+    const response = await fetch('/api/appearance', {
+      method: 'PUT',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ theme }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+};
+
 export function useAppearance(snapshot: unknown) {
   const [prefs, setPrefs] = useState<AppearancePrefs>(() => readCachedAppearance());
-
-  const apply = useCallback((next: AppearancePrefs) => {
-    setPrefs(next);
-    applyAppearance(next);
-  }, []);
+  const prefsRef = useRef(prefs);
+  prefsRef.current = prefs;
 
   useEffect(() => {
-    if (snapshot) apply(parseAppearance(snapshot));
-  }, [snapshot, apply]);
+    const applied = applySnapshotAppearance(snapshot);
+    if (applied) setPrefs(applied);
+  }, [snapshot]);
 
   useEffect(() => {
     let cancelled = false;
     const read = async () => {
       try {
-        const response = await fetch('/api/appearance', { credentials: 'same-origin' });
-        if (!response.ok) return;
-        const body = await response.json();
-        if (!cancelled && body?.ok) apply(parseAppearance(body.appearance));
+        const response = await fetch('/api/appearance', { credentials: 'same-origin', cache: 'no-store' });
+        const body = response.ok ? await response.json() : null;
+        const next = body?.ok ? syncAccountAppearance(body.appearance, writeTheme) : null;
+        if (next) {
+          if (!cancelled) setPrefs(next);
+        } else {
+          void flushPendingTheme(writeTheme);
+        }
       } catch {
-        /* المركز لا يجيب — يبقى ما طُبّق. */
+        /* المركز لا يجيب — يبقى ما طُبّق، ويُعاد إرسال المعلّق. */
+        void flushPendingTheme(writeTheme);
       }
     };
     read();
@@ -55,22 +75,11 @@ export function useAppearance(snapshot: unknown) {
       cancelled = true;
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [apply]);
+  }, []);
 
-  const setTheme = useCallback(
-    (theme: ThemeChoice) => {
-      apply({ ...prefs, theme });
-      fetch('/api/appearance', {
-        method: 'PUT',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ theme }),
-      }).catch(() => {
-        /* الكتابة فشلت — الوضع مطبّقٌ هنا، والحساب يعيد ما فيه في القراءة التالية. */
-      });
-    },
-    [apply, prefs],
-  );
+  const setTheme = useCallback((theme: ThemeChoice) => {
+    setPrefs(commitTheme(prefsRef.current, theme, writeTheme));
+  }, []);
 
   return { theme: prefs.theme, setTheme };
 }
