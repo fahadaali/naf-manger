@@ -198,12 +198,12 @@ export default function ClientsView({ initialFilter }: { initialFilter?: ViewFil
     <div className="space-y-6">
       {noticeView}
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-foreground">إدارة العملاء</h1>
           <p className="text-muted-foreground">إدارة بيانات العملاء الفعليين والمعلومات المرتبطة بهم</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <ViewToggle mode={viewMode} onChange={setViewMode} />
           {hasPermission('clients', 'create') && (
             <Button onClick={handleCreateClient}>

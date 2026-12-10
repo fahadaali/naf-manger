@@ -255,12 +255,12 @@ export default function ProspectsView() {
     <div className="space-y-6">
       {noticeView}
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-foreground">إدارة العملاء المحتملين</h1>
           <p className="text-muted-foreground">إدارة العملاء المحتملين وتحويلهم إلى عملاء فعليين</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* بشكل `Common/ViewToggle` — وذاك للبطاقات والصفوف، وهذا للّوحة والبطاقات. */}
           <div className="inline-flex rounded-sm border border-border overflow-hidden" role="group" aria-label="طريقة العرض">
             {([['board', 'لوحة', SquareKanban], ['cards', 'بطاقات', LayoutGrid]] as const).map(([mode, label, ModeIcon]) => (
