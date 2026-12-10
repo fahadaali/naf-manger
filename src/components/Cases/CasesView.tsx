@@ -237,12 +237,12 @@ export default function CasesView({ initialFilter }: { initialFilter?: ViewFilte
     <div className="space-y-6">
       {noticeView}
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-foreground">إدارة القضايا</h1>
           <p className="text-muted-foreground">إدارة القضايا والأعمال القانونية</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <ViewToggle mode={viewMode} onChange={setViewMode} />
           {hasPermission('cases', 'create') && (
             <Button onClick={handleCreateCase}>
